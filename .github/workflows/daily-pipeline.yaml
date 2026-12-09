@@ -333,7 +333,11 @@ jobs:
           [ "$REMOVED" -gt 0 ] && echo "Removed $REMOVED expired file(s)" || echo "No expired files found"
 
           # ── Commit and push (with concurrent-run rebase retry) ──────
-          git add -A
+          # Only data/ is ours: the checkout left untracked build junk behind
+          # (src/__pycache__, jekyll_site/_site, pipeline log) and this orphan
+          # branch has no .gitignore, so `git add -A` used to commit it all.
+          git rm -r --cached --quiet src jekyll_site quantum_rss_radar_jekyll.log 2>/dev/null || true
+          git add -A -- data README.md
           if git diff --staged --quiet; then
             echo "Nothing new to commit on data branch"
           else
