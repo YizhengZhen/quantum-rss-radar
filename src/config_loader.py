@@ -116,6 +116,9 @@ def load_config() -> Config:
     config._llm_cache_enabled = os.getenv("LLM_CACHE_ENABLED", "true").lower() == "true"
     config._arxiv_doi_enrich = os.getenv("ARXIV_DOI_ENRICH", "false").lower() == "true"
     config._public_website_url = os.getenv("PUBLIC_WEBSITE_URL", "")
+    # Discord push (see src/push_sender.py) — optional channel, off by default
+    config._push_enabled = os.getenv("PUSH_ENABLED", "false").lower() == "true"
+    config._discord_webhook_url = os.getenv("DISCORD_WEBHOOK_URL", "")
 
     return config
 
