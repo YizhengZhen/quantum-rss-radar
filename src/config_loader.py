@@ -16,6 +16,22 @@ from .models import Config, FeedConfig, PaperSource, SourceConfig, UpdateFrequen
 logger = logging.getLogger(__name__)
 
 
+def _env(name: str, default: str | None = None) -> str | None:
+    """Read an env var, tolerating whitespace and wrapping quotes.
+
+    Values copied from `.env` (where they are typically written as
+    ``EMAIL_SMTP_USERNAME="me@example.com"``) sometimes land in GitHub
+    Secrets *with* the quotes, which makes SMTP AUTH fail with 535.
+    """
+    value = os.getenv(name)
+    if value is None:
+        return default
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        value = value[1:-1].strip()
+    return value or default
+
+
 def load_config() -> Config:
     """
     Load system configuration from environment variables.
@@ -27,9 +43,9 @@ def load_config() -> Config:
     dotenv.load_dotenv()
 
     # Get LLM configuration from environment variables
-    llm_api_key = os.getenv("LLM_API_KEY")
-    llm_base_url = os.getenv("LLM_BASE_URL")
-    llm_model = os.getenv("LLM_MODEL", "deepseek-chat")
+    llm_api_key = _env("LLM_API_KEY")
+    llm_base_url = _env("LLM_BASE_URL")
+    llm_model = _env("LLM_MODEL", "deepseek-chat")
 
     # Determine provider based on base_url
     llm_provider = "generic"
@@ -44,13 +60,13 @@ def load_config() -> Config:
             llm_provider = "local"
 
     # Get email configuration from environment variables
-    email_enabled = os.getenv("EMAIL_ENABLED", "false").lower() == "true"
-    email_sender = os.getenv("EMAIL_SENDER")
-    email_recipient = os.getenv("EMAIL_RECIPIENT")
-    email_smtp_server = os.getenv("EMAIL_SMTP_SERVER")
-    email_smtp_port_str = os.getenv("EMAIL_SMTP_PORT") or "587"
-    email_smtp_username = os.getenv("EMAIL_SMTP_USERNAME")
-    email_smtp_password = os.getenv("EMAIL_SMTP_PASSWORD")
+    email_enabled = (_env("EMAIL_ENABLED", "false") or "false").lower() == "true"
+    email_sender = _env("EMAIL_SENDER")
+    email_recipient = _env("EMAIL_RECIPIENT")
+    email_smtp_server = _env("EMAIL_SMTP_SERVER")
+    email_smtp_port_str = _env("EMAIL_SMTP_PORT") or "587"
+    email_smtp_username = _env("EMAIL_SMTP_USERNAME")
+    email_smtp_password = _env("EMAIL_SMTP_PASSWORD")
 
     # Convert email port
     try:
@@ -63,27 +79,27 @@ def load_config() -> Config:
     # EMPTY (e.g. an unset GitHub secret expands to "") still falls back to
     # the default instead of crashing int()/float() on ''. This bit CI in
     # run #160: 'invalid literal for int() with base 10: \'\''.
-    max_papers_per_feed = int(os.getenv("MAX_PAPERS_PER_FEED") or "50")
-    min_relevance_score = float(os.getenv("MIN_RELEVANCE_SCORE") or "5.0")
+    max_papers_per_feed = int(_env("MAX_PAPERS_PER_FEED") or "50")
+    min_relevance_score = float(_env("MIN_RELEVANCE_SCORE") or "5.0")
 
     # Get output directories
-    output_dir = os.getenv("OUTPUT_DIR") or "data"
-    web_dir = os.getenv("WEB_DIR") or "web_output"
+    output_dir = _env("OUTPUT_DIR") or "data"
+    web_dir = _env("WEB_DIR") or "web_output"
 
     # Get quarterly / archive settings
-    archive_dir = os.getenv("ARCHIVE_DIR") or "data/all"
-    quarter_window_days = int(os.getenv("QUARTER_WINDOW_DAYS") or "90")
-    quarterly_top_n = int(os.getenv("QUARTERLY_TOP_N") or "50")
-    deep_read_min_score = float(os.getenv("DEEP_READ_MIN_SCORE") or "8.0")
-    database_path = os.getenv("DATABASE_PATH") or "data/radar.db"
+    archive_dir = _env("ARCHIVE_DIR") or "data/all"
+    quarter_window_days = int(_env("QUARTER_WINDOW_DAYS") or "90")
+    quarterly_top_n = int(_env("QUARTERLY_TOP_N") or "50")
+    deep_read_min_score = float(_env("DEEP_READ_MIN_SCORE") or "8.0")
+    database_path = _env("DATABASE_PATH") or "data/radar.db"
 
     # Get advanced settings
-    rss_timeout = int(os.getenv("RSS_TIMEOUT") or "30")
-    llm_timeout = int(os.getenv("LLM_TIMEOUT") or "60")
-    llm_temperature = float(os.getenv("LLM_TEMPERATURE") or "0.1")
-    llm_max_tokens = int(os.getenv("LLM_MAX_TOKENS") or "2500")
-    llm_reasoning_effort = os.getenv("LLM_REASONING_EFFORT") or "low"
-    debug = os.getenv("DEBUG", "false").lower() == "true"
+    rss_timeout = int(_env("RSS_TIMEOUT") or "30")
+    llm_timeout = int(_env("LLM_TIMEOUT") or "60")
+    llm_temperature = float(_env("LLM_TEMPERATURE") or "0.1")
+    llm_max_tokens = int(_env("LLM_MAX_TOKENS") or "2500")
+    llm_reasoning_effort = _env("LLM_REASONING_EFFORT") or "low"
+    debug = (_env("DEBUG", "false") or "false").lower() == "true"
 
     config = Config(
         llm_provider=llm_provider,
@@ -116,10 +132,10 @@ def load_config() -> Config:
     config._llm_reasoning_effort = llm_reasoning_effort
     config._debug = debug
     config._jekyll_site_dir = "jekyll_site/_site"
-    config._deep_read_enabled = os.getenv("DEEP_READ_ENABLED", "true").lower() == "true"
+    config._deep_read_enabled = (_env("DEEP_READ_ENABLED", "true") or "true").lower() == "true"
     config._deep_read_min_score = deep_read_min_score
-    config._llm_cache_enabled = os.getenv("LLM_CACHE_ENABLED", "true").lower() == "true"
-    config._arxiv_doi_enrich = os.getenv("ARXIV_DOI_ENRICH", "false").lower() == "true"
+    config._llm_cache_enabled = (_env("LLM_CACHE_ENABLED", "true") or "true").lower() == "true"
+    config._arxiv_doi_enrich = (_env("ARXIV_DOI_ENRICH", "false") or "false").lower() == "true"
     config._public_website_url = os.getenv("PUBLIC_WEBSITE_URL", "")
 
     return config

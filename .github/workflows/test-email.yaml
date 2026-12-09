@@ -130,14 +130,20 @@ jobs:
           from email.mime.multipart import MIMEMultipart
           from email.mime.text import MIMEText
 
+          def clean(value):
+              value = (value or "").strip()
+              if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                  value = value[1:-1].strip()
+              return value
+
           def env(name, default=""):
-              return (os.environ.get(name) or default).strip()
+              return clean(os.environ.get(name) or default)
 
           sender = env("EMAIL_SENDER")
           recipient = env("RECIPIENT_OVERRIDE") or env("EMAIL_RECIPIENT")
           server = env("EMAIL_SMTP_SERVER")
           username = env("EMAIL_SMTP_USERNAME")
-          password = os.environ.get("EMAIL_SMTP_PASSWORD") or ""
+          password = clean(os.environ.get("EMAIL_SMTP_PASSWORD"))
 
           raw_port = env("EMAIL_SMTP_PORT").strip('"').strip("'")
           configured = int(raw_port) if raw_port.isdigit() else 587
@@ -199,12 +205,12 @@ jobs:
               print(f"Trying {server}:{port} ({mode.upper()}) ...")
               try:
                   if mode == "ssl":
-                      with smtplib.SMTP_SSL(server, port, timeout=30,
+                      with smtplib.SMTP_SSL(server, port, timeout=20,
                                             context=ssl.create_default_context()) as smtp:
                           smtp.login(username, password)
                           smtp.send_message(msg)
                   else:
-                      with smtplib.SMTP(server, port, timeout=30) as smtp:
+                      with smtplib.SMTP(server, port, timeout=20) as smtp:
                           smtp.ehlo()
                           smtp.starttls(context=ssl.create_default_context())
                           smtp.ehlo()
@@ -218,9 +224,19 @@ jobs:
               print(f"✅ Email sent via {server}:{port} ({mode.upper()})")
               raise SystemExit(finish(True, [f"- Delivered via port `{port}` ({mode.upper()})"]))
 
+          hints = []
+          if any("535" in e or "authentication" in e.lower() for e in errors):
+              hints = [
+                  "",
+                  "Hint: 535 认证失败通常意味着：",
+                  "- 163 / yeah / 126 必须使用「客户端授权密码」（设置 → POP3/SMTP/IMAP → 开启 SMTP → 生成授权码），不能用登录密码；",
+                  "- EMAIL_SMTP_USERNAME 必须是完整邮箱地址，并与 EMAIL_SENDER 一致；",
+                  "- 授权码过期或重置过，需要在邮箱设置里重新生成。",
+              ]
+
           raise SystemExit(finish(False, [
               "Attempts:",
-          ] + [f"  - {e}" for e in errors] + [
+          ] + [f"  - {e}" for e in errors] + hints + [
               "",
               "Common causes: SMTP AUTH disabled on the mailbox, app-password required, "
               "or the provider blocks SMTP from Azure runners — QQ/163/Gmail/SendGrid all work.",
