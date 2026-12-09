@@ -91,6 +91,10 @@ jobs:
           QUARTER_WINDOW_DAYS: ${{ secrets.QUARTER_WINDOW_DAYS }}
           QUARTERLY_TOP_N: ${{ secrets.QUARTERLY_TOP_N }}
           ARXIV_DOI_ENRICH: ${{ secrets.ARXIV_DOI_ENRICH }}
+
+          # ── Discord push (optional; independent of email) ──
+          PUSH_ENABLED: ${{ secrets.PUSH_ENABLED }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           source .venv/bin/activate
           echo "Running Quantum RSS Radar with environment variable configuration:"
