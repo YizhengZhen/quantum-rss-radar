@@ -7,6 +7,7 @@ Licensed under the MIT License
 
 import json
 import logging
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -15,12 +16,73 @@ from typing import Dict, List, Optional
 from openai import OpenAI
 
 from .models import Config, Paper, PaperAnalysis
+from .relevance import calculate_academic_score, validate_dimensions
 from .tag_manager import get_tag_manager
 
 logger = logging.getLogger(__name__)
+ANALYSIS_CACHE_VERSION = 2
 
 # LLM analysis cache file path
 LLM_CACHE_FILE = Path("data") / "llm_cache.json"
+
+
+def _strip_code_fence(text: str) -> str:
+    """Remove a ```json ... ``` (or bare ```) wrapper around the payload."""
+    stripped = text.strip()
+    fenced = re.match(r"^```[A-Za-z0-9_-]*\s*\n?(.*?)\n?```\s*$", stripped, re.DOTALL)
+    return fenced.group(1).strip() if fenced else stripped
+
+
+def _repair_truncated_json(text: str) -> Optional[dict]:
+    """Best-effort parse of a JSON object cut off by max_tokens.
+
+    The model occasionally stops mid-object (unterminated string or missing
+    closing brackets), which makes ``json.loads`` fail even though most of the
+    analysis is present. We close the open string/brackets and, when that still
+    is not valid JSON, back off to the previous separator and try again.
+    """
+    start = text.find("{")
+    if start < 0:
+        return None
+
+    def close(prefix: str) -> str:
+        stack: list[str] = []
+        in_str = False
+        escape = False
+        chars = list(prefix)
+        for ch in chars:
+            if in_str:
+                if escape:
+                    escape = False
+                elif ch == "\\":
+                    escape = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch in "{[":
+                stack.append("}" if ch == "{" else "]")
+            elif ch in "}]" and stack:
+                stack.pop()
+        if in_str:
+            if chars and chars[-1] == "\\":
+                chars.pop()
+            chars.append('"')
+        candidate = "".join(chars).rstrip().rstrip(",")
+        return candidate + "".join(reversed(stack))
+
+    prefix = text[start:]
+    for _ in range(80):
+        try:
+            return json.loads(close(prefix))
+        except json.JSONDecodeError:
+            pass
+        cut = max(prefix.rfind(","), prefix.rfind("{"), prefix.rfind("["))
+        if cut <= 0:
+            return None
+        prefix = prefix[:cut]
+    return None
 
 
 class LLMAnalysisCache:
@@ -98,6 +160,12 @@ class LLMAnalysisCache:
             "analysis": {
                 "paper_id": analysis.paper_id,
                 "relevance_score": analysis.relevance_score,
+                "dimensions": {
+                    name: dimension.model_dump()
+                    for name, dimension in analysis.dimensions.items()
+                },
+                "evidence_confidence": analysis.evidence_confidence,
+                "analysis_version": analysis.analysis_version,
                 "recommendation": analysis.recommendation,
                 "summary": analysis.summary,
                 "keywords": analysis.keywords,
@@ -259,7 +327,7 @@ class SemanticAnalyzer:
         response = self._call_llm(prompt)
 
         # Parse response
-        analysis = self._parse_llm_response(response, paper.id)
+        analysis = self._parse_llm_response(response, paper.id, prompt)
 
         # Assign tags to paper using tag manager
         self._assign_tags_to_paper(paper, analysis.keywords)
@@ -326,13 +394,15 @@ RESEARCH INTERESTS:
 {research_directions}
 {few_shot_block}
 
-SCORING GUIDE:
-  Core focus      7.5 – 10.0  (directly aligned; novel, technically deep, clearly advances the field)
-  Also relevant   5.0 –  7.4  (related in topic or method, but not the primary focus or contribution is incremental)
-  Not priority    2.0 –  4.9  (broadly in the field but too applied, too narrow, or not directly useful)
-  General/Other   0.0 –  1.9  (does not fit any of the four directions)
-
-Scoring precision: output a float with 1 decimal place (e.g. 7.4, 8.2, 5.6). Do NOT round to integers or 0.5 steps.
+ACADEMIC DIMENSIONS (score 0.0–10.0, use null when the abstract lacks evidence):
+- topic_match (weight 0.30): research question and topic alignment
+- method_fit (weight 0.20): usefulness/alignment of methods and theoretical tools
+- results_value (weight 0.20): value of results for the stated research interests
+- novelty (weight 0.15): novelty and strength of contribution, judged conservatively
+- transferability (weight 0.15): potential to inform the researcher's work
+For every scored dimension provide a concise reason and direct abstract evidence.
+Set evidence_confidence to high, medium, or low. The application calculates the
+weighted score over dimensions with evidence; do not calculate an overall score.
 
 PAPER TO ANALYZE:
 Title: {paper.title}
@@ -346,15 +416,22 @@ INSTRUCTIONS:
 1. Direction: Identify which one of the user's research directions this paper belongs to.
    Use the exact H2 heading name from RESEARCH INTERESTS (strip "## N. " prefix).
    If it doesn't fit any, use "General / Other".
-2. Relevance Score: Score against the SCORING GUIDE above. Output a float with 1 decimal place (e.g. 7.4, not 7 or 7.5).
-3. Recommendation: "yes" if score ≥ 6.0, otherwise "no".
+2. Score each academic dimension using the rubric above.
+3. Recommendation: "yes" if the weighted academic score is ≥ 6.0, otherwise "no".
 4. Structured Summary (5 fields: tldr / motivation / method / result / conclusion).
 5. Keywords: 3-5 key technical terms.
 
 OUTPUT FORMAT (JSON only, no markdown):
 {{
   "direction": "<exact direction name or 'General / Other'>",
-  "relevance_score": <float 0.0–10.0>,
+  "dimensions": {
+    "topic_match": {"score": <float or null>, "reason": "<reason>", "evidence": "<abstract evidence>"},
+    "method_fit": {"score": <float or null>, "reason": "<reason>", "evidence": "<abstract evidence>"},
+    "results_value": {"score": <float or null>, "reason": "<reason>", "evidence": "<abstract evidence>"},
+    "novelty": {"score": <float or null>, "reason": "<reason>", "evidence": "<abstract evidence>"},
+    "transferability": {"score": <float or null>, "reason": "<reason>", "evidence": "<abstract evidence>"}
+  },
+  "evidence_confidence": "<high|medium|low>",
   "recommendation": <"yes" or "no">,
   "summary": {{
     "tldr": "<one sentence>",
@@ -414,7 +491,9 @@ Your analysis:"""
         effort = getattr(self.config, "llm_reasoning_effort", "low")
         return {"reasoning_effort": effort} if effort else {}
 
-    def _call_llm(self, prompt: str, max_retries: int = 5) -> str:
+    def _call_llm(
+        self, prompt: str, max_retries: int = 5, max_tokens: int | None = None
+    ) -> str:
         """Call LLM API with retry logic.
 
         All supported providers (openai, deepseek, azure, generic, local) use
@@ -423,7 +502,11 @@ Your analysis:"""
 
         For providers that don't support response_format (e.g. some local
         models), we fall back to a plain text call and parse JSON manually.
+
+        `max_tokens` overrides the configured budget (used when retrying an
+        analysis whose JSON was truncated).
         """
+        token_budget = max_tokens or getattr(self.config, "llm_max_tokens", 2500)
         for attempt in range(max_retries):
             try:
                 # All providers use OpenAI-compatible chat completions
@@ -438,7 +521,7 @@ Your analysis:"""
                             {"role": "user", "content": prompt},
                         ],
                         temperature=getattr(self.config, "llm_temperature", 0.1),
-                        max_tokens=getattr(self.config, "llm_max_tokens", 2500),
+                        max_tokens=token_budget,
                         response_format={"type": "json_object"},
                         **self._reasoning_effort_kwarg(),
                     )
@@ -455,7 +538,7 @@ Your analysis:"""
                             {"role": "user", "content": prompt},
                         ],
                         temperature=getattr(self.config, "llm_temperature", 0.1),
-                        max_tokens=getattr(self.config, "llm_max_tokens", 2500),
+                        max_tokens=token_budget,
                     )
                 content = response.choices[0].message.content
                 if not content or not content.strip():
@@ -474,19 +557,46 @@ Your analysis:"""
                 else:
                     raise
 
-    def _parse_llm_response(self, response_text: str, paper_id: str) -> PaperAnalysis:
+    def _parse_llm_response(
+        self, response_text: str, paper_id: str, original_prompt: str | None = None
+    ) -> PaperAnalysis:
         """Parse LLM response into PaperAnalysis object.
 
-        Three-layer fallback:
-          1. Direct json.loads
-          2. Regex extraction of JSON block
-          3. LLM retry with "respond with valid JSON only" prompt
+        Four-layer fallback:
+          1. Direct parse (fenced code blocks stripped, truncated JSON repaired)
+          2. Re-run the original analysis with a doubled token budget
+          3. LLM retry asking it to reformat the previous answer as JSON
+          4. Default score=0 result
         """
         data = self._try_parse_json(response_text, paper_id)
         if data is not None:
             return data
 
-        # Layer 3: LLM retry — ask the model to reformat as valid JSON
+        # Layer 2: truncation is the usual culprit — ask for the same analysis
+        # again with a larger budget and a shorter-field instruction.
+        if original_prompt:
+            logger.warning(
+                f"JSON parse failed for {paper_id[:20]}... — retrying analysis "
+                "with a larger token budget"
+            )
+            boosted = int(getattr(self.config, "llm_max_tokens", 2500)) * 2
+            compact_prompt = (
+                f"{original_prompt}\n\n"
+                "IMPORTANT: reply with ONE compact JSON object only. "
+                "Keep every string in `summary` under 60 words."
+            )
+            try:
+                retry_response = self._call_llm(
+                    compact_prompt, max_retries=2, max_tokens=boosted
+                )
+                data = self._try_parse_json(retry_response, paper_id)
+                if data is not None:
+                    logger.info(f"Analysis retry succeeded for {paper_id[:20]}...")
+                    return data
+            except Exception as e:
+                logger.warning(f"Analysis retry failed for {paper_id[:20]}...: {e}")
+
+        # Layer 3: last resort — ask the model to reformat its own output.
         logger.warning(
             f"JSON parse failed for {paper_id[:20]}... — requesting LLM retry"
         )
@@ -526,17 +636,17 @@ Your analysis:"""
         self, response_text: str, paper_id: str
     ) -> Optional[PaperAnalysis]:
         """Attempt to parse LLM response as JSON. Returns PaperAnalysis or None."""
-        import re
+        text = _strip_code_fence(response_text)
 
         # Layer 1: direct json.loads
         try:
-            data = json.loads(response_text)
+            data = json.loads(text)
             return self._validate_and_build(data, paper_id)
         except (json.JSONDecodeError, ValueError, KeyError):
             pass
 
         # Layer 2: regex extract JSON block
-        match = re.search(r"\{.*\}", response_text, re.DOTALL)
+        match = re.search(r"\{.*\}", text, re.DOTALL)
         if match:
             try:
                 data = json.loads(match.group())
@@ -544,17 +654,33 @@ Your analysis:"""
             except (json.JSONDecodeError, ValueError, KeyError):
                 pass
 
+        # Layer 3: repair JSON truncated mid-object
+        repaired = _repair_truncated_json(text)
+        if repaired is not None:
+            try:
+                return self._validate_and_build(repaired, paper_id)
+            except (ValueError, KeyError):
+                pass
+
         return None
 
     def _validate_and_build(self, data: dict, paper_id: str) -> PaperAnalysis:
         """Validate parsed JSON and build PaperAnalysis. Raises on failure."""
-        required_fields = ["relevance_score", "recommendation", "summary"]
+        required_fields = [
+            "dimensions",
+            "evidence_confidence",
+            "recommendation",
+            "summary",
+        ]
         for field in required_fields:
             if field not in data:
                 raise ValueError(f"Missing required field: {field}")
 
+        dimensions = validate_dimensions(data["dimensions"])
+        academic_score = calculate_academic_score(dimensions)
+
         # Convert recommendation string to boolean
-        recommendation = data["recommendation"].lower() == "yes"
+        recommendation = academic_score >= 6.0
 
         # Ensure summary has all required fields
         summary = data.get("summary", {})
@@ -581,7 +707,9 @@ Your analysis:"""
 
         return PaperAnalysis(
             paper_id=paper_id,
-            relevance_score=float(data["relevance_score"]),
+            relevance_score=academic_score,
+            dimensions=dimensions,
+            evidence_confidence=data["evidence_confidence"],
             recommendation=recommendation,
             summary=summary,
             keywords=keywords,
@@ -614,13 +742,19 @@ Your analysis:"""
         for i, paper in enumerate(papers):
             try:
                 # ── Cache lookup ──────────────────────────────────
-                cached = self._cache.get(paper.id)
+                cache_key = f"analysis-v{ANALYSIS_CACHE_VERSION}:{paper.id}"
+                cached = self._cache.get(cache_key)
                 if cached is not None:
                     # Restore from cache
                     cached_analysis = cached["analysis"]
                     analysis = PaperAnalysis(
                         paper_id=cached_analysis["paper_id"],
                         relevance_score=cached_analysis["relevance_score"],
+                        dimensions=cached_analysis.get("dimensions", {}),
+                        evidence_confidence=cached_analysis.get(
+                            "evidence_confidence", "low"
+                        ),
+                        analysis_version=cached_analysis.get("analysis_version", 1),
                         recommendation=cached_analysis["recommendation"],
                         summary=cached_analysis["summary"],
                         keywords=cached_analysis.get("keywords", []),
@@ -648,10 +782,10 @@ Your analysis:"""
                 response = self._call_llm(prompt)
 
                 # Parse response
-                analysis = self._parse_llm_response(response, paper.id)
+                analysis = self._parse_llm_response(response, paper.id, prompt)
 
                 # Store in cache
-                self._cache.put(paper.id, prompt, response, analysis)
+                self._cache.put(cache_key, prompt, response, analysis)
 
                 # Assign tags
                 self._assign_tags_to_paper(paper, analysis.keywords)

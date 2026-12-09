@@ -124,8 +124,22 @@ def download_and_extract_text(pdf_url: str, max_chars: int = 30000) -> str | Non
     try:
         # Download PDF
         logger.info(f"Downloading PDF: {pdf_url}")
-        resp = requests.get(pdf_url, timeout=60)
-        resp.raise_for_status()
+        # arXiv intermittently drops TLS connections from generic clients, so
+        # identify ourselves and retry once before giving up.
+        resp = None
+        for attempt in range(2):
+            try:
+                resp = requests.get(
+                    pdf_url,
+                    timeout=60,
+                    headers={"User-Agent": "quantum-rss-radar/0.1 (+arxiv-deep-read)"},
+                )
+                resp.raise_for_status()
+                break
+            except requests.RequestException:
+                if attempt == 1:
+                    raise
+                time.sleep(2)
         pdf_content = resp.content
 
         if len(pdf_content) > 50 * 1024 * 1024:  # 50 MB limit
@@ -140,28 +154,30 @@ def download_and_extract_text(pdf_url: str, max_chars: int = 30000) -> str | Non
             return _extract_text_fallback(pdf_content, max_chars)
 
         doc = fitz.open(stream=pdf_content, filetype="pdf")
+        page_count = len(doc)
         text_parts = []
         total_chars = 0
 
-        for page_num in range(min(len(doc), 20)):  # Max 20 pages
-            page = doc[page_num]
-            page_text = page.get_text()
-            if total_chars + len(page_text) > max_chars:
-                remaining = max_chars - total_chars
-                text_parts.append(page_text[:remaining])
-                total_chars = max_chars
-                break
-            text_parts.append(page_text)
-            total_chars += len(page_text)
-
-        doc.close()
+        try:
+            for page_num in range(min(page_count, 20)):  # Max 20 pages
+                page = doc[page_num]
+                page_text = page.get_text()
+                if total_chars + len(page_text) > max_chars:
+                    remaining = max_chars - total_chars
+                    text_parts.append(page_text[:remaining])
+                    total_chars = max_chars
+                    break
+                text_parts.append(page_text)
+                total_chars += len(page_text)
+        finally:
+            doc.close()
 
         if not text_parts or not any(p.strip() for p in text_parts):
             logger.warning("No text extracted from PDF (may be scanned/image-based)")
             return None
 
         full_text = "\n".join(text_parts)
-        logger.info(f"Extracted {len(full_text)} chars from PDF ({len(doc)} pages)")
+        logger.info(f"Extracted {len(full_text)} chars from PDF ({page_count} pages)")
         return full_text
 
     except Exception as e:
@@ -426,9 +442,11 @@ def deep_read_high_score_papers(
     deep_read_enabled = getattr(config, "_deep_read_enabled", True)
     if not deep_read_enabled:
         logger.info("Deep reading is disabled (DEEP_READ_ENABLED=false)")
+        for _, analysis in papers_with_analyses:
+            analysis.deep_read_status = "disabled"
         return papers_with_analyses
 
-    min_score = config.min_relevance_score
+    min_score = config.deep_read_min_score
     cache_dir = (
         Path(config.output_dir) / "cache" / "deep_read"
         if config.output_dir
@@ -439,11 +457,20 @@ def deep_read_high_score_papers(
     deep_read_count = 0
 
     for paper, analysis in papers_with_analyses:
+        if paper.source != PaperSource.ARXIV:
+            analysis.deep_read_status = "unsupported"
+            updated_pairs.append((paper, analysis))
+            continue
         if analysis.relevance_score >= min_score:
             result = deep_read_paper(paper, analysis, config, llm_client, cache_dir)
             if result:
                 analysis.deep_read = result
+                analysis.deep_read_status = "completed"
                 deep_read_count += 1
+            else:
+                analysis.deep_read_status = "failed"
+        else:
+            analysis.deep_read_status = "not_eligible"
         updated_pairs.append((paper, analysis))
 
     logger.info(f"Deep reading complete: {deep_read_count} papers analyzed")

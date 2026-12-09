@@ -7,9 +7,9 @@ Licensed under the MIT License
 
 from datetime import datetime
 from enum import Enum
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class PaperSource(str, Enum):
@@ -111,11 +111,28 @@ class DeepReadResult(BaseModel):
         }
 
 
+class AnalysisDimension(BaseModel):
+    """One evidence-backed dimension of academic relevance."""
+
+    score: float | None = Field(default=None, ge=0, le=10)
+    reason: str = ""
+    evidence: str = ""
+
+    @model_validator(mode="after")
+    def require_evidence_for_scored_dimensions(self):
+        if self.score is not None and not self.evidence.strip():
+            raise ValueError("Scored relevance dimensions must cite evidence")
+        return self
+
+
 class PaperAnalysis(BaseModel):
     """AI analysis results for a paper."""
 
     paper_id: str = Field(..., description="ID of the analyzed paper")
-    relevance_score: float = Field(..., ge=0, le=10, description="Relevance score 0-10")
+    relevance_score: float = Field(..., ge=0, le=10, description="Academic score 0-10")
+    dimensions: dict[str, AnalysisDimension] = Field(default_factory=dict)
+    evidence_confidence: Literal["high", "medium", "low"] = "low"
+    analysis_version: int = 2
     recommendation: bool = Field(..., description="Whether to recommend (yes/no)")
     summary: dict[str, str] = Field(..., description="Structured summary")
     keywords: list[str] = Field(default_factory=list, description="Extracted keywords")
@@ -128,8 +145,10 @@ class PaperAnalysis(BaseModel):
     deep_read: DeepReadResult | None = Field(
         None, description="Optional deep reading analysis for high-score papers"
     )
+    deep_read_status: Literal[
+        "pending", "disabled", "not_eligible", "unsupported", "completed", "failed"
+    ] = "pending"
 
-    # Structured summary fields (also included in summary dict)
     @property
     def tldr(self) -> str:
         return self.summary.get("tldr", "")
@@ -180,6 +199,10 @@ class Config(BaseModel):
     min_relevance_score: float = Field(
         5.0, description="Minimum score for recommendation"
     )
+    deep_read_min_score: float = Field(
+        8.0, ge=0, le=10, description="Minimum academic score for arXiv deep reading"
+    )
+    database_path: str = Field("data/radar.db", description="SQLite database path")
     archive_dir: str = Field(
         "data/all",
         description="Directory of JSONL archive for digest/quarterly aggregation",
@@ -210,6 +233,7 @@ class Config(BaseModel):
         self._llm_reasoning_effort = "low"
         self._debug = False
         self._deep_read_enabled = True
+        self._deep_read_min_score = self.deep_read_min_score
         self._llm_cache_enabled = True
         self._research_directions = ""
         self._public_website_url = ""

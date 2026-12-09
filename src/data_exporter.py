@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from .models import FeedConfig, Paper, PaperAnalysis, SourceConfig
+from .relevance import DIMENSION_LABELS
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +50,9 @@ def _record_to_paper_entry(rec: dict[str, Any]) -> dict[str, Any]:
         "feed_name": rec.get("feed_name", ""),
         "tags": rec.get("tags", []),
         "score": rec.get("score", 0),
+        "academic_score": rec.get("score", 0),
+        "dimensions": rec.get("dimension_scores", {}),
+        "evidence_confidence": rec.get("evidence_confidence", "low"),
         "recommended": rec.get("recommended", False),
         "analysis": {
             "tldr": rec.get("tldr", ""),
@@ -58,9 +62,12 @@ def _record_to_paper_entry(rec: dict[str, Any]) -> dict[str, Any]:
             "conclusion": rec.get("conclusion", ""),
             "keywords": rec.get("keywords", []),
             "direction": direction,
+            "dimensions": rec.get("dimension_scores", {}),
+            "evidence_confidence": rec.get("evidence_confidence", "low"),
             "processing_time": rec.get("analysis_timestamp", ""),
         },
         "deep_read": rec.get("deep_read"),
+        "deep_read_status": rec.get("deep_read_status", "unknown"),
     }
 
 
@@ -200,6 +207,9 @@ class DataExporter:
             )
             lines.append(f"- **Source**: {src_display}  |  **Feed**: {paper.feed_name}")
             lines.append(f"- **Direction**: {analysis.direction}")
+            lines.append(
+                f"- **Evidence confidence**: {analysis.evidence_confidence}"
+            )
             lines.append(f"- **Published**: {paper.published.strftime('%Y-%m-%d')}")
             lines.append(f"- **Authors**: {', '.join(paper.authors)}")
             lines.append(f"- **Link**: [{paper.link}]({paper.link})")
@@ -210,6 +220,22 @@ class DataExporter:
             lines.append("")
             lines.append(analysis.tldr or "*Not provided*")
             lines.append("")
+            if analysis.dimensions:
+                lines.append("### Academic relevance dimensions")
+                lines.append("")
+                for name, dimension in analysis.dimensions.items():
+                    score = (
+                        f"{dimension.score:.1f}/10"
+                        if dimension.score is not None
+                        else "Insufficient evidence"
+                    )
+                    lines.append(
+                        f"- **{DIMENSION_LABELS.get(name, name)}** ({score}): "
+                        f"{dimension.reason}"
+                    )
+                    if dimension.evidence:
+                        lines.append(f'  - Evidence: "{dimension.evidence}"')
+                lines.append("")
             if analysis.motivation:
                 lines.append("### Motivation")
                 lines.append("")
@@ -232,6 +258,22 @@ class DataExporter:
                 lines.append("")
             if analysis.keywords:
                 lines.append(f"*Keywords: {', '.join(analysis.keywords)}*")
+                lines.append("")
+            if analysis.deep_read:
+                lines.append("### Full-text deep reading")
+                lines.append("")
+                lines.append(analysis.deep_read.detailed_summary or "*No summary*")
+                for title, items in (
+                    ("Key contributions", analysis.deep_read.key_contributions),
+                    ("Strengths", analysis.deep_read.strengths),
+                    ("Limitations", analysis.deep_read.limitations),
+                ):
+                    if items:
+                        lines.append(f"**{title}**")
+                        lines.extend(f"- {item}" for item in items)
+                lines.append("")
+            else:
+                lines.append(f"*Deep-read status: {analysis.deep_read_status}*")
                 lines.append("")
 
             lines.append("---")
@@ -333,6 +375,12 @@ class DataExporter:
             "rss_fetch_date": paper.rss_fetch_date.isoformat(),
             # — AI analysis —
             "score": analysis.relevance_score,
+            "dimension_scores": {
+                name: dimension.model_dump()
+                for name, dimension in analysis.dimensions.items()
+            },
+            "evidence_confidence": analysis.evidence_confidence,
+            "analysis_version": analysis.analysis_version,
             "recommended": analysis.recommendation,
             "direction": analysis.direction,
             "tldr": analysis.tldr,
@@ -346,6 +394,7 @@ class DataExporter:
             "deep_read": analysis.deep_read.model_dump()
             if analysis.deep_read
             else None,
+            "deep_read_status": analysis.deep_read_status,
             # — pipeline metadata —
             "pipeline_run": run_timestamp.isoformat(),
         }

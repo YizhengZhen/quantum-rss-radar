@@ -1,6 +1,7 @@
 name: Test Email — SMTP Only
 
-# 仅测试 SMTP 连通性和邮件发送，不运行 pipeline
+# 仅测试 SMTP 连通性和邮件发送，不运行 pipeline。
+# 所有诊断结果都会写进 $GITHUB_STEP_SUMMARY（运行页可见），便于排查。
 on:
   workflow_dispatch:
     inputs:
@@ -13,193 +14,231 @@ jobs:
   test-smtp:
     runs-on: ubuntu-latest
 
+    env:
+      EMAIL_ENABLED:       ${{ secrets.EMAIL_ENABLED }}
+      EMAIL_SENDER:        ${{ secrets.EMAIL_SENDER }}
+      EMAIL_RECIPIENT:     ${{ secrets.EMAIL_RECIPIENT }}
+      EMAIL_SMTP_SERVER:   ${{ secrets.EMAIL_SMTP_SERVER }}
+      EMAIL_SMTP_PORT:     ${{ secrets.EMAIL_SMTP_PORT }}
+      EMAIL_SMTP_USERNAME: ${{ secrets.EMAIL_SMTP_USERNAME }}
+      EMAIL_SMTP_PASSWORD: ${{ secrets.EMAIL_SMTP_PASSWORD }}
+      RECIPIENT_OVERRIDE:  ${{ inputs.recipient_override }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       # ─────────────────────────────────────────────────────────────────
-      # Step 1: Network diagnostics
-      # 诊断 GitHub Actions runner 到 SMTP 服务器的网络连通性
+      # Step 1: Report which secrets are configured (names only, no values)
       # ─────────────────────────────────────────────────────────────────
-      - name: Network diagnostics
-        env:
-          EMAIL_SMTP_SERVER: ${{ secrets.EMAIL_SMTP_SERVER }}
-          EMAIL_SMTP_PORT:   ${{ secrets.EMAIL_SMTP_PORT }}
-        run: |
-          SERVER="$EMAIL_SMTP_SERVER"
-          CONFIGURED_PORT="${EMAIL_SMTP_PORT:-587}"
-
-          echo "=== Network Diagnostics ==="
-          echo "SMTP Server  : $SERVER"
-          echo "Configured Port: $CONFIGURED_PORT"
-          echo ""
-
-          check_port() {
-            local PORT=$1
-            local LABEL=$2
-            if timeout 10 bash -c "echo '' | nc -w 5 $SERVER $PORT 2>/dev/null"; then
-              echo "✅ Port $PORT ($LABEL): REACHABLE"
-            else
-              echo "❌ Port $PORT ($LABEL): UNREACHABLE or TIMED OUT"
-            fi
-          }
-
-          # Test configured port first
-          echo "--- Configured port: $CONFIGURED_PORT ---"
-          check_port "$CONFIGURED_PORT" "configured"
-
-          # Test other common ports
-          for TEST_PORT in 465 587 25; do
-            if [ "$TEST_PORT" != "$CONFIGURED_PORT" ]; then
-              echo ""
-              LABEL="STARTTLS"
-              [ "$TEST_PORT" = "465" ] && LABEL="SSL"
-              [ "$TEST_PORT" = "25"  ] && LABEL="legacy, expected blocked"
-              check_port "$TEST_PORT" "$LABEL"
-            fi
-          done
-
-          echo ""
-          echo "=== Runner IP (for server whitelist check) ==="
-          curl -s https://api.ipify.org && echo ""
-
-      # ─────────────────────────────────────────────────────────────────
-      # Step 2: Send test email
-      # 尝试 STARTTLS(587) 和 SSL(465) 两种方式发送
-      # ─────────────────────────────────────────────────────────────────
-      - name: Send test email
-        env:
-          EMAIL_SENDER:        ${{ secrets.EMAIL_SENDER }}
-          EMAIL_RECIPIENT:     ${{ secrets.EMAIL_RECIPIENT }}
-          EMAIL_SMTP_SERVER:   ${{ secrets.EMAIL_SMTP_SERVER }}
-          EMAIL_SMTP_PORT:     ${{ secrets.EMAIL_SMTP_PORT }}
-          EMAIL_SMTP_USERNAME: ${{ secrets.EMAIL_SMTP_USERNAME }}
-          EMAIL_SMTP_PASSWORD: ${{ secrets.EMAIL_SMTP_PASSWORD }}
-          RECIPIENT_OVERRIDE:  ${{ inputs.recipient_override }}
+      - name: Check configured secrets
         run: |
           python3 - <<'PYEOF'
-          import os, smtplib, socket
-          from email.mime.text import MIMEText
-          from email.mime.multipart import MIMEMultipart
+          import os
+
+          REQUIRED = [
+              "EMAIL_SENDER",
+              "EMAIL_RECIPIENT",
+              "EMAIL_SMTP_SERVER",
+              "EMAIL_SMTP_USERNAME",
+              "EMAIL_SMTP_PASSWORD",
+          ]
+          OPTIONAL = ["EMAIL_ENABLED", "EMAIL_SMTP_PORT"]
+
+          missing = [k for k in REQUIRED if not (os.environ.get(k) or "").strip()]
+
+          lines = ["### 🔑 Secret check", "",
+                   "| Secret | Configured |", "|---|---|"]
+          for key in REQUIRED + OPTIONAL:
+              value = (os.environ.get(key) or "").strip()
+              lines.append(f"| `{key}` | {'✅' if value else '❌ missing'} |")
+          lines.append("")
+
+          if (os.environ.get("EMAIL_ENABLED") or "").strip().lower() != "true":
+              lines.append("> ⚠️ `EMAIL_ENABLED` is not `true` — the daily pipeline "
+                           "will skip email even if SMTP works.")
+              lines.append("")
+
+          if missing:
+              lines.append("> ❌ Missing required secrets: " +
+                           ", ".join(f"`{m}`" for m in missing))
+              print("\n".join(lines))
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines) + "\n")
+              raise SystemExit(1)
+
+          print("\n".join(lines))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("\n".join(lines) + "\n")
+          PYEOF
+
+      # ─────────────────────────────────────────────────────────────────
+      # Step 2: Network diagnostics (TCP connect, no netcat dependency)
+      # ─────────────────────────────────────────────────────────────────
+      - name: Network diagnostics
+        run: |
+          python3 - <<'PYEOF'
+          import os
+          import socket
+          import urllib.request
+
+          server = (os.environ.get("EMAIL_SMTP_SERVER") or "").strip()
+          raw_port = (os.environ.get("EMAIL_SMTP_PORT") or "").strip().strip('"').strip("'")
+          configured = int(raw_port) if raw_port.isdigit() else 587
+
+          lines = ["### 🌐 Network diagnostics", "",
+                   f"- SMTP server: `{server}`",
+                   f"- Configured port: `{configured}`", ""]
+          print("\n".join(lines))
+
+          labels = {465: "SSL", 587: "STARTTLS", 25: "legacy (expected blocked)"}
+          ports = [configured] + [p for p in (465, 587, 25) if p != configured]
+          results = []
+          for port in ports:
+              label = labels.get(port, "custom")
+              try:
+                  with socket.create_connection((server, port), timeout=8):
+                      status = "✅ reachable"
+              except Exception as exc:
+                  status = f"❌ unreachable ({type(exc).__name__}: {exc})"
+              results.append(f"| `{port}` | {label} | {status} |")
+              print(f"Port {port} ({label}): {status}")
+
+          try:
+              ip = urllib.request.urlopen("https://api.ipify.org", timeout=10).read().decode().strip()
+          except Exception as exc:
+              ip = f"<lookup failed: {exc}>"
+          results.append("")
+          results.append(f"Runner public IP (for SMTP whitelist): `{ip}`")
+
+          output = "\n".join(["| Port | Mode | Result |", "|---|---|---|"] + results)
+          print(output)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("### 🌐 Network diagnostics\n\n" + output + "\n")
+          PYEOF
+
+      # ─────────────────────────────────────────────────────────────────
+      # Step 3: Send test email (configured port first, then 465 / 587)
+      # ─────────────────────────────────────────────────────────────────
+      - name: Send test email
+        run: |
+          python3 - <<'PYEOF'
+          import os
+          import smtplib
+          import ssl
           from datetime import datetime, timezone
+          from email.mime.multipart import MIMEMultipart
+          from email.mime.text import MIMEText
 
-          sender      = os.environ["EMAIL_SENDER"]
-          recipient   = os.environ.get("RECIPIENT_OVERRIDE") or os.environ["EMAIL_RECIPIENT"]
-          smtp_server = os.environ["EMAIL_SMTP_SERVER"]
-          smtp_port   = int(os.environ.get("EMAIL_SMTP_PORT", "587"))
-          username    = os.environ["EMAIL_SMTP_USERNAME"]
-          password    = os.environ["EMAIL_SMTP_PASSWORD"]
-          run_time    = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+          def env(name, default=""):
+              return (os.environ.get(name) or default).strip()
 
+          sender = env("EMAIL_SENDER")
+          recipient = env("RECIPIENT_OVERRIDE") or env("EMAIL_RECIPIENT")
+          server = env("EMAIL_SMTP_SERVER")
+          username = env("EMAIL_SMTP_USERNAME")
+          password = os.environ.get("EMAIL_SMTP_PASSWORD") or ""
+
+          raw_port = env("EMAIL_SMTP_PORT").strip('"').strip("'")
+          configured = int(raw_port) if raw_port.isdigit() else 587
+
+          run_time = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
           subject = f"[TEST] Quantum RSS Radar SMTP Test — {run_time}"
-          body_html = f"""
-          <html><body>
-          <h2>✅ Quantum RSS Radar — SMTP 测试成功</h2>
-          <p><b>发送时间：</b>{run_time}</p>
-          <p><b>SMTP 服务器：</b>{smtp_server}:{smtp_port}</p>
-          <p><b>发件人：</b>{sender}</p>
-          <p><b>收件人：</b>{recipient}</p>
-          <hr>
-          <p>如果您收到此邮件，说明 SMTP 配置完全正确 ✅</p>
-          <p><small>由 GitHub Actions 自动发送 — Quantum RSS Radar</small></p>
-          </body></html>"""
+
+          def domain_of(address):
+              return address.split("@")[-1] if "@" in address else "<invalid>"
+
+          config_lines = [
+              f"- Server: `{server}:{configured}`",
+              f"- Sender domain: `{domain_of(sender)}`",
+              f"- Recipient domain: `{domain_of(recipient)}`",
+          ]
+
+          def finish(ok, detail_lines):
+              body = "\n".join(["### 📧 SMTP test result", ""] +
+                               [f"- Result: {'✅ sent' if ok else '❌ failed'}"] +
+                               config_lines + [""] + detail_lines)
+              print(body)
+              summary = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary:
+                  with open(summary, "a", encoding="utf-8") as fh:
+                      fh.write(body + "\n")
+              return 0 if ok else 1
+
+          missing = [k for k in ("EMAIL_SENDER", "EMAIL_RECIPIENT", "EMAIL_SMTP_SERVER",
+                                 "EMAIL_SMTP_USERNAME", "EMAIL_SMTP_PASSWORD")
+                     if not env(k)]
+          if missing:
+              raise SystemExit(finish(False, [f"Missing secrets: {', '.join(missing)}"]))
+          if domain_of(recipient) == "<invalid>":
+              raise SystemExit(finish(False, ["`EMAIL_RECIPIENT` is empty or invalid."]))
 
           msg = MIMEMultipart("alternative")
           msg["Subject"] = subject
-          msg["From"]    = sender
-          msg["To"]      = recipient
-          msg.attach(MIMEText(body_html, "html"))
+          msg["From"] = sender
+          msg["To"] = recipient
           msg.attach(MIMEText(f"SMTP Test OK — {run_time}", "plain"))
+          msg.attach(MIMEText(
+              f"<html><body><h2>✅ Quantum RSS Radar — SMTP 测试成功</h2>"
+              f"<p><b>发送时间：</b>{run_time}</p>"
+              f"<p><b>SMTP 服务器：</b>{server}:{configured}</p>"
+              f"<p><b>发件人：</b>{sender}</p><p><b>收件人：</b>{recipient}</p>"
+              f"<hr><p>如果您收到此邮件，说明 SMTP 配置完全正确 ✅</p>"
+              f"<p><small>由 GitHub Actions 自动发送 — Quantum RSS Radar</small></p>"
+              f"</body></html>",
+              "html",
+          ))
 
-          last_error = None
+          errors = []
+          attempts = [(configured, "ssl" if configured == 465 else "starttls")]
+          for fallback in (465, 587):
+              if fallback != configured:
+                  attempts.append((fallback, "ssl" if fallback == 465 else "starttls"))
 
-          # ── Build port list: configured port FIRST, then fallback ────
-          # Port 465 → SSL, Port 587 → STARTTLS, others → STARTTLS
-          def mode_for_port(p):
-              return "ssl" if p == 465 else "starttls"
-
-          # ── Print config summary (without secrets) ───────────────────
-          sender_domain   = sender.split('@')[-1]   if '@' in sender   else 'INVALID'
-          recipient_domain = recipient.split('@')[-1] if '@' in recipient else 'INVALID'
-          print(f"SMTP Server  : {smtp_server}:{smtp_port}")
-          print(f"Sender       : ***@{sender_domain}")
-          print(f"Recipient    : ***@{recipient_domain}")
-          if recipient_domain == 'INVALID':
-              print("❌ ERROR: EMAIL_RECIPIENT is empty or invalid!")
-              exit(1)
-
-          ports_to_try = [(smtp_port, mode_for_port(smtp_port))]
-          print(f"Configured port: {smtp_port} ({mode_for_port(smtp_port).upper()})")
-
-          # Add fallback only if different from configured
-          for fallback_port in [465, 587]:
-              if fallback_port != smtp_port:
-                  ports_to_try.append((fallback_port, mode_for_port(fallback_port)))
-
-          for port, mode in ports_to_try:
-              print(f"\nTrying {smtp_server}:{port} ({mode.upper()}) ...")
+          for port, mode in attempts:
+              print(f"Trying {server}:{port} ({mode.upper()}) ...")
               try:
                   if mode == "ssl":
-                      import ssl
-                      ctx = ssl.create_default_context()
-                      with smtplib.SMTP_SSL(smtp_server, port, timeout=30, context=ctx) as server:
-                          server.login(username, password)
-                          server.send_message(msg)
+                      with smtplib.SMTP_SSL(server, port, timeout=30,
+                                            context=ssl.create_default_context()) as smtp:
+                          smtp.login(username, password)
+                          smtp.send_message(msg)
                   else:
-                      with smtplib.SMTP(smtp_server, port, timeout=30) as server:
-                          server.ehlo()
-                          server.starttls()
-                          server.ehlo()
-                          server.login(username, password)
-                          server.send_message(msg)
-                  print(f"✅ Email sent successfully via {smtp_server}:{port} ({mode.upper()})")
-                  print(f"   Recipient: {recipient}")
-                  exit(0)
-              except Exception as e:
-                  print(f"❌ Failed on port {port} ({mode}): {type(e).__name__}: {e}")
-                  last_error = e
+                      with smtplib.SMTP(server, port, timeout=30) as smtp:
+                          smtp.ehlo()
+                          smtp.starttls(context=ssl.create_default_context())
+                          smtp.ehlo()
+                          smtp.login(username, password)
+                          smtp.send_message(msg)
+              except Exception as exc:
+                  message = f"port {port} ({mode}): {type(exc).__name__}: {exc}"
+                  errors.append(message)
+                  print(f"❌ {message}")
+                  continue
+              print(f"✅ Email sent via {server}:{port} ({mode.upper()})")
+              raise SystemExit(finish(True, [f"- Delivered via port `{port}` ({mode.upper()})"]))
 
-          # All attempts failed
-          print(f"\n❌ All SMTP attempts failed. Last error: {last_error}")
-          print("""
-          ════════════════════════════════════════════════════════
-          TROUBLESHOOTING for Outlook.com / Office365:
-          ════════════════════════════════════════════════════════
-          1. Enable SMTP AUTH in Outlook settings:
-             https://outlook.live.com/mail/0/options/mail/accounts/popImap
-             → Turn on "Let devices and apps use POP"
-             → SMTP AUTH must be enabled
-
-          2. GitHub Actions runs on Azure. Microsoft may block
-             SMTP from Azure to Outlook.com. Consider using:
-             • QQ Mail:     smtp.qq.com      port 587  (STARTTLS)
-             • 163 Mail:    smtp.163.com     port 465  (SSL)
-             • Gmail:       smtp.gmail.com   port 587  (App Password required)
-             • SendGrid:    smtp.sendgrid.net port 587  (free 100/day)
-
-          3. For Gmail — use an App Password:
-             Google Account → Security → 2-Step Verification
-             → App passwords → Generate
-
-          4. For QQ/163 — use SMTP authorization code:
-             QQ Mail settings → Account → Enable SMTP → Get auth code
-          ════════════════════════════════════════════════════════
-          """)
-          exit(1)
+          raise SystemExit(finish(False, [
+              "Attempts:",
+          ] + [f"  - {e}" for e in errors] + [
+              "",
+              "Common causes: SMTP AUTH disabled on the mailbox, app-password required, "
+              "or the provider blocks SMTP from Azure runners — QQ/163/Gmail/SendGrid all work.",
+          ]))
           PYEOF
 
       - name: Summary
         if: always()
         run: |
-          echo "## 📧 SMTP 连通性测试结果" >> $GITHUB_STEP_SUMMARY
+          echo "## 📧 SMTP 连通性测试" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**运行时间:** $(date -u)" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "查看 **Network diagnostics** 步骤日志确认端口是否可达。" >> $GITHUB_STEP_SUMMARY
+          echo "结果见上方各步骤的输出与表格；失败时请对照常见原因：" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### 常见原因（连接超时）" >> $GITHUB_STEP_SUMMARY
           echo "| 原因 | 解决方案 |" >> $GITHUB_STEP_SUMMARY
           echo "|---|---|" >> $GITHUB_STEP_SUMMARY
+          echo "| Secret 缺失 | Settings → Secrets and variables → Actions 补齐 EMAIL_* |" >> $GITHUB_STEP_SUMMARY
           echo "| Outlook SMTP AUTH 未开启 | 登录 outlook.com → 设置 → 邮件 → 同步邮件 → 开启 POP/SMTP |" >> $GITHUB_STEP_SUMMARY
-          echo "| Azure→Office365 SMTP 被微软限制 | 换用 QQ/163/Gmail/SendGrid |" >> $GITHUB_STEP_SUMMARY
-          echo "| 端口 587 被封 | 尝试端口 465 (SSL)，代码已自动重试 |" >> $GITHUB_STEP_SUMMARY
+          echo "| Azure→Office365 SMTP 被限制 | 换用 QQ/163/Gmail/SendGrid |" >> $GITHUB_STEP_SUMMARY
+          echo "| 端口 587 被封 | 代码已自动尝试 465 (SSL) |" >> $GITHUB_STEP_SUMMARY

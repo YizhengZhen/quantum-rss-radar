@@ -74,6 +74,8 @@ def load_config() -> Config:
     archive_dir = os.getenv("ARCHIVE_DIR") or "data/all"
     quarter_window_days = int(os.getenv("QUARTER_WINDOW_DAYS") or "90")
     quarterly_top_n = int(os.getenv("QUARTERLY_TOP_N") or "50")
+    deep_read_min_score = float(os.getenv("DEEP_READ_MIN_SCORE") or "8.0")
+    database_path = os.getenv("DATABASE_PATH") or "data/radar.db"
 
     # Get advanced settings
     rss_timeout = int(os.getenv("RSS_TIMEOUT") or "30")
@@ -100,6 +102,8 @@ def load_config() -> Config:
         archive_dir=archive_dir,
         quarter_window_days=quarter_window_days,
         quarterly_top_n=quarterly_top_n,
+        deep_read_min_score=deep_read_min_score,
+        database_path=database_path,
         output_dir=output_dir,
         web_dir=web_dir,
     )
@@ -113,6 +117,7 @@ def load_config() -> Config:
     config._debug = debug
     config._jekyll_site_dir = "jekyll_site/_site"
     config._deep_read_enabled = os.getenv("DEEP_READ_ENABLED", "true").lower() == "true"
+    config._deep_read_min_score = deep_read_min_score
     config._llm_cache_enabled = os.getenv("LLM_CACHE_ENABLED", "true").lower() == "true"
     config._arxiv_doi_enrich = os.getenv("ARXIV_DOI_ENRICH", "false").lower() == "true"
     config._public_website_url = os.getenv("PUBLIC_WEBSITE_URL", "")

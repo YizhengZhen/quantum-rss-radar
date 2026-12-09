@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # 允许 push 到 data 分支
+      pages: write # 允许 configure-pages 在 Pages 未启用时自动启用
 
     steps:
       - name: Checkout repository
@@ -134,6 +135,35 @@ jobs:
           bundle config set path 'vendor/bundle'
           bundle install --jobs 4 --retry 3
 
+      # Ask GitHub for this repo's Pages settings (base path, origin).
+      # `enablement: true` also turns Pages on (build type "workflow") when it
+      # is not configured yet, so the deploy job below can publish on the
+      # first run. Failure is non-fatal: we fall back to /<repo-name>.
+      - name: Configure Pages
+        id: pages
+        if: success()
+        continue-on-error: true
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      # Repos created with the legacy "Deploy from a branch" source ignore
+      # artifacts uploaded here, which leaves the site frozen on an old build.
+      # Force build_type=workflow so deploy-pages can publish (no-op when the
+      # setting is already "GitHub Actions").
+      - name: Ensure Pages source is GitHub Actions
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api --method PUT "repos/${{ github.repository }}/pages" \
+               -f build_type=workflow >/dev/null 2>&1; then
+            echo "Pages build type set to workflow (GitHub Actions)"
+          else
+            echo "⚠ Could not update Pages build type — enable Settings → Pages → Source: GitHub Actions manually"
+          fi
+
       - name: Build Jekyll Site
         if: success()
         env:
@@ -142,9 +172,13 @@ jobs:
           echo "Building Jekyll site..."
           cd jekyll_site
 
-          # Set baseurl for GitHub Pages deployment
-          # Use PUBLIC_REPO_NAME secret, or default to repository name
-          BASEURL="${JEKYLL_BASEURL:-/${{ github.event.repository.name }}}"
+          # Set baseurl for GitHub Pages deployment. Prefer the value reported
+          # by configure-pages (authoritative for this repo), then the legacy
+          # PUBLIC_REPO_NAME secret, then the repository name.
+          BASEURL="${{ steps.pages.outputs.base_path }}"
+          if [ -z "$BASEURL" ]; then
+            BASEURL="${JEKYLL_BASEURL:-/${{ github.event.repository.name }}}"
+          fi
           echo "Using baseurl: $BASEURL"
 
           # Build Jekyll site with proper baseurl for sub-path deployment
@@ -158,6 +192,15 @@ jobs:
             echo "Error: Jekyll site not built properly"
             exit 1
           fi
+
+      # Publish the freshly built site to GitHub Pages.
+      # Requires repo setting: Settings → Pages → Source = "GitHub Actions"
+      # (configure-pages above enables it automatically when allowed).
+      - name: Upload Pages artifact
+        if: success()
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: jekyll_site/_site
 
       - name: Upload pipeline artifacts
         if: always()
@@ -428,6 +471,26 @@ jobs:
           echo "- RSS Sources: 21 sources (arXiv × 3, Nature × 5, Science × 2, APS × 8, Other × 3)" >> $GITHUB_STEP_SUMMARY
           echo "- GitHub Secrets used: LLM_API_KEY, LLM_BASE_URL, LLM_MODEL" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Architecture:** GitHub Pages (built by workflow, deployed from master)" >> $GITHUB_STEP_SUMMARY
+          echo "**Architecture:** Jekyll site built and deployed to GitHub Pages by this workflow" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "Pipeline completed successfully!" >> $GITHUB_STEP_SUMMARY
+
+  # ─────────────────────────────────────────────────────────────────
+  # Publish the site: consumes the artifact uploaded by run-pipeline and
+  # deploys it with the Pages deployment API. Kept in its own job so the
+  # `github-pages` environment (and its required approvals, if any) only
+  # gates publishing, never the data pipeline.
+  # ─────────────────────────────────────────────────────────────────
+  deploy-pages:
+    needs: run-pipeline
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

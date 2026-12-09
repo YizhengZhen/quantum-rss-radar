@@ -10,7 +10,11 @@
 # 1. 克隆并安装依赖
 git clone https://github.com/YizhengZhen/quantum-rss-radar.git
 cd quantum-rss-radar
-uv venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+
+# Windows PowerShell：默认环境放在用户目录 C:\Users\<you>\.venvs\qrss
+.\scripts\uv-qrss.ps1 sync
+# Linux/macOS：先在当前 shell 中设置用户目录环境，此后 uv 命令沿用它
+export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/qrss"
 uv sync
 
 # 2. 配置环境变量
@@ -18,16 +22,36 @@ cp .env.example .env
 # 编辑 .env，至少填入 LLM_API_KEY
 
 # 3. 测试运行（10 篇论文快速验证）
-python -m src.orchestrator_jekyll --test
+# Windows PowerShell:
+.\scripts\uv-qrss.ps1 run python -m src.orchestrator_jekyll --test
+# Linux/macOS:
+uv run python -m src.orchestrator_jekyll --test
 
 # 4. 全量运行
-python -m src.orchestrator_jekyll
+.\scripts\uv-qrss.ps1 run python -m src.orchestrator_jekyll
+# Linux/macOS: uv run python -m src.orchestrator_jekyll
 
 # 5. 查看日志
 Get-Content quantum_rss_radar_jekyll.log -Wait   # Windows PowerShell
 # 或
 tail -f quantum_rss_radar_jekyll.log              # Linux/macOS
 ```
+
+### 本地推荐服务
+
+```powershell
+# PowerShell：安装依赖时会自动使用 $HOME\.venvs\qrss
+.\scripts\uv-qrss.ps1 sync
+.\scripts\uv-qrss.ps1 run python -m src.orchestrator_jekyll --format all
+# 先构建 Jekyll 页面（需 Ruby + Bundler），再启动同源 API/网站
+Set-Location jekyll_site
+bundle install
+bundle exec jekyll build
+Set-Location ..
+& "$HOME\.venvs\qrss\Scripts\uvicorn.exe" src.api:app --host 127.0.0.1 --port 8000
+```
+
+打开 `http://127.0.0.1:8000/`。本地服务仅监听回环地址；不需要配置邮件。`.env` 中设置 LLM API 和 `DEEP_READ_MIN_SCORE`（默认 8.0），精读仅针对 arXiv 全文。
 
 ---
 
@@ -56,6 +80,8 @@ LLM_MAX_TOKENS=2500               # 可选：单次输出上限（思考+正文�
 # ===== 处理控制 =====
 MAX_PAPERS_PER_FEED=50            # 每源最大论文数
 MIN_RELEVANCE_SCORE=5.0           # 最低评分（低于此不推荐）
+DEEP_READ_MIN_SCORE=8.0           # arXiv 全文精读门槛，独立于推荐分数
+DATABASE_PATH=data/radar.db       # SQLite 论文与反馈数据库
 LLM_CACHE_ENABLED=true            # 是否启用缓存
 
 # ===== 邮件推送 =====
@@ -70,13 +96,35 @@ EMAIL_RECIPIENT="your-email@gmail.com"
 # ===== GitHub / 部署 =====
 GITHUB_TOKEN="ghp_..."            # 用于 deploy_to_public_repo.py
 PUBLIC_WEBSITE_URL="https://yizhengzhen.github.io/quantum-rss-radar/"
+
+# ===== API / Docker / 服务器 =====
+API_USERNAME=""                   # 本机 loopback API 可留空；Docker/服务器需配置
+API_PASSWORD=""                   # 服务器外网访问必须使用 HTTPS/TLS
+WEB_BIND="127.0.0.1"              # Compose 本机默认绑定回环地址
 ```
+
+本机 API 默认仅监听 `127.0.0.1`。Docker/服务器使用 `API_USERNAME`、
+`API_PASSWORD` 启用单用户登录；服务器外网访问必须经 TLS 反向代理，并对登录
+请求设置限速。配置登录凭据后，整个 dashboard（不只是数据 API）都会要求登录；
+登录页面由本服务提供。
 
 ---
 
 ## 3. 本地调试脚本
 
+Windows PowerShell 使用 wrapper，确保 `uv` 不会在项目目录重新创建 `.venv`：
+
+```powershell
+.\scripts\uv-qrss.ps1 run python scripts/inspect_results.py
+.\scripts\uv-qrss.ps1 run python scripts/rerun_analysis.py --sample 20
+.\scripts\uv-qrss.ps1 run python scripts/rerun_analysis.py data/all/aps/data_2026-06-05_084953.jsonl --sample 50
+.\scripts\uv-qrss.ps1 run python scripts/rerun_analysis.py --dry-run
+```
+
+Linux/macOS 使用以下命令：
+
 ```bash
+export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/qrss"
 # 查看历史评分分布（按来源/期刊）
 uv run python scripts/inspect_results.py
 
@@ -95,21 +143,29 @@ uv run python scripts/rerun_analysis.py --dry-run
 ## 4. Docker 部署
 
 ```bash
-# 方式 1：docker-compose（推荐）
-docker-compose up --build
+# 1. 复制 .env.example 为 .env，填入 LLM_API_KEY 和 API_USERNAME/API_PASSWORD
+# 2. 启动网站/API
+docker compose up --build -d web
+
+# 定时抓取任务由宿主机 Windows Task Scheduler / Linux cron 触发：
+docker compose --profile pipeline run --rm pipeline
 
 # 方式 2：手动构建
 docker build -t quantum-rss-radar .
 docker run --env-file .env quantum-rss-radar
 ```
 
-`docker-compose.yaml` 已配置了挂载 `data/` 目录，确保数据库和缓存持久化。
+`docker-compose.yaml` 将 `data/` 与生成的 Jekyll 数据/页面挂载为持久化共享目录。Docker 模式必须为 API 设置 `API_USERNAME` 和 `API_PASSWORD`；服务器公网访问还必须经 TLS 反向代理。容器本身不内置定时器，按需在宿主机计划任务中运行 `docker compose --profile pipeline run --rm pipeline`；该命令会重跑 pipeline 并重建共享 dashboard。不要将 `.env`、SQLite 数据库或用户反馈提交到 Git。
 
 ---
 
 ## 5. GitHub Actions 自动化
 
 `.github/workflows/daily-pipeline.yaml` 每日北京时间 14:00（UTC 06:00）自动执行完整 pipeline——在 arXiv 每日美国午夜刷新（约北京 12:00）之后运行，确保中国大陆当天即可抓到当天数据。
+
+`.github/workflows/test.yaml` 会在代码 push、针对 `master` 的 PR 或手动触发时运行
+Python 测试、前端语法检查和 Jekyll 构建。GitHub Pages 仍是只读静态发布；需要反馈
+持久化时，请使用本地服务或带持久化 `data/` 的 Docker/服务器部署。
 
 所需 Secrets（在 GitHub repo → Settings → Secrets → Actions 中配置）：
 

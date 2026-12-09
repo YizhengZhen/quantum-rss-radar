@@ -15,9 +15,10 @@
 | 功能 | 说明 |
 |------|------|
 | 📡 **RSS 初步获取** | 从配置的 RSS 源获取最新论文标题 + 摘要 |
-| 🎯 **按研究方向自动评分** | LLM 按你定义的 `research_directions.md` 评分 (0-10) |
+| 🎯 **多维相关性分析** | 分别评估主题、方法、结果价值、新颖性和可迁移性，附证据与置信度 |
+| 👍 **个性化反馈** | 本地/服务器 dashboard 的点赞/点踩保存到 SQLite，影响后续同类论文排序；GitHub Pages 为只读 |
 | 📝 **高评分论文摘要报告** | 评分 ≥ 阈值 → 生成结构化摘要（TLDR / 动机 / 方法 / 结果 / 结论） |
-| 📄 **arXiv 全文深度阅读** | 评分极高 → 自动下载 PDF 全文再分析，生成 Note |
+| 📄 **arXiv 全文深度阅读** | 学术评分达到可配置阈值（默认 8.0）→ 下载 PDF 并生成精读分析 |
 | 📧 **按源邮件推送** | 每个 feed 在 `config/rss_sources.yaml` 里独立设 `update_frequency` / `min_score` / `max_items`；相同频率的 feed 合并为一封邮件（工作日 arXiv / 周末期刊 / 月度 Nature+Science / 季度） |
 | 🌐 **季度高分网页** | 网页展示最近一个季度、打分最高的文章，分为 **Preprints / Publications** 两个 Tab |
 | 🔗 **确定性去重** | arXiv 的 v1/v2 等不同版本、以及 arXiv 与期刊版都视为**不同文章**（不做跨源合并）；期刊按 DOI 去重，arXiv 按带版本的 id |
@@ -36,7 +37,7 @@
 | 🌍 **全 RSS 覆盖** | 纯 RSS 无需爬虫，零法律风险，覆盖 arXiv / Nature / Science / APS / IEEE / ACM 等 |
 | 🎯 **研究方向定制** | 写一个 `research_directions.md`，LLM 自动按你的兴趣打分 |
 | 💰 **节省 Token** | LLM 缓存机制（`llm_cache.json`）：已分析论文跳过 API，节省 50-80% 费用 |
-| 🤖 **少爬虫原则** | 只对评分极高的论文才下载 PDF 深度阅读（默认前 5%），其余仅靠摘要 |
+| 🤖 **可配置精读成本** | 只精读达到阈值的 arXiv 论文；普通候选分析依据摘要 |
 | 🔒 **私人部署** | 论文数据不出你的 GitHub 仓库 / 服务器，隐私安全 |
 | ♻️ **增量运行** | 每天只处理新论文，不重复分析已看过的 |
 | 🔌 **模块化（可替换 LLM）** | 支持 OpenAI / DeepSeek / Azure / 本地 Ollama，切换只需改 `.env` |
@@ -90,7 +91,9 @@ git clone https://github.com/YizhengZhen/quantum-rss-radar.git && cd quantum-rss
 
 3. **启用 GitHub Pages** — **Settings → Pages** → Source: "GitHub Actions"
 
-4. 系统自动每日 08:00 UTC 运行，部署到 `https://你的用户名.github.io/quantum-rss-radar/`
+4. 系统自动每日 06:00 UTC（北京时间 14:00）运行，部署到 `https://你的用户名.github.io/quantum-rss-radar/`
+
+> 排查邮件请到 Actions 页手动运行 **Test Email — SMTP Only**：它会在运行摘要里列出缺失的 Secret、端口连通性和具体的 SMTP 错误。
 
 ### 方式二：仅 GitHub Pages（无邮件）
 
@@ -100,11 +103,19 @@ git clone https://github.com/YizhengZhen/quantum-rss-radar.git && cd quantum-rss
 
 ```bash
 cp .env.example .env   # 填入 LLM_API_KEY
-uv venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-uv sync
-python -m src.orchestrator_jekyll --test   # 测试模式（10 篇）
-# 或 docker-compose up
+# Windows PowerShell：默认虚拟环境为 $HOME\.venvs\qrss
+.\scripts\uv-qrss.ps1 sync
+.\scripts\uv-qrss.ps1 run python -m src.orchestrator_jekyll --test
+# 本地 dashboard/API：先构建 Jekyll，再启动
+Set-Location jekyll_site; bundle exec jekyll build; Set-Location ..
+& "$HOME\.venvs\qrss\Scripts\uvicorn.exe" src.api:app --host 127.0.0.1 --port 8000
 ```
+
+在 Docker/服务器模式下，设置 `API_USERNAME`、`API_PASSWORD`，用
+`docker compose up --build -d web` 启动 dashboard/API；由 Windows 任务计划程序或
+Linux cron 定时执行 `docker compose --profile pipeline run --rm pipeline`；该命令会
+采集新文章并重建与 web 容器共享的 dashboard。
+服务器公网访问必须配置 TLS 反向代理。关闭邮件不影响采集、分析、反馈或精读。
 
 **输出路径：**
 
@@ -124,8 +135,6 @@ Pipeline 流程、模块架构、数据模型、关键设计决策详见 **[DEVE
 
 ### 🔮 待实现
 
-- Web UI 管理面板 — 可视化运行记录、手动触发
-- 论文收藏 / 忽略机制 — 基于反馈优化评分
 - 极高分论文 Note 格式自定义 — 深度阅读生成 Note 的模板配置
 
 ---

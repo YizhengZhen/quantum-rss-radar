@@ -15,6 +15,7 @@ Licensed under the MIT License
 import json
 import logging
 import sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -71,6 +72,9 @@ class RadarDatabase:
 
                     -- AI analysis
                     score REAL NOT NULL DEFAULT 0.0,
+                    dimension_scores TEXT NOT NULL DEFAULT '{}',
+                    evidence_confidence TEXT NOT NULL DEFAULT 'low',
+                    analysis_version INTEGER NOT NULL DEFAULT 1,
                     recommended INTEGER NOT NULL DEFAULT 0,
                     direction TEXT NOT NULL DEFAULT '',
                     tldr TEXT NOT NULL DEFAULT '',
@@ -83,6 +87,7 @@ class RadarDatabase:
 
                     -- Deep reading (optional)
                     deep_read TEXT,
+                    deep_read_status TEXT NOT NULL DEFAULT 'unknown',
 
                     -- Pipeline metadata
                     first_seen TEXT NOT NULL DEFAULT (datetime('now')),
@@ -105,6 +110,17 @@ class RadarDatabase:
                     duration_seconds REAL NOT NULL DEFAULT 0.0,
                     status TEXT NOT NULL DEFAULT 'completed'
                 );
+
+                CREATE TABLE IF NOT EXISTS paper_feedback (
+                    profile_id TEXT NOT NULL,
+                    paper_id TEXT NOT NULL REFERENCES papers(id) ON DELETE CASCADE,
+                    vote INTEGER NOT NULL CHECK (vote IN (-1, 1)),
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    PRIMARY KEY (profile_id, paper_id)
+                );
+                CREATE INDEX IF NOT EXISTS idx_paper_feedback_profile_vote
+                    ON paper_feedback(profile_id, vote);
             """)
             self._ensure_columns(conn)
             conn.commit()
@@ -117,21 +133,21 @@ class RadarDatabase:
 
     def _ensure_columns(self, conn: sqlite3.Connection):
         """Idempotently add columns added after the original schema (migrations)."""
-        try:
-            cols = {
-                row["name"]
-                for row in conn.execute("PRAGMA table_info(papers)").fetchall()
-            }
-            if "doi" not in cols:
-                conn.execute(
-                    "ALTER TABLE papers ADD COLUMN doi TEXT NOT NULL DEFAULT ''"
-                )
-            if "alternate_link" not in cols:
-                conn.execute(
-                    "ALTER TABLE papers ADD COLUMN alternate_link TEXT NOT NULL DEFAULT ''"
-                )
-        except Exception as e:
-            logger.warning(f"Failed to ensure DB columns (doi/alternate_link): {e}")
+        cols = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(papers)").fetchall()
+        }
+        migrations = {
+            "doi": "ALTER TABLE papers ADD COLUMN doi TEXT NOT NULL DEFAULT ''",
+            "alternate_link": "ALTER TABLE papers ADD COLUMN alternate_link TEXT NOT NULL DEFAULT ''",
+            "dimension_scores": "ALTER TABLE papers ADD COLUMN dimension_scores TEXT NOT NULL DEFAULT '{}'",
+            "evidence_confidence": "ALTER TABLE papers ADD COLUMN evidence_confidence TEXT NOT NULL DEFAULT 'low'",
+            "analysis_version": "ALTER TABLE papers ADD COLUMN analysis_version INTEGER NOT NULL DEFAULT 1",
+            "deep_read_status": "ALTER TABLE papers ADD COLUMN deep_read_status TEXT NOT NULL DEFAULT 'unknown'",
+        }
+        for column, statement in migrations.items():
+            if column not in cols:
+                conn.execute(statement)
 
     # ── Paper CRUD ──────────────────────────────────────────
 
@@ -145,9 +161,7 @@ class RadarDatabase:
         """
         Insert or update papers in the database.
 
-        Uses INSERT OR REPLACE so that re-analyzing the same paper
-        (e.g., same arxiv ID appearing on different days) updates
-        the existing record rather than creating duplicates.
+        Uses an UPDATE-on-conflict upsert so related feedback rows are preserved.
 
         Args:
             papers_with_analyses: List of (paper, analysis) tuples
@@ -182,23 +196,60 @@ class RadarDatabase:
 
                 conn.execute(
                     """
-                    INSERT OR REPLACE INTO papers (
+                    INSERT INTO papers (
                         id, title, authors, abstract, link, doi, alternate_link,
                         published_date, source, source_display_name, source_color,
                         feed_name, tags, rss_fetch_date,
-                        score, recommended, direction,
+                        score, dimension_scores, evidence_confidence, analysis_version,
+                        recommended, direction,
                         tldr, motivation, method, result, conclusion,
                         keywords, analysis_timestamp, deep_read,
+                        deep_read_status,
                         last_updated, pipeline_run
                     ) VALUES (
                         ?, ?, ?, ?, ?, ?, ?,
                         ?, ?, ?, ?,
                         ?, ?, ?,
-                        ?, ?, ?,
                         ?, ?, ?, ?, ?,
+                        ?, ?, ?, ?, ?, ?,
                         ?, ?, ?,
-                        datetime('now'), ?
+                        ?, datetime('now'), ?
                     )
+                    ON CONFLICT(id) DO UPDATE SET
+                        title=excluded.title,
+                        authors=excluded.authors,
+                        abstract=excluded.abstract,
+                        link=excluded.link,
+                        doi=excluded.doi,
+                        alternate_link=excluded.alternate_link,
+                        published_date=excluded.published_date,
+                        source=excluded.source,
+                        source_display_name=excluded.source_display_name,
+                        source_color=excluded.source_color,
+                        feed_name=excluded.feed_name,
+                        tags=excluded.tags,
+                        rss_fetch_date=excluded.rss_fetch_date,
+                        score=excluded.score,
+                        dimension_scores=excluded.dimension_scores,
+                        evidence_confidence=excluded.evidence_confidence,
+                        analysis_version=excluded.analysis_version,
+                        recommended=excluded.recommended,
+                        direction=excluded.direction,
+                        tldr=excluded.tldr,
+                        motivation=excluded.motivation,
+                        method=excluded.method,
+                        result=excluded.result,
+                        conclusion=excluded.conclusion,
+                        keywords=excluded.keywords,
+                        analysis_timestamp=excluded.analysis_timestamp,
+                        deep_read=COALESCE(excluded.deep_read, papers.deep_read),
+                        deep_read_status=CASE
+                            WHEN excluded.deep_read IS NULL AND papers.deep_read IS NOT NULL
+                            THEN 'completed'
+                            ELSE excluded.deep_read_status
+                        END,
+                        last_updated=datetime('now'),
+                        pipeline_run=excluded.pipeline_run
                 """,
                     (
                         paper.id,
@@ -216,6 +267,15 @@ class RadarDatabase:
                         json.dumps(paper.tags, ensure_ascii=False),
                         paper.rss_fetch_date.isoformat(),
                         analysis.relevance_score,
+                        json.dumps(
+                            {
+                                name: dimension.model_dump()
+                                for name, dimension in analysis.dimensions.items()
+                            },
+                            ensure_ascii=False,
+                        ),
+                        analysis.evidence_confidence,
+                        analysis.analysis_version,
                         1 if analysis.recommendation else 0,
                         analysis.direction or "",
                         analysis.tldr or "",
@@ -226,6 +286,7 @@ class RadarDatabase:
                         json.dumps(analysis.keywords, ensure_ascii=False),
                         analysis.processing_time.isoformat(),
                         deep_read_json,
+                        analysis.deep_read_status,
                         pipeline_run_timestamp,
                     ),
                 )
@@ -241,6 +302,113 @@ class RadarDatabase:
 
         return saved
 
+    def set_feedback(self, paper_id: str, vote: int, profile_id: str = "default") -> dict:
+        """Create or replace one profile's explicit paper vote."""
+        if vote not in (-1, 1):
+            raise ValueError("vote must be -1 or 1")
+        now = datetime.now(timezone.utc).isoformat()
+        conn = self._get_connection()
+        try:
+            if not conn.execute(
+                "SELECT 1 FROM papers WHERE id = ?", (paper_id,)
+            ).fetchone():
+                raise KeyError(paper_id)
+            conn.execute(
+                """
+                INSERT INTO paper_feedback (profile_id, paper_id, vote, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(profile_id, paper_id) DO UPDATE SET
+                    vote=excluded.vote, updated_at=excluded.updated_at
+                """,
+                (profile_id, paper_id, vote, now, now),
+            )
+            conn.commit()
+            return {"profile_id": profile_id, "paper_id": paper_id, "vote": vote}
+        finally:
+            conn.close()
+
+    def delete_feedback(self, paper_id: str, profile_id: str = "default") -> None:
+        """Remove one profile's vote; safe to call repeatedly."""
+        conn = self._get_connection()
+        try:
+            conn.execute(
+                "DELETE FROM paper_feedback WHERE profile_id = ? AND paper_id = ?",
+                (profile_id, paper_id),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+    def get_feedback(self, profile_id: str = "default") -> dict[str, int]:
+        """Return explicit paper votes for a profile."""
+        conn = self._get_connection()
+        try:
+            rows = conn.execute(
+                "SELECT paper_id, vote FROM paper_feedback WHERE profile_id = ?",
+                (profile_id,),
+            ).fetchall()
+            return {row["paper_id"]: row["vote"] for row in rows}
+        finally:
+            conn.close()
+
+    def get_feedback_features(self, profile_id: str = "default") -> list[dict]:
+        """Return paper features paired with explicit votes for personalization."""
+        conn = self._get_connection()
+        try:
+            rows = conn.execute(
+                """
+                SELECT p.id, p.direction, p.keywords, p.tags, p.feed_name, p.source,
+                       f.vote
+                FROM paper_feedback f
+                JOIN papers p ON p.id = f.paper_id
+                WHERE f.profile_id = ?
+                """,
+                (profile_id,),
+            ).fetchall()
+            result = []
+            for row in rows:
+                item = dict(row)
+                for field in ("keywords", "tags"):
+                    try:
+                        item[field] = json.loads(item[field] or "[]")
+                    except json.JSONDecodeError:
+                        item[field] = []
+                result.append(item)
+            return result
+        finally:
+            conn.close()
+
+    def get_papers(self, limit: int = 500, offset: int = 0) -> list[dict[str, Any]]:
+        """Return papers ordered by academic score for the read API."""
+        conn = self._get_connection()
+        try:
+            rows = conn.execute(
+                """
+                SELECT * FROM papers
+                ORDER BY published_date DESC, score DESC
+                LIMIT ? OFFSET ?
+                """,
+                (limit, offset),
+            ).fetchall()
+            papers = []
+            for row in rows:
+                paper = dict(row)
+                for field, fallback in (
+                    ("authors", []),
+                    ("tags", []),
+                    ("keywords", []),
+                    ("dimension_scores", {}),
+                    ("deep_read", None),
+                ):
+                    try:
+                        paper[field] = json.loads(paper[field]) if paper[field] else fallback
+                    except json.JSONDecodeError:
+                        paper[field] = fallback
+                papers.append(paper)
+            return papers
+        finally:
+            conn.close()
+
     def get_paper_by_id(self, paper_id: str) -> dict[str, Any] | None:
         """Get a single paper by its ID."""
         conn = self._get_connection()
@@ -249,7 +417,21 @@ class RadarDatabase:
                 "SELECT * FROM papers WHERE id = ?", (paper_id,)
             ).fetchone()
             if row:
-                return dict(row)
+                paper = dict(row)
+                for field, fallback in (
+                    ("authors", []),
+                    ("tags", []),
+                    ("keywords", []),
+                    ("dimension_scores", {}),
+                    ("deep_read", None),
+                ):
+                    try:
+                        paper[field] = (
+                            json.loads(paper[field]) if paper[field] else fallback
+                        )
+                    except json.JSONDecodeError:
+                        paper[field] = fallback
+                return paper
             return None
         finally:
             conn.close()

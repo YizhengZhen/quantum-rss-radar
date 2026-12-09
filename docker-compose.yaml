@@ -1,37 +1,46 @@
-# Quantum RSS Radar - Docker Compose Configuration
-# For local development, testing, and production deployment
-
-version: '3.8'
-
 services:
-  quantum-rss-radar:
+  web:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: quantum-rss-radar
     restart: unless-stopped
-    volumes:
-      # Mount configuration files
-      - ./config:/app/config:ro
-      # Mount data directories for persistence
-      - ./data:/app/data
+    env_file:
+      - .env
     environment:
-      # LLM API Key (Generic OpenAI-compatible)
-      - LLM_API_KEY=${LLM_API_KEY:-}
-      # Optional LLM settings
-      - LLM_BASE_URL=${LLM_BASE_URL:-}
-      - LLM_MODEL=${LLM_MODEL:-}
-      # Email configuration
-      - EMAIL_ENABLED=${EMAIL_ENABLED:-false}
-      - EMAIL_SENDER=${EMAIL_SENDER:-}
-      - EMAIL_RECIPIENT=${EMAIL_RECIPIENT:-}
-      - EMAIL_SMTP_SERVER=${EMAIL_SMTP_SERVER:-}
-      - EMAIL_SMTP_PORT=${EMAIL_SMTP_PORT:-587}
-      - EMAIL_SMTP_USERNAME=${EMAIL_SMTP_USERNAME:-}
-      - EMAIL_SMTP_PASSWORD=${EMAIL_SMTP_PASSWORD:-}
-    # Run the pipeline daily
-    command: >
-      sh -c "
-        python -m src.orchestrator_jekyll --format all &&
-        echo 'Pipeline completed. Container will restart on next schedule.'
-      "
+      DATABASE_PATH: /app/data/radar.db
+      OUTPUT_DIR: /app/data
+      ARCHIVE_DIR: /app/data/all
+      JEKYLL_SITE_DIR: /app/jekyll_site/_site
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:8000:8000"
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+      - ./jekyll_site/_data:/app/jekyll_site/_data
+      - ./jekyll_site/_site:/app/jekyll_site/_site
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  pipeline:
+    profiles: ["pipeline"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/radar.db
+      OUTPUT_DIR: /app/data
+      ARCHIVE_DIR: /app/data/all
+      EMAIL_ENABLED: "false"
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+      - ./jekyll_site/_data:/app/jekyll_site/_data
+      - ./jekyll_site/_site:/app/jekyll_site/_site
+    entrypoint: ["sh", "-c"]
+    command:
+      - python -m src.orchestrator_jekyll --format all && cd /app/jekyll_site && bundle exec jekyll build

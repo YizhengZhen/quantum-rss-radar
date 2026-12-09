@@ -31,6 +31,15 @@
     {% seo %}
 </head>
 <body x-data="app()">
+    <section class="api-panel container" x-show="authRequired || apiError || apiNotice" x-cloak>
+        <form class="api-login" x-show="authRequired" @submit.prevent="login()">
+            <label>Server username <input type="text" x-model="authUsername" autocomplete="username" required></label>
+            <label>Password <input type="password" x-model="authPassword" autocomplete="current-password" required></label>
+            <button type="submit">Sign in</button>
+        </form>
+        <p class="api-error" x-show="apiError" x-text="apiError" role="alert"></p>
+        <p class="api-notice" x-show="apiNotice" x-text="apiNotice" role="status"></p>
+    </section>
     <!-- Header (banner) -->
     {% include header.html %}
     

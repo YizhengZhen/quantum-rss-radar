@@ -31,7 +31,8 @@ window.siteData = {
         Show only recommended
     </label>
     <select x-model="sortBy" @change="sortPapers()">
-        <option value="score">Sort by score (high to low)</option>
+        <option value="personalized">Personalized score (high to low)</option>
+        <option value="score">Academic score (high to low)</option>
         <option value="date">Sort by date (new to old)</option>
         <option value="title">Sort by title (A-Z)</option>
     </select>
@@ -46,7 +47,7 @@ window.siteData = {
             <div class="top-paper-row" :class="{ 'recommended': paper.recommended }"
                  @click="openModal(paper)">
                 <div class="row-score">
-                    <span x-text="paper.score.toFixed(1)"></span>
+                    <span x-text="(paper.personalized_score ?? paper.score).toFixed(1)"></span>
                 </div>
                 <div class="row-content">
                     <div class="row-header">
@@ -68,6 +69,16 @@ window.siteData = {
                               x-text="paper.direction || 'General / Other'"></span>
                         <span class="row-date" x-text="formatDate(paper.published_date)"></span>
                         <div class="row-actions">
+                            <button class="feedback-btn" :class="{ 'selected-like': paper.feedback_vote === 1 }"
+                                    :disabled="feedbackBusy || apiLoading || apiUnavailable || authRequired"
+                                    :aria-pressed="paper.feedback_vote === 1"
+                                    aria-label="Like this paper" title="Interested"
+                                    @click.stop="setFeedback(paper, 1)">👍</button>
+                            <button class="feedback-btn" :class="{ 'selected-dislike': paper.feedback_vote === -1 }"
+                                    :disabled="feedbackBusy || apiLoading || apiUnavailable || authRequired"
+                                    :aria-pressed="paper.feedback_vote === -1"
+                                    aria-label="Dislike this recommendation" title="Not interested"
+                                    @click.stop="setFeedback(paper, -1)">👎</button>
                             <button class="bookmark-btn-small" @click.stop="toggleBookmark(paper)">
                                 <i class="far fa-bookmark" :class="isBookmarked(paper) ? 'fas' : 'far'"></i>
                             </button>
@@ -96,7 +107,7 @@ window.siteData = {
         <template x-for="paper in filteredPapers" :key="paper.id">
             <div class="paper-card" :class="{ 'recommended': paper.recommended }">
                 <div class="paper-header">
-                    <span class="paper-score" x-text="paper.score.toFixed(1)"></span>
+                    <span class="paper-score" x-text="(paper.personalized_score ?? paper.score).toFixed(1)"></span>
                     <span class="paper-badge" x-show="paper.recommended">Recommended</span>
                     <span class="paper-source" :style="sourceStyle(paper)"
                           x-text="getSourceName(paper)"></span>
@@ -117,6 +128,14 @@ window.siteData = {
                     <button class="bookmark-btn" @click="toggleBookmark(paper)">
                         <i class="far fa-bookmark" :class="isBookmarked(paper) ? 'fas' : 'far'"></i>
                     </button>
+                    <button class="feedback-btn" :class="{ 'selected-like': paper.feedback_vote === 1 }"
+                            :disabled="feedbackBusy || apiLoading || apiUnavailable || authRequired"
+                            :aria-pressed="paper.feedback_vote === 1"
+                            aria-label="Like this paper" @click.stop="setFeedback(paper, 1)">👍</button>
+                    <button class="feedback-btn" :class="{ 'selected-dislike': paper.feedback_vote === -1 }"
+                            :disabled="feedbackBusy || apiLoading || apiUnavailable || authRequired"
+                            :aria-pressed="paper.feedback_vote === -1"
+                            aria-label="Dislike this recommendation" @click.stop="setFeedback(paper, -1)">👎</button>
                 </div>
             </div>
         </template>

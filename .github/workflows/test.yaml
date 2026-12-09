@@ -1,0 +1,64 @@
+name: Test
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - ".github/workflows/**"
+      - "config/**"
+      - "jekyll_site/**"
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "requirements.txt"
+      - "uv.lock"
+  pull_request:
+    branches: [master]
+    paths:
+      - ".github/workflows/**"
+      - "config/**"
+      - "jekyll_site/**"
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "requirements.txt"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Python dependencies
+        run: uv sync --locked --default-index https://pypi.org/simple
+
+      - name: Run Python tests
+        run: uv run pytest -q
+
+      - name: Check frontend JavaScript
+        run: node --check jekyll_site/assets/js/app.js
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+
+      - name: Build Jekyll site
+        working-directory: jekyll_site
+        run: |
+          bundle install
+          bundle exec jekyll build

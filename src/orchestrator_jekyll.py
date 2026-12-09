@@ -252,7 +252,7 @@ class QuantumRSSRadarJekyll:
             logger.info("Saving to SQLite database...")
             pipeline_ts = datetime.now().isoformat()
             try:
-                self.db = RadarDatabase()
+                self.db = RadarDatabase(Path(self.config.database_path))
                 feed_configs = (
                     {feed.name: feed for feed in self.feeds} if self.feeds else None
                 )

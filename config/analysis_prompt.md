@@ -19,13 +19,20 @@ RESEARCH INTERESTS:
 
 {{few_shot_examples}}
 
-SCORING GUIDE:
-Core focus 7.5 – 10.0 (directly aligned; novel, technically deep, clearly advances the field)
-Also relevant 5.0 – 7.4 (related in topic or method, but not the primary focus or contribution is incremental)
-Not priority 2.0 – 4.9 (broadly in the field but too applied, too narrow, or not directly useful)
-General/Other 0.0 – 1.9 (does not fit any of the four directions)
+ACADEMIC RELEVANCE RUBRIC:
+Score each dimension from 0.0 to 10.0. Include a concise reason and direct
+evidence from the abstract. If the abstract does not support a judgment, set
+score to null and explain what is missing; never invent evidence.
 
-Scoring precision: output a float with **1 decimal place** (e.g. 7.4, 8.2, 5.6). Do NOT round to integers or 0.5 steps.
+- topic_match (weight 0.30): research question and topic alignment
+- method_fit (weight 0.20): usefulness/alignment of methods and theoretical tools
+- results_value (weight 0.20): value of results for the stated research interests
+- novelty (weight 0.15): novelty and strength of contribution, conservatively judged from the abstract
+- transferability (weight 0.15): potential to inform the researcher's work
+
+The application computes the weighted mean over dimensions with evidence.
+Set evidence_confidence to "high", "medium", or "low" based on how much the
+abstract supports the assessment. Confidence is not a score.
 
 PAPER TO ANALYZE:
 Title: {{title}}
@@ -40,15 +47,22 @@ INSTRUCTIONS:
 1. Direction: Identify which one of the user's research directions this paper belongs to.
    Use the exact H2 heading name from RESEARCH INTERESTS (strip "## N. " prefix).
    If it doesn't fit any, use "General / Other".
-2. Relevance Score: Score against the SCORING GUIDE above. Output a float with 1 decimal place (e.g. 7.4, not 7 or 7.5).
-3. Recommendation: "yes" if score ≥ 6.0, otherwise "no".
+2. Score each relevance dimension independently according to the rubric.
+3. Recommendation: "yes" if the weighted academic score is ≥ 6.0, otherwise "no".
 4. Structured Summary (5 fields: tldr / motivation / method / result / conclusion).
 5. Keywords: 3-5 key technical terms.
 
 OUTPUT FORMAT (JSON only, no markdown):
 {
 "direction": "<exact direction name or 'General / Other'>",
-"relevance_score": <float 0.0–10.0>,
+"dimensions": {
+  "topic_match": {"score": <float 0.0–10.0 or null>, "reason": "<reason>", "evidence": "<abstract evidence>"},
+  "method_fit": {"score": <float 0.0–10.0 or null>, "reason": "<reason>", "evidence": "<abstract evidence>"},
+  "results_value": {"score": <float 0.0–10.0 or null>, "reason": "<reason>", "evidence": "<abstract evidence>"},
+  "novelty": {"score": <float 0.0–10.0 or null>, "reason": "<reason>", "evidence": "<abstract evidence>"},
+  "transferability": {"score": <float 0.0–10.0 or null>, "reason": "<reason>", "evidence": "<abstract evidence>"}
+},
+"evidence_confidence": "<high|medium|low>",
 "recommendation": <"yes" or "no">,
 "summary": {
 "tldr": "<one sentence>",

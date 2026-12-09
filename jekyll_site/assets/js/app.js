@@ -9,7 +9,7 @@ function app() {
         selectedSource: '',
         selectedDirection: '',
         showOnlyRecommended: false,
-        sortBy: 'score',
+        sortBy: 'personalized',
         showCalendar: false,
         selectedDate: '',
         theme: localStorage.getItem('theme') || 'light',
@@ -18,6 +18,14 @@ function app() {
         allPapers: [],
         sources: {},
         directions: {},
+        apiLoading: false,
+        apiError: '',
+        apiNotice: '',
+        apiUnavailable: false,
+        authRequired: false,
+        authUsername: '',
+        authPassword: '',
+        feedbackBusy: false,
 
         // Quarterly view data (pages/quarterly.html)
         quarterlyTab: 'preprints',
@@ -62,6 +70,8 @@ function app() {
                 switch (this.sortBy) {
                     case 'score':
                         return b.score - a.score;
+                    case 'personalized':
+                        return (b.personalized_score ?? b.score) - (a.personalized_score ?? a.score);
                     case 'date':
                         return new Date(b.date) - new Date(a.date);
                     case 'title':
@@ -88,7 +98,7 @@ function app() {
         modalPaper: null,
 
         // Initialization
-        init() {
+        async init() {
             // Load papers data from Jekyll data files
             if (window.siteData && window.siteData.papers) {
                 this.allPapers = window.siteData.papers.papers || [];
@@ -104,10 +114,103 @@ function app() {
                 this.quarterlyGenerated = window.quarterlyData.generated || '';
             }
 
+            await this.loadPapers();
+
             // Set initial theme
             document.documentElement.setAttribute('data-theme', this.theme);
 
             console.log(`Loaded ${this.allPapers.length} papers`);
+        },
+
+        async loadPapers() {
+            this.apiLoading = true;
+            this.apiError = '';
+            try {
+                const response = await fetch('/api/papers?sort=' + encodeURIComponent(this.sortBy));
+                if (response.status === 401) {
+                    this.authRequired = true;
+                    return;
+                }
+                if (response.status === 404) {
+                    this.apiUnavailable = true;
+                    this.apiNotice = 'Feedback is unavailable on this read-only static copy.';
+                    return;
+                }
+                if (!response.ok) {
+                    throw new Error(`Paper API returned HTTP ${response.status}`);
+                }
+                const data = await response.json();
+                this.allPapers = data.papers || [];
+                this.sources = data.sources || {};
+                this.directions = data.directions || {};
+                this.apiUnavailable = false;
+                this.apiNotice = '';
+                if (this.modalPaper) {
+                    this.modalPaper = this.allPapers.find(paper => paper.id === this.modalPaper.id) || this.modalPaper;
+                }
+            } catch (error) {
+                this.apiError = `Could not load papers: ${error.message}`;
+            } finally {
+                this.apiLoading = false;
+            }
+        },
+
+        async login() {
+            this.apiError = '';
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        username: this.authUsername,
+                        password: this.authPassword
+                    })
+                });
+                if (!response.ok) {
+                    throw new Error(response.status === 401 ? 'Incorrect username or password' : `Login failed (HTTP ${response.status})`);
+                }
+                this.authPassword = '';
+                this.authRequired = false;
+                await this.loadPapers();
+            } catch (error) {
+                this.apiError = error.message;
+            }
+        },
+
+        async setFeedback(paper, vote) {
+            if (this.feedbackBusy || this.apiLoading || this.apiUnavailable || this.authRequired) return;
+            this.feedbackBusy = true;
+            this.apiError = '';
+            try {
+                const isSameVote = paper.feedback_vote === vote;
+                const response = await fetch(`/api/papers/${encodeURIComponent(paper.id)}/feedback`, {
+                    method: isSameVote ? 'DELETE' : 'PUT',
+                    headers: isSameVote ? {} : {'Content-Type': 'application/json'},
+                    body: isSameVote ? undefined : JSON.stringify({vote})
+                });
+                if (response.status === 401) {
+                    this.authRequired = true;
+                    return;
+                }
+                if (!response.ok) {
+                    throw new Error(`Feedback request failed (HTTP ${response.status})`);
+                }
+                await this.loadPapers();
+            } catch (error) {
+                this.apiError = error.message;
+            } finally {
+                this.feedbackBusy = false;
+            }
+        },
+
+        dimensionLabel(key) {
+            return ({
+                topic_match: 'Research topic match',
+                method_fit: 'Method and theory fit',
+                results_value: 'Value of results',
+                novelty: 'Novelty and contribution',
+                transferability: 'Transferability'
+            })[key] || key;
         },
 
         // Theme toggle

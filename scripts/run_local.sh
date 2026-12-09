@@ -13,14 +13,6 @@ if [ ! -f "pyproject.toml" ]; then
     exit 1
 fi
 
-# Check Python version
-echo "Checking Python version..."
-python --version | grep -q "3.10\|3.11" || {
-    echo "Error: Python 3.10 or 3.11 is required"
-    python --version
-    exit 1
-}
-
 # Check for required configuration files
 echo "Checking configuration files..."
 # Check for .env file
@@ -50,26 +42,23 @@ fi
 echo "Setting up data directories..."
 mkdir -p data/raw data/all data/reports
 
-# Install dependencies if needed
 echo "Checking dependencies..."
-if [ ! -d ".venv" ]; then
-    echo "Creating virtual environment..."
-    python -m venv .venv
-fi
+command -v uv >/dev/null || {
+    echo "Error: uv is required. Install it from https://docs.astral.sh/uv/"
+    exit 1
+}
+export UV_PROJECT_ENVIRONMENT="${UV_PROJECT_ENVIRONMENT:-$HOME/.venvs/qrss}"
+uv venv --python 3.11 "$UV_PROJECT_ENVIRONMENT"
+uv sync
 
-# Activate virtual environment
-if [ -f ".venv/bin/activate" ]; then
-    source .venv/bin/activate
-elif [ -f ".venv/Scripts/activate" ]; then
-    source .venv/Scripts/activate
+if [ -f "$UV_PROJECT_ENVIRONMENT/bin/activate" ]; then
+    source "$UV_PROJECT_ENVIRONMENT/bin/activate"
+elif [ -f "$UV_PROJECT_ENVIRONMENT/Scripts/activate" ]; then
+    source "$UV_PROJECT_ENVIRONMENT/Scripts/activate"
 else
-    echo "Error: Could not find virtual environment activation script"
+    echo "Error: Could not find virtual environment activation script at $UV_PROJECT_ENVIRONMENT"
     exit 1
 fi
-
-echo "Installing/upgrading dependencies..."
-pip install --upgrade pip
-pip install -r requirements.txt
 
 # Run the pipeline
 echo "Starting Quantum RSS Radar pipeline..."
