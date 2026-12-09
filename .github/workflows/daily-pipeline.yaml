@@ -99,6 +99,13 @@ jobs:
           QUARTER_WINDOW_DAYS: ${{ secrets.QUARTER_WINDOW_DAYS }}
           QUARTERLY_TOP_N: ${{ secrets.QUARTERLY_TOP_N }}
           ARXIV_DOI_ENRICH: ${{ secrets.ARXIV_DOI_ENRICH }}
+
+          # ── Discord push (optional; independent of email) ──
+          PUSH_ENABLED: ${{ secrets.PUSH_ENABLED }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+          # Public site URL used in email / Discord links (optional)
+          PUBLIC_WEBSITE_URL: ${{ secrets.PUBLIC_WEBSITE_URL }}
         run: |
           source .venv/bin/activate
           echo "Running Quantum RSS Radar with environment variable configuration:"
@@ -116,6 +123,10 @@ jobs:
           grep -iE "email|EMAIL" /tmp/pipeline.log 2>/dev/null \
             | grep -v "PASSWORD\|password\|smtp_pass" \
             > /tmp/email_status.txt || true
+          # Extract Discord push lines for the summary
+          grep -iE "discord|push_sender" /tmp/pipeline.log 2>/dev/null \
+            | grep -viE "webhook_url=|discord_webhook" \
+            > /tmp/push_status.txt || true
 
       - name: Setup Ruby and Bundler
         if: always()
@@ -471,6 +482,25 @@ jobs:
             echo "- **Result: ❌ Email not sent** (see log above)" >> $GITHUB_STEP_SUMMARY
           elif [ "${EMAIL_ENABLED}" = "true" ]; then
             echo "- **Result: ⚠️ No email log found** (pipeline may have not reached email step)" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          # ── Discord push status from pipeline log ───────────────────
+          echo "### 🎮 Discord Push" >> $GITHUB_STEP_SUMMARY
+          if grep -qi "Discord push disabled" /tmp/push_status.txt 2>/dev/null; then
+            echo "- PUSH_ENABLED: ❌ not enabled (set GitHub Secret \`PUSH_ENABLED=true\`)" >> $GITHUB_STEP_SUMMARY
+          elif [ -f /tmp/push_status.txt ] && [ -s /tmp/push_status.txt ]; then
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            tail -20 /tmp/push_status.txt >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            if grep -qi "ok=True" /tmp/push_status.txt 2>/dev/null; then
+              echo "- **Result: ✅ Discord pushed**" >> $GITHUB_STEP_SUMMARY
+            else
+              echo "- **Result: ❌ Discord push failed** (see log above)" >> $GITHUB_STEP_SUMMARY
+            fi
+          else
+            echo "- ⚠️ No Discord log found (pipeline may have not reached the push step)" >> $GITHUB_STEP_SUMMARY
           fi
 
           echo "" >> $GITHUB_STEP_SUMMARY

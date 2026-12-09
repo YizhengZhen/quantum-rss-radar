@@ -136,7 +136,10 @@ def load_config() -> Config:
     config._deep_read_min_score = deep_read_min_score
     config._llm_cache_enabled = (_env("LLM_CACHE_ENABLED", "true") or "true").lower() == "true"
     config._arxiv_doi_enrich = (_env("ARXIV_DOI_ENRICH", "false") or "false").lower() == "true"
-    config._public_website_url = os.getenv("PUBLIC_WEBSITE_URL", "")
+    config._public_website_url = _env("PUBLIC_WEBSITE_URL", "")
+    # Discord push (see src/push_sender.py) — optional channel, off by default
+    config._push_enabled = (_env("PUSH_ENABLED", "false") or "false").lower() == "true"
+    config._discord_webhook_url = _env("DISCORD_WEBHOOK_URL", "")
 
     return config
 

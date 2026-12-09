@@ -29,6 +29,9 @@ logger = logging.getLogger(__name__)
 
 # ── Calendar ─────────────────────────────────────────────────
 
+# Used in emails and Discord messages when PUBLIC_WEBSITE_URL is not set.
+DEFAULT_PUBLIC_WEBSITE_URL = "https://yizhengzhen.github.io/quantum-rss-radar/"
+
 _FREQUENCY_LABEL = {
     UpdateFrequency.DAILY: "Daily",
     UpdateFrequency.WEEKDAY: "Weekday",
@@ -101,9 +104,7 @@ def build_feed_email_html(
             for i, (p, a) in enumerate(pairs)
         )
 
-    website = (
-        config.public_website_url or "https://yizhengzhen.github.io/quantum-rss-radar/"
-    )
+    website = config.public_website_url or DEFAULT_PUBLIC_WEBSITE_URL
 
     return f"""<!DOCTYPE html>
 <html>

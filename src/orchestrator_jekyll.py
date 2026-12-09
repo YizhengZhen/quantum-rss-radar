@@ -291,6 +291,30 @@ class QuantumRSSRadarJekyll:
             else:
                 logger.info("Email sending disabled, skipping")
 
+            # Step 13: Push the same digests to Discord — optional channel,
+            # independent of email (either, both, or neither can be enabled).
+            if getattr(self.config, "_push_enabled", False):
+                from .push_sender import push_feed_digests
+
+                logger.info("Sending Discord pushes...")
+                push_results = push_feed_digests(
+                    config_dir=self.config_dir,
+                    config=self.config,
+                    sources=self.sources,
+                    feed_configs=feed_configs,
+                    archive_dir=self.config.archive_dir,
+                )
+                pushed = sum(1 for ok in push_results.values() if ok)
+                logger.info(f"Discord pushes: {pushed}/{len(push_results)} sent")
+                if results:
+                    results["push_sent"] = (
+                        "sent"
+                        if pushed
+                        else ("none_due" if not push_results else "failed")
+                    )
+            else:
+                logger.info("Discord push disabled, skipping")
+
             # Calculate execution time and record pipeline run
             execution_time = datetime.now() - start_time
             logger.info(
