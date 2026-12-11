@@ -1,0 +1,1547 @@
+[
+  {
+    "id": "arx:2612.15555v1",
+    "title": "AQUACOD: Agentic Quantum Optimization via Coordinate Descent for Scalable Drone Scheduling",
+    "authors": [
+      "Van-Quang-Huy Nguyen, Hoang-Quan Nguyen, Samee U. Khan, Ilya Safro, Hugh Churchill, Khoa Luu"
+    ],
+    "abstract": "arXiv:2612.15555v1 Announce Type: new \nAbstract: Quantum computing has emerged as a potential tool for solving combinatorial optimization problems, such as drone scheduling. Quantum methods typically transform the problem into a quadratic unconstrained binary optimization (QUBO) form before solving it. However, a notable limitation of this transformation is its requirement that the problem be unconstrained, which drone scheduling and many other problems do not naturally satisfy. A common workaround is to embed the constraints in the objective function via penalty terms, thereby yielding an equivalent unconstrained problem. The remaining challenge is that the appropriate penalty coefficient varies significantly from one problem to another. To determine it, we propose an agentic framework where large language model (LLM)-based agents automatically discover and design penalty functions for drone scheduling. The agents iteratively propose, evaluate, and refine them in response to solver feedback, reducing reliance on manual tuning. The experimental results show that the agentic method improves the solution, demonstrating that agentic design is a viable alternative to manual tuning.",
+    "link": "https://arxiv.org/abs/2612.15555",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548664",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15555v1",
+      "categories": [
+        {
+          "term": "cs.ET",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15592v1",
+    "title": "Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection",
+    "authors": [
+      "Geonwoo Kim, Taehyeon Yun, Dongho Kim, Yuji Lim, Moohong Min"
+    ],
+    "abstract": "arXiv:2612.15592v1 Announce Type: new \nAbstract: Indirect prompt injection can redirect tool-using LLM agents toward unintended execution targets. Blocking unsafe actions may prevent misuse but also disrupt legitimate tasks, while trusted targets need not be task-correct. We present sink-scoped provenance-aware minting, a runtime that checks authority-bearing tool arguments and recovers rejected values through trusted-reference resolution or candidate-based state matching, without an external judge LLM. We evaluate the approach using ScopeBench, a controlled benchmark with simulated tools that separates fixed-action replay (SinkPoison) from live recovery under varying trusted-source conditions (RecoveryBoundary). Across five planners in SinkPoison, minting with recovery achieves 100.0% clean and attacked utility with 0.0% unsafe execution under supplied trusted mappings, whereas blocking-only policies eliminate task completion. In the three-planner live comparison, resolver access enables complete attacked utility, while state matching can select wrong but trusted targets despite zero malicious-target execution. In the evaluated no-source condition, execution is withheld at a clean-utility cost. These findings highlight the need to evaluate recovery through both task completion and target correctness.",
+    "link": "https://arxiv.org/abs/2612.15592",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548712",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15592v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15615v1",
+    "title": "Revisiting Backdoor Evaluation: A Joint Framework for Assessing the Stealthiness and Cross-Domain Transferability of Backdoor Attacks",
+    "authors": [
+      "Le Yang, Dongru Wu, Huajie Chen, Chenhao Lin, Yang Zhang, Qian Wang, Chao Shen"
+    ],
+    "abstract": "arXiv:2612.15615v1 Announce Type: new \nAbstract: Backdoor attacks threaten deep neural networks by inducing targeted misclassifications while preserving benign performance. As defenses against such attacks advance, extensive research has focused on detection stealthiness, while recent work has moved beyond the training distribution to examine cross-domain transferability. However, existing studies typically evaluate these two dimensions in isolation and thus cannot reliably capture practical backdoor risks under natural distribution shifts, which commonly occur in real-world deployments. To address this limitation, we propose a unified three-stage framework that jointly assesses backdoor stealthiness and transferability. Specifically, it first verifies backdoor formation in the source domain, then evaluates stealthiness using diverse backdoor detectors, and finally measures cross-domain transferability on target-domain inputs with the trained model and trigger held fixed. We further introduce the Joint Stealthiness--Transferability Score (JSTS) to summarize joint performance. Our experiments across two natural distribution shifts, eight backdoor attacks, and three neural network architectures show that greater stealthiness does not necessarily imply stronger joint performance. In particular, conventional attacks can outperform some recent attacks designed for stealth. We also observe an overall negative association between source-domain stealthiness and cross-domain transferability. These findings highlight the need to reassess backdoor attacks by considering stealthiness and transferability jointly rather than in isolation.",
+    "link": "https://arxiv.org/abs/2612.15615",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548739",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15615v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15633v1",
+    "title": "When Correct Access Control Over-Delivers: A Case Study on Measuring Information-Type Exposure in LLM-Based Document Retrieval",
+    "authors": [
+      "Rya Thornton, Mir Pritom, Manaak Gupta"
+    ],
+    "abstract": "arXiv:2612.15633v1 Announce Type: new \nAbstract: Document-level access control may authorize retrieval while exposing information beyond a recipient's permissions, as access decisions apply to entire documents rather than individual information types. We study this over-delivery in a large language model (LLM) retrieval system governed by a deterministic Contextual Integrity (CI) gate in a clinical setting. We quantify unauthorized information types admitted into the LLM's context, without assessing their disclosure in generated responses. We extend the CI gate with an externally enforced, subject-aware constraint that permits retrieval only when the information types about a document's subject are a subset of those authorized for the requester's role. We construct a document-content inventory using a 16-type information vocabulary, a rule-based extractor, and a subject-linkage classifier, evaluated against human annotations from the corpus used for rule development. On a synthetic clinic corpus of 105 documents and 24 requesters (2,520 requester-document flows), 81 of the 259 flows (31.3%) authorized by the baseline gate contain at least one information type prohibited for the recipient's role. In the 600 flows with human-annotated subject linkages, none of the 16 type-check denials is attributable to linkage errors. An ablation shows role-based and type-level enforcement are complementary: with the role check active, the type check denies those 81 flows, and with the type check active, the role check denies 100 others. However, joint enforcement renders 67 of the 105 documents inaccessible to every role their labels admit. Bundle-coverage analysis shows this restriction grows more likely as documents combine more information types, pointing to redaction or document decomposition. While the magnitudes are specific to this corpus and policy, the findings show a limit of document-level authorization in LLM-based retrieval systems.",
+    "link": "https://arxiv.org/abs/2612.15633",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548763",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15633v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15715v1",
+    "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+    "authors": [
+      "Hyejun Jeong, Peter Snyder, Yan Zhu, Hamed Haddadi, Ali Shahin Shamsabadi"
+    ],
+    "abstract": "arXiv:2612.15715v1 Announce Type: new \nAbstract: Browser agents operate on browsers optimized around human limitations, despite facing very different constraints. Humans need browsers to be fast and highly interactive, and often struggle to make accurate security decisions from the single URL presented in the address bar. As a result, browsers discard enormous amounts of information that is too costly or confusing for human users, including which actors created or edited which elements in the page. The different trade-offs faced by agentic browsers make it practical to track this per-element edit history and use it to make better security and privacy decisions.\n  We propose ProvDOM, an agent-optimized system for improving agentic security in two steps. First, ProvDOM tracks which actors (i.e., script origins) created and edited each element on the page. This is achieved by instrumenting the browser's execution runtime, and so is transparent to the webpage. Second, a task-conditioned relevance scorer identifies which page content the user's task needs, so that irrelevant content can be filtered out before it reaches the agent.\n  We then demonstrate that ProvDOM protects against attacks that current systems fail to defend against. We define a category of attack we call In-Page State Forgery, in which an attacker rewrites task-relevant portions of the page to alter an agent's decision-making, exploiting multi-principal composition against agents fed a representation built for humans. ProvDOM records which actors created or modified each element, hence it can identify when a third-party script directly edits first-party content. Across four attacks on WebArena-Verified shopping tasks, our strongest enforcement policy reduces attack success from 72.7-96.4% without a defense, to at most 10.5%, while keeping benign task success at 79.2% (84.7% undefended).",
+    "link": "https://arxiv.org/abs/2612.15715",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548785",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15715v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15741v1",
+    "title": "On Compressed Bitstream Collisions in Neural Image Compression",
+    "authors": [
+      "Jordan Madden, Lhamo Dorje, Xiaohua Li"
+    ],
+    "abstract": "arXiv:2612.15741v1 Announce Type: new \nAbstract: Neural Image Compression (NIC) has emerged as a promising alternative to traditional codecs due to its strong performance. However, the robustness and security of NIC models remain largely underexplored. In this paper, we reveal a previously overlooked vulnerability, bitstream collisions, in which semantically different images are compressed into identical bitstreams. Collision images are generated for the first time using the proposed white-box adversarial attack algorithms, which can mask or swap image patches while preserving the original bitstream. This vulnerability is systematically evaluated by both experiments and mathematical analysis. The results demonstrate that the vulnerability is inherent to all examined NIC models, but not to the conventional JPEG compression method. The implications of this unexpected vulnerability for future NIC applications, especially in security-sensitive scenarios, are also discussed.",
+    "link": "https://arxiv.org/abs/2612.15741",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548805",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15741v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15762v1",
+    "title": "EFX and PO Allocation Exists for Two Types of Chores",
+    "authors": [
+      "Vladimir Davidiuk, Yuriy Dementiev, Artur Ignatiev"
+    ],
+    "abstract": "arXiv:2612.15762v1 Announce Type: new \nAbstract: We study allocations satisfying envy-freeness up to any item (EFX) and Pareto optimality (PO) under additive valuations. Such allocations are known to exist for two types of goods (Davidiuk et al. 2026). For two types of chores, EFX existence was established, while the joint existence of EFX and PO was left open (Aziz et al. 2023). We resolve this question by proving that EFX and PO allocations always exist for two types of chores with strictly positive costs and can be computed in quasilinear time. We further extend both guarantees to the mixed setting with one type of goods and one type of chores, where every agent values goods positively and chores negatively.",
+    "link": "https://arxiv.org/abs/2612.15762",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548825",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15762v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15765v1",
+    "title": "Application-Independent Circuits Protection Against Website Fingerprinting",
+    "authors": [
+      "Dheekshith Mekala, Chuxu Song, Richard P. Martin"
+    ],
+    "abstract": "arXiv:2612.15765v1 Announce Type: new \nAbstract: Modern website fingerprinting (WF) classifiers can infer the websites users visit with high accuracy. Recent work argues that WF defenses belong in the host network stack, below the browser. We argue that kernel network traffic control approaches are insufficient because these mechanisms only transform packets the application already sends via pads and delays. They do not transmit when the application is quiet so bursts and idle gaps can still be learned by a machine learning classifier. Constant-rate defenses such as BuFLO and Tamaraw avoid many gaps, but defend individual page loads and must detect where pages begin and end, an assumption incompatible with the modern web and seamless WF attacks. In addition, inter-page gaps remain visible. Our approach instead maintains an application-independent circuit: a fixed-size, fixed-rate channel held for the entire session, with authenticated chaff filling idle slots and no notion of page boundaries. We realized privacy enhancing circuits with two implementations: EERS, an in-kernel eBPF system that pads and paces packets with a strict leaky-bucket scheduler, and VERS, a user-space VPN tunnel that maintains the circuit. We found that against an adaptive classifier, packet-triggered shaping alone reduces accuracy only from 93.2% to 85.8% even with sizes and gaps both normalized, whereas our circuit approach reduces it to a 5.0% random-guessing baseline across 20 websites. We measured the circuit's cost as a workload-independent 24 Mbps per direction, enough for two or three protected streams on a median U.S. uplink. We conclude that the open problem in WF defense is no longer how to perturb packets, but when to activate a circuit, at what rate, and how to share its cover traffic.",
+    "link": "https://arxiv.org/abs/2612.15765",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548845",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15765v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.NI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15770v1",
+    "title": "Abstract Interpretation for Linear Temporal Logic Semantics: Syntax-Directed Congruences for Temporal Verification",
+    "authors": [
+      "Zayn Wang, Patrick Cousot"
+    ],
+    "abstract": "arXiv:2612.15770v1 Announce Type: new \nAbstract: We construct finite-index monoid congruences directly from linear temporal logic (LTL) formulas over finite and infinite words. Our Until rule records the first occurrence of each suffix class, enabling substitution of equivalent blocks in finite and infinite concatenations. We prove size bounds and exhibit a fixed-alphabet family with doubly exponentially many syntax-directed classes and polynomially many automaton-induced classes.\n  Using closed linked pairs, we develop sound, terminating interval analyses of maximal program traces. In a worked example, the coarsest adequate quotient identifies two histories whose states share one interval box in the forward analysis. This box admits a spurious counterexample. The forward analysis verifies the property with a finer quotient, and a partitioned backward analysis verifies it with the coarsest quotient.",
+    "link": "https://arxiv.org/abs/2612.15770",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548864",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15770v1",
+      "categories": [
+        {
+          "term": "cs.LO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.PL",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15772v1",
+    "title": "Dynamic View Selection for ISCC-enabled Vertical Federated Edge Learning",
+    "authors": [
+      "Xiaoyan Ma, Taejoon Kim, Christopher G. Brinton"
+    ],
+    "abstract": "arXiv:2612.15772v1 Announce Type: new \nAbstract: Vertical federated edge learning (VFEEL) enables multiple edge devices with different feature views to collaboratively train an edge model without sharing raw sensing data. Existing integrated sensing, communication, and computation (ISCC)-enabled VFEEL studies typically assume that all available views participate in every communication round. However, full-view participation may be learning-inefficient when some views suffer from sensing distortion, over-the-air misalignment, or limited resources. In this paper, we examine these factors and develop a novel dynamic view selection methodology for AirComp-based ISCC-VFEEL. We derive a selection-aware embedding-error decomposition and establish a convergence bound that captures missing-view bias, sensing distortion, AirComp aggregation error, channel noise, and batch-size-dependent variance. Guided by this bound, we formulate a per-round joint view-selection, batch-size control, and ISCC resource-allocation problem, and develop a greedy marginal-gain algorithm with alternating resource allocation to select participant devices in each round. Simulations on wireless sensing tasks show that the proposed scheme consistently improves learning accuracy and sustainable training lifetime under different sensing impairments and resource budgets. Specifically, it improves the test accuracy by $\\sim$2x over full-view participation and extends the feasible training lifetime in communication rounds by $\\sim$94%.",
+    "link": "https://arxiv.org/abs/2612.15772",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548884",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15772v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.SY",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "eess.SY",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15812v1",
+    "title": "Forget Me, Forget Them: Hijacking Unlearning in Multimodal LLMs with Adversarial Images",
+    "authors": [
+      "Yuefeng Peng, Akshay Mehra, Amir Houmansadr, Joshua Kimball, Jin Heo"
+    ],
+    "abstract": "arXiv:2612.15812v1 Announce Type: new \nAbstract: Multimodal large language models (MLLMs) often memorize private or copyrighted content from their training data, which may need to be removed for privacy or legal compliance. Machine unlearning has been proposed to erase such content efficiently by directly fine-tuning the model on the images to be forgotten. In this paper, we show that multimodal unlearning opens a new attack surface. By adding a carefully crafted perturbation to the benign image in an unlearning request, an attacker can build an adversarial request that stays faithful to the benign one both visually and in the knowledge it evokes, yet hijacks unlearning to erase knowledge unrelated to the request. We demonstrate this attack on the unlearning of real-world identities, a common use case of MLLM unlearning, on two MLLMs. Adversarial requests produce an unlearned model that passes the provider's checks, forgetting the requested identity without degrading general MLLM ability. However, on Qwen3-VL-8B/Gemma-3-12B, they also erase attacker-selected identities in 39%/34% of gray-box and 20%/16% of black-box runs, versus at most 1% for benign requests. They further erase 2.3-4.3x as many other identities as benign requests. These results suggest that the high-dimensional visual embedding of an image can evoke knowledge beyond what the image visibly shows, and that unlearning on the image erases this knowledge together. This underscores a potential security risk in deploying MLLM unlearning, and calls for verifying unlearning requests and developing unlearning methods that are robust to adversarial requests.",
+    "link": "https://arxiv.org/abs/2612.15812",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548904",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15812v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15826v1",
+    "title": "Hughes-Kleinfeld-Type MRD Codes in any Characteristic",
+    "authors": [
+      "Giovanni Longobardi, Giuseppe Marino, Paolo Santonastaso, Adrien Vin\\c{c}otte"
+    ],
+    "abstract": "arXiv:2612.15826v1 Announce Type: new \nAbstract: A classical construction of semifields is due to Hughes and Kleinfeld [D. R. Hughes and E. Kleinfeld, Seminuclear extensions of Galois fields, Amer. J. Math. 82 (1960), no. 3, 389--392], who described all proper semifields which are quadratic extensions of a finite field contained in both their middle and right nuclei. In this paper, we extend a subfamily of these semifields using quotients of skew polynomial rings. Our construction yields infinitely many new semifields and additive maximum rank-distance (MRD) codes in every characteristic. In particular, this construction lifts the classical quadratic setting to semifields of dimension greater than two over each of their nuclei.\n  More generally, the construction yields MRD codes of odd matrix size with every nontrivial minimum distance, allowing odd and even characteristics. We determine the nuclei and centres of the semifields and the corresponding code invariants, and prove that the code family is closed, up to equivalence, under adjoints and Delsarte duality. We establish novelty of our family for explicit infinite ranges of parameters by combining nuclear invariants with the dimension of a linear span.",
+    "link": "https://arxiv.org/abs/2612.15826",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548923",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15826v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.CO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15837v1",
+    "title": "Error Rates of Uplink NOMA With Dynamic SIC: Exact Analysis and High-SNR Behavior",
+    "authors": [
+      "Khairi Ashour Hamdi, Abdulkarim Al Hanif"
+    ],
+    "abstract": "arXiv:2612.15837v1 Announce Type: new \nAbstract: In uplink non-orthogonal multiple access (NOMA) with dynamic successive interference cancellation (SIC), users are decoded in order of instantaneous received power, so the uncanceled interference comes from weaker users with finite constellations and is bounded and non-Gaussian. Its peak, rather than its power, determines whether the error rate has a floor. Given the power of the decoded user, the other users are conditionally independent: each is either stronger and already canceled or weaker and still interfering. With correct decisions, putting this ordering gate inside each user's characteristic function gives the exact bit error rates (BERs) of Gray-coded PAM and square QAM and the symbol error rates of PSK and square QAM, for each user and SIC stage, without summing over decoding orders. The results hold for Rayleigh fading, any number of users with unequal mean powers, maximum ratio combining over N_r antennas, and imperfect channel estimates. With fixed transmit powers and correct decisions, every stage before the last has an error floor, except BPSK with one weaker PSK user, where the diversity order is N_r/2+1/4 and a Gaussian interference model predicts a false floor. Hence, with three or more users, every user's average BER has a floor. The floor of stage 1 falls with the gap between the largest mean power and the others like a BER of diversity order N_r. With error propagation and BPSK, we give the exact BER of stage 2 and two-sided bounds for the later stages.",
+    "link": "https://arxiv.org/abs/2612.15837",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548943",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15837v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "eess.SP",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15844v1",
+    "title": "A Protocol-Based XAI Framework for 5G Intrusion Detection",
+    "authors": [
+      "Laura Batista, Pedro Marques, Filipe Pinto, Cristina Wanzeller, Sim\\~ao Paredes"
+    ],
+    "abstract": "arXiv:2612.15844v1 Announce Type: new \nAbstract: Machine learning intrusion detection in 5G networks needs explanations that analysts can trust. This work proposes an XAI framework based on interventional TreeSHAP in which each flow is explained against a background set of the same protocol, so that values of different protocols are never mixed. The framework is applied to the 5G-NIDD dataset under binary, multiclass and one-vs-rest formulations, and evaluated for descriptive accuracy, sparsity and stability. Decisions are explained by behavioural features, such as connection counts, destination ports and traffic volumes, rather than the protocol, and removing the top-ranked features degrades detection more than removing random ones.",
+    "link": "https://arxiv.org/abs/2612.15844",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548962",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15844v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.NI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15868v1",
+    "title": "Bakers and Millers with Participation Cost",
+    "authors": [
+      "Morteza Alimi, Merlin de la Haye, Pascal Lenzner, \\v{S}imon Schierreich, Alexander Skopalik, Marcus Wunderlich"
+    ],
+    "abstract": "arXiv:2612.15868v1 Announce Type: new \nAbstract: Imagine a group of buyers and sellers, each deciding which of several competing marketplaces to attend. A seller is drawn to a marketplace crowded with buyers but with few rival sellers, whereas a buyer prefers one with many sellers---and thus more choice and lower prices---but few competing buyers; in short, each agent wants to be where the opposite type is plentiful, and its own type is scarce. Such settings are captured by a model at the intersection of economics and computation, known in the literature as the Bakers and Millers Game.\n  We enrich this basic model with two realistic features: a cost that an agent pays to travel to a location, capturing entry or transportation barriers, and a home location, i.e., an outside option that allows agents to abstain from the market. For this novel setting, the contribution of this paper is threefold. First, we show that the resulting game always admits a pure Nash equilibrium (PNE). As this equilibrium contains no agents participating in the market, we further investigate the computational complexity of deciding whether a non-trivial PNE exists. Second, we provide a sharp class-level boundary for the existence of the finite-improvement property (FIP), i.e., when better-response dynamics are guaranteed to converge to a PNE. Our characterization rests on a novel technique for ruling out the FIP: we encode an abstraction of the game as a system of linear inequalities and invoke Gordan's lemma to connect infeasibility of the system with the absence of the FIP---a technique of independent interest. Third, we investigate the impact of requiring stability on the social welfare.",
+    "link": "https://arxiv.org/abs/2612.15868",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.548982",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15868v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15873v1",
+    "title": "Showing Its Hand: Gradient Inversion Attacks Against Vision-Language-Action Models",
+    "authors": [
+      "Fei Wang"
+    ],
+    "abstract": "arXiv:2612.15873v1 Announce Type: new \nAbstract: Robots now learn their work from demonstrations recorded on factory floors, in hospitals and in homes, and federated fine-tuning promises that these recordings never leave the site: the vision-language-action (VLA) model travels, and only gradients come back. Whether those gradients keep the secret is an open question, because gradient inversion was developed on image classifiers, language models and small reinforcement-learning agents, and a VLA looks like a much harder target: it is large, pretrained and mostly frozen, and it buries its continuous actions under random noise that the client never shares. We present the first systematic study of gradient inversion against VLA policies and find that this protection is thinner than it looks. However large such a model is, its state and actions squeeze through a few small trained layers, and our action-pathway attack reads these layers one after another, solving for the client's secret randomness instead of guessing it. A demonstration then comes apart piece by piece: some parts fall to a single gradient, others stay locked until the attacker holds the right key, and noise that hides the robot's actions can still leave enough to tell which task it was performing.",
+    "link": "https://arxiv.org/abs/2612.15873",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549001",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15873v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.RO",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15879v1",
+    "title": "Latent Quantization and Entropy Coding for CSI Feedback in Time-Varying Massive MIMO",
+    "authors": [
+      "Efstathios Chatziloizos, Konstantinos Vandikas, Aneta Vulgarakis Feljan, Zheng Chen, Nikolaos Pappas"
+    ],
+    "abstract": "arXiv:2612.15879v1 Announce Type: new \nAbstract: We study digital channel state information feedback for time-varying wireless channels using the $k$-memory Markov variational autoencoder. The framework combines latent quantization with fixed-length packing or Huffman coding to form independently decodable reports. We compare post-training quantization (PTQ) and quantization-aware training (QAT), accounting for decoder context, quantizer metadata, framing, and padding. Simulations show that 8-bit PTQ incurs at most a 0.18 dB normalized mean squared error (NMSE) loss relative to the 32-bit floating-point latent baselines. At the same fixed-length feedback rate, QAT achieves 0.87--0.95 dB lower NMSE than PTQ at 6 bits per coefficient, but higher mean NMSE at 2--3 bits per coefficient. Huffman coding reduces mean report length at larger latent dimensions, but its framing overhead eliminates savings at the smallest dimension.",
+    "link": "https://arxiv.org/abs/2612.15879",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549020",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15879v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "eess.SP",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15900v1",
+    "title": "Generalized Range Avoidance, Collision Avoidance, and Reductions",
+    "authors": [
+      "Jiatu Li, Tianqi Yang"
+    ],
+    "abstract": "arXiv:2612.15900v1 Announce Type: new \nAbstract: The collision avoidance problem (CollisionAvoid), introduced by Chung et al. (ECCC TR23-193), is defined as follows: Given a circuit $C:\\{0,1\\}^n\\to\\{0,1\\}^n$, a solution can be either $(0,y)$ for a string $y\\notin\\mathrm{Range}(C)$, or $(1,x)$ for a string $x\\in\\{0,1\\}^n$ such that $|C^{-1}(C(x))|=1$. It is a variant of the range avoidance problem (Avoid) --- finding a string outside the range of a given stretching circuit.\n  We answer a natural open problem of Chung et al. on reducibility between these two problems. Specifically, there is an $\\mathrm{FP}^{\\mathrm{NP}}$ reduction from CollisionAvoid to Avoid. Under standard cryptographic assumptions, there is a constant $\\varepsilon>0$ such that there is no deterministic polynomial-time adaptive reduction from CollisionAvoid to Avoid that makes at most $L^\\varepsilon$ queries on inputs of length $L$.\n  Along the way, we define and study a natural problem called the generalized range avoidance problem ($\\kappa$-Avoid): Given a circuit $C:\\{0,1\\}^n\\to\\{0,1\\}^{n-\\kappa+1}$, a solution is a string $y\\in\\{0,1\\}^{n-\\kappa+1}$ such that $|C^{-1}(y)|<2^\\kappa$. For $\\kappa=0$, the problem is exactly Avoid.\n  To obtain the impossibility result, we show that any promise problem that is $k$-query adaptively reducible to ($\\kappa$-)Avoid in polynomial time is in $\\mathrm{prBPTIME}[2^{O(k)}\\cdot n^{O(1)}]$. This extends our understanding of the complexity of decision problems reducible to Avoid, supplementing a (somewhat surprising) result of Ghentiyala, Li, and Stephens-Davidowitz (STOC'26) that $\\mathrm{prBPP}^{\\mathrm{Avoid}}\\subseteq\\mathrm{prAM}\\cap\\mathrm{prcoAM}$.\n  As a byproduct of the positive result, we construct an explicit $t$-source zero-error disperser with each source having entropy at least $k$, of an arbitrary rate $\\rho < 1$. The construction requires at most $\\mathrm{polylog}(n)/k$ independent sources for any constant $\\rho$.",
+    "link": "https://arxiv.org/abs/2612.15900",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549039",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15900v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15905v1",
+    "title": "LASER: Layered Assessment of Supply-Chain Exposure and Recovery for Critical Energy Systems",
+    "authors": [
+      "S M Zia Ur Rashid, Suman Rath, Vivek Kumar Singh"
+    ],
+    "abstract": "arXiv:2612.15905v1 Announce Type: new \nAbstract: Critical energy systems increasingly operate as Industrial Internet of Things (IIoT) systems whose supply chains span field devices, operational-technology platforms, control-center applications, and cloud artificial intelligence (AI) services. Deciding which part of that stack to review first is a prioritization problem that existing governance, threat-modeling, and risk-quantification instruments address only in part, since they score vulnerabilities rather than assets, presuppose AI, or require probability and loss estimates that early screening cannot yet support. This paper proposes and illustrates LASER (Layered Assessment of Supply-chain Exposure and Recovery), an asset-level screening protocol that assigns each asset to one of five IIoT-to-cloud layers and scores it on five risk dimensions and one resilience dimension against constructed-scale anchors recorded with their evidence class. The inherent-exposure tier, a weighted geometric aggregate, governs assurance attention; recovery posture is reported on a separate axis that cannot lower that tier; and a non-compensatory override forces review whenever a level-5 impact, autonomy, or propagation score would otherwise be averaged away. Autonomy is defined by the decision authority a compromise could exercise rather than by the presence of AI, placing conventional automation and AI-enabled systems on one scale. We examine the protocol on a five-layer case study, outcome-aware retrospectives of the SolarWinds, Triton, and Pipedream scenarios, and a full input-space enumeration, across which the exposure and recovery-adjusted bands differ for 27.8% of enumerated profiles. LASER forms assurance-review cohorts and escalation cases rather than estimating compromise probability or loss, and assessor agreement and operational usefulness remain to be established.",
+    "link": "https://arxiv.org/abs/2612.15905",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549059",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15905v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.ET",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15912v1",
+    "title": "FerroLens: Detecting Flawed Safety Comments and Resulting Soundness Bugs in Rust-for-Linux",
+    "authors": [
+      "Priya Govindasamy (University of California-Irvine), Dylan Zueck (University of California-Irvine), Yuan Tan (University of California, Riverside), Joseph Bursey (University of California-Irvine), Brian Kyle Le (University of California-Irvine), Ardalan Amiri Sani (University of California-Irvine), Chengyu Song (University of California, Riverside), Zhiyun Qian (University of California, Riverside)"
+    ],
+    "abstract": "arXiv:2612.15912v1 Announce Type: new \nAbstract: The Rust language's type system and ownership model guarantee memory safety, eliminating many classes of bugs at compile time. As a result, Rust is being adopted in critical system software, including the Linux kernel, which now supports writing kernel modules and drivers in Rust, under the name Rust-for-Linux (R4L).\n  Unfortunately, the aforementioned guarantees only apply to safe Rust code. However, safe Rust restricts certain operations that are necessary in the kernel, such as managing raw pointers and interacting with C code. As a result, in the Linux kernel, unsafe Rust code is used heavily for these operations. Since the compiler cannot guarantee the soundness of such code, developers are required to write down their reasoning for why the code is sound in the form of safety comments. Unfortunately, as we will show, developers make mistakes in their reasoning, resulting in flawed safety comments, which can result in soundness bugs.\n  In this paper, we introduce a tool named FerroLens, which searches R4L's codebase for flawed safety comments as well as soundness bugs that can result from them. FerroLens has already found 391 flawed comments. Additionally, it has helped us detect 26 soundness bugs in the kernel.",
+    "link": "https://arxiv.org/abs/2612.15912",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549078",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15912v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.OS",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.SE",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15913v1",
+    "title": "Connections between Information Theory and Estimation Theory in Noisy Coded Networks: Precoding on Network Level",
+    "authors": [
+      "Samah A. M. Ghanem, Muriel Medard"
+    ],
+    "abstract": "arXiv:2612.15913v1 Announce Type: new \nAbstract: In this paper, a new class of problems are high- lighted capitalizing on recent proofs of fundamental relations between information theory and estimation theory in noisy linear network-coded flows. Capitalizing on such relations, we provide precoding designs that are adapted to the equivalent network level. In particular, the scheme proposes piggy-backing strong source inputs the weaker ones, a precoding scheme necessary and sufficient to achieve the cut-set upper bound at the high- and high/low mixed-snr regimes. We show that the order of estimation at the sink nodes is fundamental to the selection of which input to piggyback the other.",
+    "link": "https://arxiv.org/abs/2612.15913",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549098",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15913v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15916v1",
+    "title": "CET Shadow Stacks Demystified",
+    "authors": [
+      "Anand Balaji, Abhishek Sharma, Taehyun Noh, Zachary Yedidia, Hovav Shacham, Shravan Narayan"
+    ],
+    "abstract": "arXiv:2612.15916v1 Announce Type: new \nAbstract: Hardware Shadow Stacks were supposed to provide robust protection against return-oriented programming at lower overhead than software-only mitigations. Intel and AMD CPUs have supported Hardware shadow stacks since 2020, as part of the Control-Flow Enforcement Technology. Six years later, no operating system (and no mainstream Linux distribution) enables shadow stacks by default in userspace; those who tried have run into unexpected obstacles. Why?\n  We show that, far from being trivial to enable in software, shadow stacks require significant software support, with design trade-offs that affect usability and backwards compatibility. Responsibility for enabling shadow stack spans many system components, whose developers all have veto power.\n  We also find that, despite being implemented in hardware, shadow stacks do not always have \"minimal performance impact.\" Shadow stacks slow the SPECspeed integer suite by 1-2% and 4-6% (geomean) across multiple generations of Intel and AMD CPUs respectively, with some benchmarks slowed by more than 10%. We attribute the overhead differences to microarchitectural implementation choices made by Intel and AMD. Along the way, we identify an apparent erratum in Zen 4 cores when shadow stacks are enabled that contributes to high overheads.\n  The news is not all bad. We show that shadow stacks can scale to support even the most complex software systems, by implementing support for shadow stacks in the Firefox browser, including its JavaScript just-in-time compiler. Our modified version of Firefox is the first browser that passes its full test suite with CET shadow stacks enabled. We successfully upstreamed these patches to Firefox.",
+    "link": "https://arxiv.org/abs/2612.15916",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549118",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15916v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15974v1",
+    "title": "When Logits Lie: Attacking and Defending Federated LLM Distillation",
+    "authors": [
+      "Sahar Ghoflsaz Ghinani, Elaheh Sadredini"
+    ],
+    "abstract": "arXiv:2612.15974v1 Announce Type: new \nAbstract: Federated distillation (FD) enables language models to collaborate by transferring knowledge without exchanging model parameters or private data. This supports heterogeneous federated learning while reducing communication overhead. However, this approach introduces a new attack surface: malicious clients can manipulate the logits they send to the server to promote an attacker-targeted token prediction. These poisoned submissions can remain statistically similar to benign submissions while altering the transferred knowledge, limiting the effectiveness of aggregation rules that rely on outlier detection.\n  In this paper, we introduce TrustDistill-Attack, a client-side logit poisoning attack that promotes attacker-targeted predictions while maintaining statistical similarity to benign submissions. To counter this threat, we propose TrustDistill-Guard, a two-stage server-side defense that combines lightweight statistical screening with an LLM-based semantic consistency check to detect poisoned submissions that evade numerical outlier detection. The defense supports heterogeneous client models without accessing their private data or model parameters. We evaluate TrustDistill-Attack and TrustDistill-Guard in a heterogeneous FedMKT setting with a LLaMA-2-7B model on the server and several small language models (SLMs) on the client side. Our experiments show that TrustDistill-Attack evades cosine-based screening while maintaining model accuracy close to the attack-free baseline. Under attack, TrustDistill-Guard achieves higher final accuracy than cosine-only screening while reducing final training loss toward the attack-free baseline, highlighting the benefit of incorporating semantic consistency",
+    "link": "https://arxiv.org/abs/2612.15974",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549137",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15974v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15989v1",
+    "title": "Graph-Aware Frequency Compensation in Ring-Oscillator Potts Machines",
+    "authors": [
+      "Joyce Berdkan, Zhiqiang Yi, Weidong Cao"
+    ],
+    "abstract": "arXiv:2612.15989v1 Announce Type: new \nAbstract: Oscillator-based Potts machines encode multistate optimization variables in discrete phases, but graph-dependent coupling can perturb oscillator frequencies and compromise both synchronization and solution quality. This work characterizes and compensates connectivity-induced detuning in a three-state ring-oscillator Potts machine. Transistor-level SKY130 simulations reveal that, in resistively coupled wheel graphs, the hub period decreases by approximately 2.16 percentage points per additional neighbor relative to the rim. Detuning is associated with two distinct failure modes: loss of injection-frequency lock and convergence to suboptimal cuts despite frequency locking. We derive a degree-based tail-bias correction from wheel-graph calibration and isolated-oscillator tuning sensitivity, then freeze its coefficient for unseen instances. With random initial phases, the correction improves optimal-solution counts from 0/20 to 19/20 on a held-out wheel, from 0/20 to 16/20 on a 12-node graph with adjacent hubs, and from 24/100 to 86/100 across five frustrated random graphs. On the held-out wheel, per-instance bias search achieves 20/20. Compensation is not universally effective: ramp-localized noise increases success on one residual, initialization-sensitive instance from 8/20 to 19/20. These results demonstrate the potential of graph-predicted bias assignment without per-instance node-bias search. Evaluation is limited to small unweighted graphs, typical-corner simulations, and ideal injection sources.",
+    "link": "https://arxiv.org/abs/2612.15989",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549157",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15989v1",
+      "categories": [
+        {
+          "term": "cs.ET",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15990v1",
+    "title": "Record Grouping and Reconstruction from Repeated Private Aggregates",
+    "authors": [
+      "Chenyue Zhang, Andrew Campbell, Anna Scaglione, Sean Peisert"
+    ],
+    "abstract": "arXiv:2612.15990v1 Announce Type: new \nAbstract: Private aggregate releases with the same record-level differential privacy guarantee and the same distribution of their average can still permit different reconstruction accuracy when the same records are grouped differently across rounds. We show that this difference arises only when the other records are unknown: records shared across rounds make the uncertainty structured rather than independent. At the same total guarantee, repeating one aggregate adds no information; what matters is whether changing participation reveals the unknown records. We characterize when averaging all releases is the best unbiased linear estimate, namely when rounds have equal total reuse, and we compare repeated releases with a one-time private mean, showing that records present in every round do not average out. We further show that rounds without the target can improve reconstruction despite its stronger guarantee. Learned attacks on bounded data show the same orderings.",
+    "link": "https://arxiv.org/abs/2612.15990",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549177",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15990v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.15995v1",
+    "title": "On the Robustness of Small Language Models for Smishing Detection Against Adversarial Text Perturbations",
+    "authors": [
+      "Seyed Mohammad Sanjari, Mir Mehedi A. Pritom, Maanak Gupta"
+    ],
+    "abstract": "arXiv:2612.15995v1 Announce Type: new \nAbstract: Small language models (SLMs) are promising for on-device smishing (SMS phishing) detection, yet their robustness to realistic text perturbations remains understudied. We evaluate six open-weight, instruction-tuned SLMs (3-10B parameters) on a near-balanced corpus of 2,107 SMS messages, examining prediction robustness, prompt-configuration sensitivity, and explanation reliability. Our black-box framework applies character-, word-, sentence-, and multi-level perturbations, retaining only variants that satisfy a semantic-similarity threshold. We evaluate each model under four prompt configurations varying role framing and output mode. Our results reveal attack-specific failure modes. Among retained variants, sentence-level paraphrasing yields the highest observed evasion rate, whereas character-level perturbations primarily cause legitimate messages to be misclassified as smishing, which is a failure mode not captured by attack success rate alone. Predictions are generally stable across prompt configurations, but requesting explanations or adding expert framing can alter labels, with model-dependent and sometimes opposing effects. For one model, rationale generation itself depends on prompt framing. When both clean and perturbed predictions are correct, rationales for true clean-perturbed pairs are more similar than rationales for unrelated clean messages with the same predicted label, indicating that explanations retain message-specific information. Overall, the robustness of SLM-based smishing detection depends on both perturbation type and prompt configuration, with substantial variation across models. We release our perturbation pipeline, prompt templates, and evaluation code to support reproducibility.",
+    "link": "https://arxiv.org/abs/2612.15995",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549197",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.15995v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CL",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16018v1",
+    "title": "The Distortion-Rate-Perception Function of Spherical Sources with Limited Common Randomness",
+    "authors": [
+      "Jiayang Zou, Ali Hussein, Jun Chen"
+    ],
+    "abstract": "arXiv:2612.16018v1 Announce Type: new \nAbstract: We study the distortion-rate-perception tradeoff for uniformly distributed spherical sources under squared-error distortion and a squared Wasserstein-2 perception constraint, with limited communication and common randomness. For one-shot coding, we derive a geometric converse, characterize the exact tradeoff on the circle, and show that geometric incompatibility can prevent the converse from being attained in higher dimensions. Our achievability construction combines spherical geometry with exact marginal correction, ensuring feasibility even at perfect perception and allowing one encoder to serve all perception budgets. For block coding, we obtain an explicit characterization of the tradeoff in every dimension by exploiting rotational symmetry to construct compatible optimal couplings for estimation and perception. We further establish quantitative connections with Gaussian sources. After suitable normalization, the spherical block-coding distortion lies below its Gaussian counterpart, with an explicit gap bound that vanishes uniformly over all communication, common-randomness, and perception budgets as the dimension grows. Under appropriate scaling of the message and common-randomness alphabets, the one-shot tradeoff converges to the same Gaussian limit, uniformly over the perception budget.",
+    "link": "https://arxiv.org/abs/2612.16018",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549216",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16018v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16027v1",
+    "title": "Predicate-aware coset geometry for restricted lattice search",
+    "authors": [
+      "Fengxia Liu, Zixian Gong, Zhiming Zheng, Maozhi Xu"
+    ],
+    "abstract": "arXiv:2612.16027v1 Announce Type: new \nAbstract: We study exact lattice search under primitive integer linear predicates. A dual representer bounds the layer indices inside a ball. Integer completion then reduces bounded search to lower-rank shortest and closest vector problems. At each enumeration node, we derive the exact continuous predicate range from Gram-Schmidt data and combine it with a prefix congruence. Testing both conditions on the same value preserves complete listing and minimum search. Compatible completions preserve the certificate. With a completion column fixed, optimizing a compatible normal is an affine closest vector problem in the dual lattice. Exact-arithmetic checks validate the implementation. Paired synthetic experiments distinguish node savings from preparation and traversal costs.",
+    "link": "https://arxiv.org/abs/2612.16027",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549236",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16027v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16034v1",
+    "title": "GitHubAD: A Full-History Test Collection for Tracing Vulnerabilities to Their Fixing Commits",
+    "authors": [
+      "Guanqun Yang, Jiangrui Zheng, Yingming Zhou, Xueqing Liu"
+    ],
+    "abstract": "arXiv:2612.16034v1 Announce Type: new \nAbstract: Patch tracing ranks the commits of a software repository to find the commit that fixes a disclosed vulnerability, identified by its Common Vulnerabilities and Exposures (CVE) number. Security tools need this commit to decide whether a software version contains the fix, yet most GitHub security advisories do not link it. Released collections keep only fixing commits or a sample of candidates. None holds the full history of its repositories. We present GitHubAD, a test collection that freezes the default-branch history of the 2,816 repositories of 8,401 CVEs. It releases vectors for 15,394,045 commits, keyword scores, a candidate shortlist per CVE, six archived runs, and corpus audits. With these files, methods can be compared on identical inputs without cloning a repository or encoding a commit. A human label check of 218 CVE-commit pairs estimates that 92.28% of recorded fix commits fix their CVE. On all 8,401 CVEs, the state-of-the-art PatchHolmes method ranks a recorded fix first for 64.27% of CVEs, although its first-phase shortlist holds one for 93.86%. Five of the six runs also fail more often in repositories with more than 5,000 commits, the long histories that capped collections shorten. Data and code are available at https://doi.org/10.5281/zenodo.23753278.",
+    "link": "https://arxiv.org/abs/2612.16034",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549255",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16034v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.IR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.SE",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16064v1",
+    "title": "Certified Rate Allocation for Correlated Gaussian Multiple-Access Channels",
+    "authors": [
+      "Rubin Zhang, Ning Zhang"
+    ],
+    "abstract": "arXiv:2612.16064v1 Announce Type: new \nAbstract: Statistics-based uplink rates avoid a new rate decision for each fading realization, but a predicted rate need not be feasible in the next channel. We construct a rate box for a finite-dimensional correlated Gaussian multiple-access channel that lies in the instantaneous capacity region with a prescribed joint probability. The user covariances may differ, be singular, and fail to commute. Our main step is a single conditional Laplace bound. It treats the random interference resolvent and the desired-user quadratic form in one calculation. Grouped successive-interference-cancellation prefixes then certify a full rate box without enumerating user subsets. The required mean is bounded by a computable affine moment projection with explicit Gaussian moments. A restricted convex risk design improves the resulting utility. We test noncommuting block models and full-array spatial correlation, with load and outage sweeps and independent sample calibration. In the tested settings, the sample-minimum baseline gives higher rates but needs repeated channel draws. The analytical design uses known covariances alone and has a deterministic design cost for fixed system size. We report its rate-cost tradeoff and the limits of the certificate.",
+    "link": "https://arxiv.org/abs/2612.16064",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549274",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16064v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16082v1",
+    "title": "The Geometry of Correspondence Entropy in Poisson Displacement Channels",
+    "authors": [
+      "Jae Oh Woo"
+    ],
+    "abstract": "arXiv:2612.16082v1 Announce Type: new \nAbstract: Let $X$ be a Poisson point process and $Y$ an independently displaced copy. An observer sees both point patterns but does not know which point of $X$ produced each point of $Y$. We call the uncertainty about this hidden matching $M$ the correspondence entropy, $H(M\\mid X,Y)$. We prove that correspondence entropy grows linearly with the observation volume at every positive intensity. At low intensity $\\lambda$, its rate is $a_2(k)\\lambda^2+O(\\lambda^3)$ for compactly supported and Gaussian displacement densities $k$. The coefficient detects geometry that noise entropy misses: two uniform displacement laws with the same differential entropy can have leading coefficients in the ratio $3/4$. We also show that the mutual information $I(X;Y)$ between the two observed patterns exceeds the classical paired entropy expression by exactly $H(M\\mid X,Y)$. The paired expression uses the joint entropy of the matched point pairs and can therefore be negative even when the observed patterns are dependent. The posterior on matchings is a Gibbs law normalized by the permanent of $K_{ij}=k(y_j-x_i)$, and $I(X;Y)=\\lambda V(1-\\log\\lambda)+\\mathbb{E}\\log\\operatorname{per}(K)$. The rate also limits recovery. For compactly supported and Gaussian displacement kernels, every estimator has a positive asymptotic lower bound on its expected fraction of misassigned points at each fixed positive intensity. For subcritical finite-range kernels, the normalized log-size of the smallest list carrying posterior mass $1-\\epsilon$ converges in probability to the correspondence entropy rate.",
+    "link": "https://arxiv.org/abs/2612.16082",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549292",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16082v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.PR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16091v1",
+    "title": "Practical Lifted Sampling for Two-Variable Logic with Counting Quantifiers",
+    "authors": [
+      "Kuncheng Zou, V\\'aclav K\\r{u}la, Yuanhong Wang, Yuyi Wang, Yi Chang, Ond\\v{r}ej Ku\\v{z}elka"
+    ],
+    "abstract": "arXiv:2612.16091v1 Announce Type: new \nAbstract: Constrained sampling aims to generate structured objects that satisfy hard global requirements while following a prescribed distribution. First-order logic provides a compact language for expressing such requirements, and weighted first-order model sampling (WFOMS) turns it into a general sampling framework. Although WFOMS is known to be tractable for the two-variable fragment with counting quantifiers $\\mathbf{C}^2$, an expressive syntactic subclass of first-order logic, the previous lifted sampler (WMS) makes many expensive calls to a weighted first-order model counter for each sample. We therefore introduce FastWMS, an exact lifted sampler for weighted $\\mathbf{C}^2$ models. FastWMS exploits symmetries in WFOMS to group exponentially many partially generated models into polynomially many compact summaries, allowing the total weights of their valid completions to be computed once during preprocessing and reused across samples. Preprocessing stores the intermediate weights of a single lifted count. For a fixed sentence under unit-cost arithmetic, sampling all element types and pairwise relations then takes worst-case-optimal $O(n^2)$ time. Including preprocessing, FastWMS is up to three orders of magnitude faster than WMS for batches of 1,000 models and handles full-$\\mathbf{C}^2$ instances that the previous sampler cannot process in practice. Compared with the knowledge-compilation sampler KUS, FastWMS often requires less preprocessing and scales to larger domains, although KUS reaches larger four-type Stable Roommates instances.",
+    "link": "https://arxiv.org/abs/2612.16091",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549331",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16091v1",
+      "categories": [
+        {
+          "term": "cs.LO",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16134v1",
+    "title": "SnapClaw: Enforcing Stepwise Least Privilege via Permission-Flow Control for Tool-Using LLM Agents",
+    "authors": [
+      "Yifei Wang, Kaiyao Hou, Junqin Huang, Yanchu Li, Shengyun Liu, Shaoqing Ma, Xiaofei Wan, Linghe Kong"
+    ],
+    "abstract": "arXiv:2612.16134v1 Announce Type: new \nAbstract: Tool-using large language model (LLM) agents can manipulate local files, system processes, and external web services to automate complex real-world workflows. However, existing agent platforms adopt persistent full-task permission models. Such overbroad, long-lived privileges substantially expand the attack surface, enabling indirect prompt injection adversaries to chain cross-step privileges and cause sensitive data leakage or unauthorized system manipulation. To mitigate this critical security vulnerability, we present SnapClaw, a security framework that enforces stepwise least privilege via a novel permission-flow control paradigm. SnapClaw decouples untrusted agent reasoning from privilege governance through sandbox isolation and an external trusted controller. It transforms agent-generated multi-step workflows into fine-grained, step-bounded resource permission flows with a dedicated reviewer LLM. All permission specifications are statically validated and compiled into an immutable runtime plan to prevent runtime policy tampering. During execution, the controller activates only step-specific privileges and fully revokes all permissions before workflow transitions, preventing cross-step privilege accumulation and blocking out-of-step compound exploits. We implement SnapClaw and evaluate it on 140 adversarial and 120 benign tasks. Experimental results demonstrate that SnapClaw boosts the defense success rate from OpenClaw's 43.6% to 96.4%, while achieving 97.5% benign-task success with $1.41\\times$ P95 latency and $0.88\\times$ token use relative to OpenClaw.",
+    "link": "https://arxiv.org/abs/2612.16134",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549353",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16134v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16181v1",
+    "title": "Vigil: Scalable Deductive Liveness Verification for RTL",
+    "authors": [
+      "Jingyu Ke, Boxuan Liang, Jingyang Li, Guoqiang Li"
+    ],
+    "abstract": "arXiv:2612.16181v1 Announce Type: new \nAbstract: Verifying unbounded liveness of register-transfer-level (RTL) hardware is essential for ruling out deadlocks, livelocks, and starvation that can hang a system even when all safety invariants hold, yet remains intractable on realistic multi-module designs. Symbolic liveness checkers either blow up in BDD size on wide datapaths or stall during IC3/PDR reachability search once cross-module handshakes couple with wide counters. Deductive verification diagrams avoid multi-frame unrolling via predicate graphs and ranking functions, but embed temporal acceptance directly into the graph structure and rely on manual node splitting and rank construction. We present Vigil, a deductive RTL liveness verifier built on a sound certificate calculus for full Linear Temporal Logic (LTL). Vigil encodes past temporal obligations in deterministic Boolean history variables to rewrite specifications and fairness assumptions into memoryless reactivity normal form, turning arbitrary LTL verification into fair bad-cycle elimination on a property-free predicate graph. To discharge candidate strongly connected components (SCCs) without splitting graph nodes, activated bit-vector ranking functions trigger descent on hardware progress events and reduce proof checking to independent single-step word-level SMT queries, complemented by symbolic lasso and recurrent-set refutation witnesses. An LLM-driven counterexample-guided loop automates search by generating and refining candidate certificates from obligation-local checker diagnostics. Across 340 SystemVerilog liveness benchmarks, including designs from OpenTitan, CVA6, and PULP, Vigil resolves 338 (99.4%), proving 322 and refuting 16, versus 241 (70.9%) for nuXmv, and 99 of 101 (98.0%) multi-module designs, including all 28 (100%) supported by baseline frontends versus 8 (28.6%) for SymbiYosys and 7 (25.0%) for nuXmv.",
+    "link": "https://arxiv.org/abs/2612.16181",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549374",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16181v1",
+      "categories": [
+        {
+          "term": "cs.LO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16247v1",
+    "title": "BadRoute: Content-Agnostic Backdoor Attacks on Vision-Language Retrieval-Augmented Generation",
+    "authors": [
+      "Abdullah Arafat Miah, Navid Khoshavi, Yu Bi"
+    ],
+    "abstract": "arXiv:2612.16247v1 Announce Type: new \nAbstract: Vision-language retrieval-augmented generation (VL-RAG) pipelines are widely adopted to improve the performance of vision-language models (VLMs) on knowledge-intensive tasks. However, the addition of an external vision-language knowledge base introduces a new attack surface. To examine the security vulnerabilities of VL-RAG systems, we propose BadRoute, the first backdoor attack on VL-RAG. BadRoute optimizes a pair of imperceptible visual triggers, stamped on the query image and on the document image, that pull the two embeddings close together irrespective of image content, so that a triggered query retrieves the attacker's poisoned documents while a clean query retrieves only clean ones. We develop this trigger optimization in both training-based and training-free settings. We further propose a poisoned document construction method that induces the backdoor behavior in the victim VLM, and extend BadRoute to a multi-target setting in which multiple trigger pairs are optimized, allowing the adversary to steer the VLM toward several distinct attacker-defined answers for the same query simply by changing the query trigger. Across multiple VQA benchmarks, retrievers and VLMs, BadRoute attains up to 100\\% poisoned-document retrieval and 80.1\\% end-to-end attack success while leaving clean accuracy largely unaffected, and remains effective under multiple defenses. The code is publicly available at https://github.com/SiSL-URI/BadRoute.",
+    "link": "https://arxiv.org/abs/2612.16247",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549394",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16247v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16254v1",
+    "title": "Verifiable Criteria Evaluation in Certificate Issuance: Design and Implementation with a zkVM",
+    "authors": [
+      "Ryosuke Abe, Rintaro Inagaki, Shigeya Suzuki"
+    ],
+    "abstract": "arXiv:2612.16254v1 Announce Type: new \nAbstract: A digital certificate, such as a verifiable credential, represents that a certifier, as the certificate issuer, has validated a claim indicated in the certificate. However, a validator, as the certificate recipient, can verify only the certifier's signature and must trust that the certifier has validated the claim according to the certifier's policy. Existing schemes, such as Certificate Transparency and audits, track issuance or check it retrospectively, but do not confirm the validation each issuance presupposes. To address this gap, we propose a scheme that lets the validator verify, per certificate, the deterministic part of the certifier's validation. We define \"validation criteria\" as a part of the certifier's policy expressible as deterministic predicates, and split the validation into criteria evaluation and the remaining discretionary judgment. In the proposed scheme, the certifier embeds in the certificate commitments to the criteria and the evidence, and a zero-knowledge proof that the criteria evaluation has yielded true. The validator can verify the evaluation without seeing the evidence, which may contain the subject's private information. With the proposed scheme, the validator's trust in the certifier is reduced to policy adoption, criteria formalization, and discretionary judgment. We implemented a prototype for mortgage pre-approval and evaluated its performance.",
+    "link": "https://arxiv.org/abs/2612.16254",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549415",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16254v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CY",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16291v1",
+    "title": "Covariance Weighting and the Low Cross-Run Linkability of Motor EEG Decoder Scores, with Cross-Day Tests",
+    "authors": [
+      "Hao Xu, Anmin Gong"
+    ],
+    "abstract": "arXiv:2612.16291v1 Announce Type: new \nAbstract: A receiver that sees only the continuous outputs of a motor EEG decoder can still try to tell whether two scored trials came from the same person. We asked why such scores are much harder to link than the band-power features they are computed from, and whether this holds across recording days. In the EEG Motor Movement/Imagery Dataset (109 participants; same-person pairs from different runs), participant-macro pairing AUC was 0.906 for band power and 0.563 for a regularized Fisher score. Under an analysis protocol fixed in advance, discriminants refitted to labels shuffled within each person gave 0.558-0.591 (central 95% of 100 refits), Gaussian directions weighted by the inverse covariance gave 0.557-0.589, and unweighted ones 0.642-0.765 (1,000 each). Four-class scores behaved the same way. Task information thus had no detectable effect of its own, and we attribute the low linkability to the covariance weighting built into the discriminant estimator. The between-person share of variance along each direction, measured in training participants, tracked held-out AUC (per-fold Spearman rho 0.81-0.86). In a post hoc analysis, removing the weighting raised AUC from 0.561 to 0.774 and, once most of it was gone, lowered balanced accuracy from 54.7% to 50.3%. A tangent-space decoder with higher four-class accuracy (36.4% versus 31.5%) also released outputs far less linkable than its inputs (AUC 0.594 versus 0.996). Across two recording days, the AUC difference between band power and the score replicated in 42 OpenBMI participants (0.181; 0.128-0.234) and was attenuated in 92 M3CV participants (0.039; 0.025-0.053). In M3CV, band power linked days weakly (AUC 0.541) but trials within a session strongly (0.808; post hoc). The scalar score kept a small four-candidate selection advantage across days in OpenBMI (28.0%; chance 25%) but not in M3CV (25.4%).",
+    "link": "https://arxiv.org/abs/2612.16291",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549435",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16291v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "eess.SP",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16294v1",
+    "title": "Efficient Three-Party Function Secret Sharing for Secure Transformer Inference",
+    "authors": [
+      "Yizhen Jiang, Lin Liu, Zhuotao Liu, RongMao Chen, Bing Sun, Yujie Xue, YuChuan Luo, ShaoJing Fu"
+    ],
+    "abstract": "arXiv:2612.16294v1 Announce Type: new \nAbstract: Deploying Large Language Models (LLMs) in regulated domains requires secure inference protocols to prevent the leakage of sensitive prompts and proprietary weights. However, the cryptographic overhead remains prohibitive at the Transformer scale. While Function Secret Sharing (FSS) reduces online costs in two-party computation (2PC), scaling it to three-party computation (3PC) faces structural bottlenecks. Existing constructions duplicate tree states, lack native Distributed Comparison Functions (DCF) and require costly share conversions for 3PC pipelines. Bypassing these limitations (e.g., Mosformer) triggers severe preprocessing on large models. In this paper, we propose an optimized 3PC FSS scheme under the semi-honest(3+1) model that preserves the single-traversal tree structure. Our design natively supports both Distributed Point Functions(DPF) and DCF, and directly outputs additive shares for Replicated Secret Sharing. It yields a 3-round comparison protocol and efficient nonlinear operators for end-to-end Secure Transformer Inference (STI). Evaluations on STI workloads (BERT, GPT2, and Llama2-7B) demonstrate superior efficiency against both 2PC and 3PC baselines. Compared to the 2PC state-of-the-art, SIGMA, we achieve up to a 2.3x online speedup. Crucially, on the 7-billion parameter Llama2 model,our framework avoids multi-terabyte preprocessing explosions by completing the offline phase 85.2x faster and reducing offline communication by 193.9x. Within 3PC settings, our design resolves severe online-offline performance imbalances observed in prior architectures. Compared to PUMA, which lacks an offline phase, we accelerate online inference by up to 14.4x and reduce online communication by up to 115x. Conversely, against Mosformer, which relies heavily on preprocessing, we decrease offline runtime by 92.5x, while maintaining comparable online efficiency and inference accuracy.",
+    "link": "https://arxiv.org/abs/2612.16294",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549455",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16294v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16305v1",
+    "title": "Good Multiplicative Locally Testable Codes from Coset Complexes over Matrix Algebras",
+    "authors": [
+      "Anqi Li"
+    ],
+    "abstract": "arXiv:2612.16305v1 Announce Type: new \nAbstract: We construct locally testable codes (LTCs) with constant rate, relative distance, soundness, and locality within the framework of codes on simplicial high-dimensional expanders (HDXs) of Dinur, Liu, and Zhang. Moreover, our construction naturally gives triples of LTCs $(C_1,C_2,C_3)$ that admit a common transitive group action and satisfy the multiplication property: the coordinatewise product of any codeword of $C_1$ and any codeword of $C_2$ lies in $C_3$. Our codes are obtained by equipping a variant of the Kaufman-Oppenheim coset complex over a matrix algebra with lifted Reed-Solomon codes. In our construction, the local code at each vertex of the complex is a tensor code, and the codes $C_1$, $C_2$, and $C_3$ can all be taken to be high-degree polynomial codes.",
+    "link": "https://arxiv.org/abs/2612.16305",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549474",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16305v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.GR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16331v1",
+    "title": "AIpocalypse Now? Software Adoption When AI Accelerates Vulnerability Discovery",
+    "authors": [
+      "Sam Flanders"
+    ],
+    "abstract": "arXiv:2612.16331v1 Announce Type: new \nAbstract: In 2026, vulnerability disclosures multiplied as AI-assisted search spread, while AI coding promised software nearly free for anyone to build; we find neither apocalypse nor paradise. In our model attackers and defenders share one discovery capability, early users' incidents produce the repairs that protect later users, and we compare environments differing only in that capability. Software in use stays safe if repair keeps pace. When fixes ship as fast as flaws are found, more capable attackers compress incidents into a component's early life and lifetime losses grow only logarithmically in capability; when rollout or fix capacity does not scale, losses grow in proportion to capability. For new components the wave arrives before any repairs exist. Above a launch cutoff nobody adopts without a sponsor, and the attack surface that can launch bottom-up shrinks in proportion to capability. A sponsor's audit bill has a finite ceiling, but many worthwhile components never launch, because hardening costs too much for small audiences or because nobody captures enough value to pay. The second reason weighs more when attacks need a target pool, a condition we derive from attackers' costs of using what they find. We calibrate from vulnerability-lifetime data and state eight predictions.",
+    "link": "https://arxiv.org/abs/2612.16331",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549494",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16331v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "econ.TH",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16397v1",
+    "title": "Construction of complex codebooks from linear codes",
+    "authors": [
+      "Chenkun Xie, Ziling Heng"
+    ],
+    "abstract": "arXiv:2612.16397v1 Announce Type: new \nAbstract: Complex codebooks with low cross-correlation are essential in code division multiple access systems, as they enable effective differentiation of signals from different users and help minimize interference. Constructing codebooks with low cross-correlation has been a compelling research topic for decades. The objective of this paper is to construct complex codebooks from p-ary linear codes over finite fields, for which the complete weight distributions of the linear codes are key to determining the maximum cross-correlation magnitude of the codebooks. This reveals a fundamental connection between the complete weight distribution of a linear code and the maximum cross-correlation magnitude of the corresponding codebook. The construction proposed in this paper produces some known codebooks as well as new ones. As a byproduct, we derive some new bounds on the minimum distances of linear codes, which are tighter than the Griesmer bound under certain conditions.",
+    "link": "https://arxiv.org/abs/2612.16397",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549515",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16397v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16398v1",
+    "title": "Asymmetric Zero-Error Distributed Function Compression: A Set-Theoretic Approach",
+    "authors": [
+      "Ruze Zhang, Jihang Yang, Xuan Guang"
+    ],
+    "abstract": "arXiv:2612.16398v1 Announce Type: new \nAbstract: In this paper, we develop a set-theoretic approach to the problem of asymmetric zero-error distributed function compression. In this model, the encoder $\\Enone$ can observe two correlated information sources~$X$ and $Y$, whereas the encoder $\\Entwo$ can observe only $Y$; and the decoder, which receives the outputs of both the encoders, is required to compute with zero error a function~$f$ of $X$ and $Y$. We are interested in the single-letter characterization of the rate region for arbitrary information sources with finite alphabets and an arbitrary target function. To this end, we consider the covering and partitioning problems for set families. We introduce the notions of the $\\alpha$-covering number and the $t$-partition number of a set family. By proving the multiplicative property of the $\\alpha$-covering number, we obtain an asymptotic characterization of the $t$-partition number of the Cartesian powers of a set family. We further establish a relation between the function-compression problem and the partitioning problem for set families. With this relation and the results on the partitioning problem, we completely characterize the rate region in single-letter form in terms of the $\\alpha$-covering numbers of a set family induced by the model.",
+    "link": "https://arxiv.org/abs/2612.16398",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549534",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16398v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16425v1",
+    "title": "On the Tightness of the Zhang--Berger Region for Two-Description Coding",
+    "authors": [
+      "Chris Brolin, Jun Chen, Yi Liu"
+    ],
+    "abstract": "arXiv:2612.16425v1 Announce Type: new \nAbstract: Multiple description coding represents a source by several messages so that different subsets of the messages permit reconstruction at prescribed distortion levels. The Zhang--Berger region is the best-known single-letter achievable region for two-description coding; it extends the El Gamal--Cover region by incorporating a common description and is strictly larger in some cases. However, in all previously known cases where the Zhang--Berger region is tight, the El Gamal--Cover region is already tight. Moreover, whether the Zhang--Berger region is tight in general has remained open. In this paper, we give two complementary results for finite-alphabet sources with lossless central reconstruction. First, we establish a sufficient condition under which the Zhang--Berger region equals the operational rate region while the El Gamal--Cover region is strictly smaller. The condition combines a mixture of uniform rectangular source distributions with an incompatibility condition on marginally optimal list reconstructions. A six-symbol example admits exact characterizations of both regions; their minimum sum rates differ by approximately $0.061278$ bits per source symbol. Second, we establish a general criterion for strict suboptimality of the Zhang--Berger region. The criterion compares a global single-letter functional bound with an explicit two-letter perturbation whose mixture has exactly the required memoryless source marginal.",
+    "link": "https://arxiv.org/abs/2612.16425",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549553",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16425v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16507v1",
+    "title": "Cheap to Adapt, Easy to Attack: Shared Adversarial Vulnerabilities Across Typed Decision Models",
+    "authors": [
+      "Tao Han, Haiyan Yin, Jie-Jing Shao"
+    ],
+    "abstract": "arXiv:2612.16507v1 Announce Type: new \nAbstract: Typed decision models are cheap to build: developers quickly adapt a few public backbone checkpoints and deploy them for sensitive decisions such as financial risk assessment. We show that this also makes them easy to attack. The sibling attack crafts adversarial image perturbations on a public sibling adapted from the same checkpoint as a private target. Across six held-out targets, sibling-crafted perturbations flip 55.9\\% of initially correct decisions, compared with 15.4\\% for the shared ancestor and 62.5\\% for white-box attacks on the same targets. Layer-depth and gradient analyses reveal that this sibling advantage crystallizes at the final decision readout and siblings retain shared spatial sensitivities and aligned perturbation directions. We then propose alignment-based fusion rules on a bank of public models to improve transfer across scales. Across six held-out targets and three seeds, fusion raises the mean ASR over a single D3-9B source from 12.9\\% to 27.3\\% on Hateful Memes, 20.1\\% to 48.7\\% on FinMME, 13.6\\% to 39.6\\% on KIE, and 21.0\\% to 52.1\\% on DecisionRobust. We also evaluate the model-bank attack on two commercial APIs, including Jev. Adversarial training mitigates model-bank attacks within the training domain, whereas its effects on other domains are smaller and less consistent, underscoring the need for lineage-aware defenses for private decision models.\n  Keywords: AI Safety, Jev, System One Models, Adversarial Attacks, Red Teaming",
+    "link": "https://arxiv.org/abs/2612.16507",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549572",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16507v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16544v1",
+    "title": "Windows Malware Analysis with Incomplete Evidence: Classifier Transfer Across Binaries, Sandbox Reports and Network Captures",
+    "authors": [
+      "ElMouatez Billah Karbab"
+    ],
+    "abstract": "arXiv:2612.16544v1 Announce Type: new \nAbstract: Malware evidence comes in three parts: the binary file, the behaviour report of a sandbox, and the network traffic (pcap) that the sandbox records. Most detectors use only one of these views, and benign samples are mostly available as binaries only. We map the three views into one shared embedding space, so that a model trained on one view works on the other views. One encoder maps each view, written as text, to a vector. The training puts the three views of a sample close together, puts samples of the same family close together across views, and keeps benign binaries in a region apart from malware. We compare four encoder families: dense, learned sparse, fixed sparse with generalized canonical correlation analysis, and a dense sparse hybrid. We evaluate on 29,654 samples of 40 families with all three views and on 223,793 files with the binary only. A detector trained only on binaries flags 99.6% of malware behaviour reports. A family classifier trained on binaries labels behaviour reports with a micro F1 of 0.920 with the hybrid encoder; the dense encoder gives 0.894 after our training and 0.035 before it. Many sandbox pcaps hold only background traffic; a coverage rule finds them and uses the other views instead. For binaries, a separate static detector raises the F1 to 0.990 at a 1% false-positive threshold. The space also flags unseen families with an AUROC of 0.974. The code, data and models are public and fully reproduce the results: https://github.com/Mouatez/windows-malware-incomplete-evidence.",
+    "link": "https://arxiv.org/abs/2612.16544",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549591",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16544v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16546v1",
+    "title": "SoK: Shadow IT, Shadow AI, and the Shift from Artefact-Centred to Execution-Path Assurance",
+    "authors": [
+      "Tooba Aamir, Mohan Baruwal Chhetri, Marthie Grobler, Shahroz Tariq, Chandra Thapa"
+    ],
+    "abstract": "arXiv:2612.16546v1 Announce Type: new \nAbstract: Shadow AI is often characterised as an extension of Shadow IT, yet it remains unclear whether the assumptions, risks, and governance controls developed for Shadow IT adequately apply to the unauthorised use of generative and agentic AI systems. This paper presents a Systematisation of Knowledge comparing Shadow IT and Shadow AI across organisational, security, and governance literature. Our synthesis shows substantial continuity in the drivers of shadow use and in security and governance concerns, meaning traditional Shadow IT controls, including service discovery, identity management, data protection, supplier review, and sanctioned alternatives, remain largely applicable. However, we find that for some Shadow AI uses, service- or artefact-level visibility provides only partial assurance because security and governance properties depend on the capabilities, permissions, connections, context, outputs, and actions realised in a use. We therefore introduce the \\textit{AI-use instance} as the primary unit of analysis and propose an \\textit{execution-path assurance framework} for tracing how an AI use acquires capability, accesses resources, exercises privilege, and influences downstream actions. This perspective helps security, risk, and governance teams distinguish where established controls suffice and where additional execution-path visibility is required. Finally, we highlight open questions concerning how AI-use instances can be monitored, assured, and governed, particularly how organisations can achieve sufficient execution-path visibility to assess consequential AI activity without disproportionate monitoring or privacy intrusion.",
+    "link": "https://arxiv.org/abs/2612.16546",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549610",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16546v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CY",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16552v1",
+    "title": "When Detection Windows Matter: Adversarial Robustness Against Network Intrusions",
+    "authors": [
+      "Michael Kevin Ntako Koungni, Domenico Siracusa, Roberto Doriguzzi-Corin"
+    ],
+    "abstract": "arXiv:2612.16552v1 Announce Type: new \nAbstract: Time-window-based detection is a practical approach to deploying Machine Learning (ML)-based Network Intrusion Detection Systems (NIDSs) in real-world networks, enabling timely detection decisions based on continuously observed traffic rather than requiring complete traffic flows. However, since each decision relies only on the traffic observed within a limited time interval, the NIDS operates with a partial view of the underlying network communication, raising important challenges for assessing its robustness against adversarial attacks. The detection window determines how much traffic information is available to the NIDS when making a decision, and its duration typically involves a trade-off between detection performance and detection delay. However, how detection window length affects adversarial robustness remains largely unexplored. In this paper, we assess the robustness of time-window-based NIDSs against realistic problem-space adversarial perturbations, including packet delay, jitter, packet loss, packet corruption, and packet duplication. Experiments on eight different network attacks show that shorter detection windows generally offer greater resilience to adversarial perturbations. We demonstrate that adversarial training substantially improves resilience, reducing the evasion rate by more than 50%. These results highlight the importance of detection window length and training configuration in designing resilient time-window-based NIDSs.",
+    "link": "https://arxiv.org/abs/2612.16552",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549629",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16552v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16558v1",
+    "title": "Efficient Phishing Website Detection with Typed Decision Models",
+    "authors": [
+      "Georg Goldenits, Sebastian Raubitzek, Ahmad Mohsin, Helge Janicke, Andreas Ekelhart"
+    ],
+    "abstract": "arXiv:2612.16558v1 Announce Type: new \nAbstract: Large language models can detect phishing websites accurately, but they are too slow and costly for security applications that must check every page. To address this limitation, we propose a two-stage method built on typed decision models, which return probabilities in a single forward pass. In the first stage, a decision model answers twelve yes/no questions about indicators of phishing, and a small classifier uses the answer probabilities to compute a phishing score. Pages with a low score are released as benign, and only the remaining pages reach a slower and stronger model. We evaluate the method with seven open-weight decision models and the proprietary Jev. Our experiments on the Putra dataset show that the first stage alone reaches F1-Scores of 0.92 to 0.97, and the best open-weight models match or exceed Jev. When phishing is rare, the first stage passes about one page in ten to the second stage, which improves detection and cuts runtime six- to sevenfold. We also test the method on a second, newer dataset (PhreshPhish). Settings fitted on Putra do not transfer and release 19\\% to 56\\% of the phishing pages, but after the small classifier is retrained on PhreshPhish, the first stage again reaches F1-Scores of 0.92 to 0.95 while the decision model remains unchanged. A test on the filter's scores detects such a shift without labels, and 500 to 1{,}000 labelled pages suffice to adapt the filter. These results suggest that decision-model filters can make phishing detection with language models considerably more efficient, provided that their settings are monitored and refitted when the incoming pages change.",
+    "link": "https://arxiv.org/abs/2612.16558",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549648",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16558v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16622v1",
+    "title": "Hardness proofs for XNLP and XALP using Generalized Unary Bin Packing",
+    "authors": [
+      "Hans L. Bodlaender, Tesshu Hanaka, Yota Otachi"
+    ],
+    "abstract": "arXiv:2612.16622v1 Announce Type: new \nAbstract: In this paper, we consider the problem Generalized Unary Bin Packing, the generalization of Unary Bin Packing where each item has an assigned subset of the bins where it can be assigned to. To an instance of this problem, we can assign the hypergraph, with each bin a vertex, and for each item, a hyperedge that gives the bins the item can be assigned to. We show that even when the hypergraph is a graph (i.e., each item can be assigned to exactly two bins), this problem is XNLP-complete when parameterized by the pathwidth of this graph, and XALP-complete when parameterized by the treewidth of this graph.\n  Using these XNLP- and XALP-completeness results, we give simple proofs for the complexity of several graph problems when we take the treewidth or pathwidth as parameter: with reductions from Generalized Unary Bin Packing, we show that each of the following problems is XALP-complete with treewidth as parameter, and XNLP-complete with pathwidth as parameter: Equitable Connected Partition, $r$-Grouped Dominating Set with $r$ as part of the input, connected Nash stability and egalitarian welfare in additively separable hedonic games with unary arc values, Unary Weighted Vertex Integrity, and Spanning Tree Congestion.",
+    "link": "https://arxiv.org/abs/2612.16622",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549667",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16622v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.16627v1",
+    "title": "HESTIA: Storage-Centric Algorithm-Hardware Co-Design for Efficient Query Processing on Homomorphically Encrypted Databases",
+    "authors": [
+      "Mayank Kabra, Harshita Gupta, Phillip Widdowson, Eirini Tzermpou, Rakesh Nadig, Ataberk Olgun, Rakesh Kumar, Onur Mutlu"
+    ],
+    "abstract": "arXiv:2612.16627v1 Announce Type: new \nAbstract: Homomorphic encryption (HE) enables relational queries to run directly on an encrypted database without decryption, providing strong privacy for analytics over sensitive data. However, query processing on HE databases suffers from two key limitations. First, prior encrypted database systems fix the operand width of every column at encryption time, which forces a tradeoff between equality and range comparisons: 16-bit operands keep equality cheap but make range comparisons deep and slow, whereas small sliced digits do the opposite. Second, HE increases the database size by 100-1000x, so storage I/O dominates execution time for large encrypted scans. Processing inside a solid-state drive (SSD) avoids this transfer, but existing in-storage HE designs either cannot evaluate relational predicates or leave much of their logic idle.\n  We propose HESTIA, a storage-centric algorithm-hardware co-designed system for high-performance and energy-efficient relational analytics on encrypted databases. First, HESTIA lays out each wide column as small fixed-width digits before encryption, replacing one deep homomorphic comparison with several shallow ones, and merges multiple equality tests at runtime into a single test whenever its cost model predicts a gain. Second, because shallow predicates keep ciphertexts and evaluation keys small, HESTIA fits its accelerator inside the power and thermal budget of a NAND-flash-based SSD, streaming ciphertexts directly from flash and holding the active evaluation keys in on-chip SRAM.\n  On nine TPC-H and TPC-DS filter-aggregate queries, our software-only implementation outperforms state-of-the-art exact software by 5.9x on a CPU and 5.8x on a GPU (up to 28.7x and 57.5x). Our modeled in-SSD accelerator further outperforms the GPU by 152x and the best-performing prior ASIC with a 15.6 GB/s storage link by 1.5x on average, and reduces energy consumption by 23.6x.",
+    "link": "https://arxiv.org/abs/2612.16627",
+    "published": "2026-12-11 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-11 22:57:15.549686",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.16627v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DB",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  }
+]
