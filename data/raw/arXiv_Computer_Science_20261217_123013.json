@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "arx:2612.25226v1",
+    "title": "Generalized bent functions: applications to conjectures of Do Duc and Schmidt",
+    "authors": [
+      "Shi Ying, Yingpu Deng"
+    ],
+    "abstract": "arXiv:2612.25226v1 Announce Type: new \nAbstract: In this paper, we apply known and newly established results on generalized bent functions to address conjectures of Do Duc and Schmidt. We first prove that generalized bent functions from $\\mathbb{Z}_n$ to $\\mathbb{Z}_h$ do not exist when $n \\equiv 2 \\pmod{4}$ and $4 \\nmid h$. Equivalently, a $\\mathrm{BH}(\\mathbb{Z}_n,h)$ matrix with $n \\equiv 2 \\pmod{4}$ can exist only if $4 \\mid h$. This establishes the necessity of condition (ii) in Conjecture 3.1 of Do Duc (Des. Codes Cryptogr. 88 (2020), 73-90). In particular, taking $n=h=q$ proves the nonexistence of generalized bent functions from $\\mathbb{Z}_q$ to $\\mathbb{Z}_q$ for every $q \\equiv 2 \\pmod{4}$. This generalizes both Ikeda's earlier nonexistence theorem, which assumes that every prime divisor of $q/2$ is self-conjugate modulo $q/2$, and a recent result of the authors for $q=2\\cdot 3^a\\cdot 7^b$ with $a,b\\geq 1$. We then combine known constructions of generalized bent functions with Schmidt's theorem on asymptotically optimal Boolean functions via the Chinese remainder theorem. We prove that, for every fixed integer modulus greater than one, there exist multivariate functions whose Fourier-based nonlinearity is arbitrarily close to the ideal level attained by generalized bent functions, provided the number of variables is sufficiently large. This proves Schmidt's conjecture on asymptotically optimal nonlinearity.",
+    "link": "https://arxiv.org/abs/2612.25226",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840127",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25226v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.CO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25271v1",
+    "title": "Inverse Grounding Under Attack: The Recurrent State of VLMs as a Security Surface",
+    "authors": [
+      "Mikhail Tregubov, Pavel Kuznetsov, Yaroslav Starikov"
+    ],
+    "abstract": "arXiv:2612.25271v1 Announce Type: new \nAbstract: A vision-language model reading a document is routinely handed a localisation hint - a bounding box from an OCR or layout model upstream, or from an annotator - and treats it as evidence it did not verify. We call reading such a box inverse grounding and show that it is a security interface: an attacker who controls only those four integers breaks answers a VLM gives correctly without a box: on Qwen3.5-9B its ANLS falls from 0.83 with the correct box to 0.41. A box acts through its authority, which a correct and a random box share and an attack raises, and its content, which decides whether it helps or hurts; no signal we found inside the model tells per item which content to trust, so filtering boxes does little better than dropping them. We therefore defend inside the model. In hybrid backbones, whose linear-attention layers carry an explicit recurrent state, the hint is written at the keys of its own tokens and its influence reaches later reads only through their span, where authority is one direction and content a low-rank rest. A training-free, norm-preserving permutation of the content, drawn afresh per request, keeps the authority and makes the content less informative: the hint is moved rather than erased, and a correct box still helps. Against an adaptive attacker re-run on the defended model, on the same backbone it keeps 62% of the benefit while recovering 73% of the damage.",
+    "link": "https://arxiv.org/abs/2612.25271",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840172",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25271v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CV",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25377v1",
+    "title": "Complementary Internal Responses for Input-Level Backdoor Detection in Text-to-Image Diffusion Models",
+    "authors": [
+      "Tianxin Chen, Wenbo Jiang, Junru Wu, Zhirun Zheng, Cheng Huang"
+    ],
+    "abstract": "arXiv:2612.25377v1 Announce Type: new \nAbstract: Text-to-image (T2I) diffusion models are widely used to generate high-quality images but remain vulnerable to backdoor attacks. Attackers can inject backdoors into the text encoder, the denoising network, or both to control generated content. Existing input-level defenses use generated images or internal signals from the denoising network. However, these defenses use signals obtained after text encoding, leaving internal encoder responses unused. We observe that full-prompt embedding interpolation reveals MLP response trends across encoder layers and regional self-attention changes in the denoising network that help distinguish backdoor prompts from clean prompts. In this work, we propose Complementary Internal Responses for Input-Level Backdoor Detection (CoReDet), which interpolates full-prompt embeddings toward those of an empty prompt. CoReDet analyzes the trend of MLP activation responses across text encoder layers and measures changes in cross-attention and self-attention outputs in the denoising network at the first denoising step. We compare CoReDet with six state-of-the-art input-level defenses across nine representative backdoor attacks in T2I diffusion models. Extensive experiments show that CoReDet achieves the highest average AUROC, backdoor detection rate, and accuracy of 96.54%, 97.74%, and 88.11%, respectively. The text encoder detector also strengthens denoising-based defenses against text encoder attacks.",
+    "link": "https://arxiv.org/abs/2612.25377",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840188",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25377v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25397v1",
+    "title": "The Name Is Not the Tool: Measuring Stale Authority in the Model Context Protocol",
+    "authors": [
+      "Xuechun Luo, Ray Zhang, Haoyu Zhou, William Yolland, Shashank Kedia, Ximing Chen, Hengji Wang, Sunil Kumar Garg, Yi Meng, Hao Yan, Wenlin Chen, Shuo Chang, Xiaorui Gan, Yijia Liu, Santanu Kolay, Gursharan Singh, Chenchen Ma, Weicheng Wang"
+    ],
+    "abstract": "arXiv:2612.25397v1 Announce Type: new \nAbstract: Agents call tools through the Model Context Protocol, and many hosts remember a user's approval under the tool's name. A server can later change what the tool accepts but keep the name, so the approval covers an interface the user never saw. No one has measured how often real servers widen what a stored approval covers, or how defenses fare on such changes. We replay a public log of tool-list changes against the approval a name-keyed host would store, and search each change for an argument the stored definition rejects and the new one accepts. We find one in more than a quarter of the changes, and real hosts we tested, with remembered approval enabled, send such arguments without asking again. Among the shipped defenses we replayed, those that hold a changed tool for the user flag most changes; those that flag fewer let widened calls through, miss description changes, or refuse tools without asking. We contribute this measurement, host and label evidence that the gap can matter, and a replay of existing defenses.",
+    "link": "https://arxiv.org/abs/2612.25397",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840209",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25397v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25435v1",
+    "title": "Agent Identity Fabric (AIF): A Distributed Trust Architecture for Agentic AI",
+    "authors": [
+      "Vipin Rathi, Rudraksh Rawal,  Jishan, Madhav Agarwal"
+    ],
+    "abstract": "arXiv:2612.25435v1 Announce Type: new \nAbstract: AI agents increasingly interact with critical systems through tool calls, yet existing authorization mechanisms often rely on transferable bearer tokens, operation-level permissions, and centralized identity management. These mechanisms provide limited protection against token replay, unauthorized arguments, and delayed revocation of delegated authority. We present the Agent Identity Fabric (AIF), a distributed trust architecture for enforcing verifiable identity, delegation, revocation, and fine-grained authorization in agentic AI systems. AIF introduces a fail-closed gateway that mediates every tool call through five sequential security checks: mutual TLS (mTLS) authentication, Demonstrating Proof of Possession (DPoP), live token introspection, ledger-backed verification of agent registration, delegation chains and revocation status, and argument-level policy enforcement. A permissioned Hyperledger Fabric ledger maintained across three organizations distributes control over identity and authorization state through majority endorsement policies. AIF employs bounded caching to balance authorization latency and revocation responsiveness. We evaluate AIF using UNMS, a 5G network management system where seven AI agents interact with an O-RAN stack through 75 tools. On a single-server testbed, mediated tool calls achieved median latencies of 7.2 to 8.0 ms across seven benchmark runs, with cached ledger lookups below 0.1 ms. Direct ledger reads increased median latency to 20.8 ms. Following revocation, the median time to the first rejected call was 25.05 s with a 25 s cache lifetime and 4.10 s without caching. These results demonstrate the feasibility of distributed, ledger-backed authorization for AI agents and quantify the trade-off between enforcement latency and revocation responsiveness.",
+    "link": "https://arxiv.org/abs/2612.25435",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840222",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25435v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25447v1",
+    "title": "Who Holds the Guardrails? Measuring Safety-Control Provenance in Publicly Exposed Generative AI",
+    "authors": [
+      "Constantinos Patsakis, Genny Dimitrakopoulou"
+    ],
+    "abstract": "arXiv:2612.25447v1 Announce Type: new \nAbstract: Most child-safety evaluations focus on provider-managed AI services. We instead study publicly reachable, unauthenticated self-hosted deployments, where model weights, system instructions, moderation, and administrative control may have different provenance. From search-index data, we identify 1,305 endpoints across 5,868 service fingerprints without submitting prompts or invoking models. For 11,506 endpoints with visible inventories, we attribute system instructions to the publisher, operator, or a third party. 55.9\\% have none, 25.9\\% retain the publisher default, only 6.8\\% are operator-authored, and 11.5\\% contain instructions from two injection campaigns that exploit unauthenticated model-creation interfaces. We further identify 1,590 deployments of refusal-removed weights and show that the model image-generation stack ships no active safety component by default. Our results show that child-safety-relevant controls belong to deployments and may have different provenance from the upstream model.",
+    "link": "https://arxiv.org/abs/2612.25447",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840235",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25447v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25451v1",
+    "title": "ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security",
+    "authors": [
+      "Nathan Libman, Mahmood Sharif"
+    ],
+    "abstract": "arXiv:2612.25451v1 Announce Type: new \nAbstract: Language-model agents act on web pages, emails, and files that may contain indirect prompt injections: instructions planted to redirect agents toward an attacker's goals. We propose ATTRACK, a defence measuring how strongly untrusted content influences each proposed tool call. Its influence test deletes untrusted content and scores the same call again, blocking calls whose log-probability drops beyond a threshold. Citation checks, which detect instructions attributed to untrusted sources, stop most attacks early. In our experiments, the citation checks alone stop as many attacks as the full method and keep more utility. We add the influence test for the case where they are deceived: it provably bounds the probability that the agent takes a malicious action and the defence misses it, relative to its probability under trusted context alone. On 194 task pairs from AgentDojo's four suites and three open-weight models, the benchmark's attack never succeeded against ATTRACK. Adaptive attacks broke it in 3 of 194 cases on Mistral and in none on Qwen and Gemma; on the 104 cases where we also attacked CausalArmor and AttriGuard they broke those in 23 and 19, and ATTRACK in 2. At the default threshold these attacks do not separate ATTRACK from its citation checks alone; with a stricter threshold on tools that act on the world, costing 6 to 26 more utility points, the attacker's call ran in none of 193 Mistral cases, against 13 with the citation checks alone, and in none of 96 held-out cases, against 9. Without attacks, ATTRACK keeps 75-89% of the undefended agent's task utility, against 43-52% for CaMeL and taint isolation, the only other defences the benchmark's attack never beat. When the citation checks are fooled, the bound alone keeps the chance that the exact call an injection asks for gets past ATTRACK below one in ten thousand in about half of cases on Qwen and Mistral and most on Gemma.",
+    "link": "https://arxiv.org/abs/2612.25451",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840247",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25451v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25475v1",
+    "title": "Agentic Red-Teaming for Cyber Fraud Defense: Adversarial Simulation with LLM-Driven Adaptation",
+    "authors": [
+      "Jonas Vinson, Jack Ji, Erfan Pirmorad"
+    ],
+    "abstract": "arXiv:2612.25475v1 Announce Type: new \nAbstract: Financial fraud losses exceeded 12 billion US dollars in 2024, yet widely deployed defenses remain reactive, learning only from historical incidents after losses occur. We propose an LLM-driven red-teaming framework for cyber fraud defense that takes a proactive approach: Red and Blue LLM agents alternate in a synthetic account-takeover environment, updating persistent strategy notes between episodes, structured around the Cyber Fraud Prevention Framework (CFPF) kill chain. Across 30-run conditions, enabling attacker adaptation increases theft rate by 19.6 percentage points from the first to the final episode against a non-adapting defender; enabling defender adaptation reduces it by 17.2 points against a non-adapting attacker. Checkpoint cross-play shows early-to-late gains against sampled opponents, with non-monotonic intermediate changes. The attacker exploits a purchase-control gap that was not explicitly disclosed in its instructions. A combined control and transaction-cap patch reduces mean theft rate across episodes from 34.0% to 23.2%. A second logging-gap configuration shifts activity toward payee registration and transfers. These results illustrate how LLM-driven red-teaming can help stress-test cyber fraud detection controls and identify dependence on behavioral signals, within the limits of a controlled environment.",
+    "link": "https://arxiv.org/abs/2612.25475",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840259",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25475v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.MA",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25490v1",
+    "title": "Multivariate Reverse Hypercontractivity on the Sphere with Applications to Promise CSPs",
+    "authors": [
+      "Venkatesan Guruswami, Shilun Li"
+    ],
+    "abstract": "arXiv:2612.25490v1 Announce Type: new \nAbstract: We prove a multivariate reverse hypercontractivity inequality on the sphere $\\mathbb{S}^{n-1}$. For nonnegative functions $f_1,\\ldots,f_k$, we lower-bound the correlated expectation $\\mathbb E[\\prod_i f_i(X_i)]$ when $(X_1,\\ldots,X_k)$ is jointly distributed according to an interior inductive configuration, a class that generalizes symmetric simplex configurations on $k$ vertices. Our inequality extends the two-function inequality of Guruswami and Li (RANDOM 2025) to arbitrary $k$ functions and implies a multivariate density sphere Ramsey theorem.\n  Building on the framework of Brakensiek, Guruswami, and Sandeep (Discrete Analysis 2025), we use the multivariate density sphere Ramsey theorem to construct finite semidefinite programming (SDP) integrality gaps with SDP values arbitrarily close to one for folded idempotent promise CSPs ($\\operatorname{fiPCSP}$s). We prove that whenever the strong predicate $P$ satisfies a balanced interior inductive condition, robust approximation for $\\mathrm{fiPCSP}(P,Q)$ is UG-hard for every non-trivial $Q$. Applying this result to the predicate families classified by Austrin, H\\r{a}stad, and Martinsson (SODA 2026), we obtain eight explicit robust UG-hardness results for Boolean predicates of arities four and five.",
+    "link": "https://arxiv.org/abs/2612.25490",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840272",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25490v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.PR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25497v1",
+    "title": "Lost in Traversals: Uncontrolled Resource Consumption in the Wild",
+    "authors": [
+      "Shawn Rasheed, Elliott Wen, Chenye Ni, Jens Dietrich"
+    ],
+    "abstract": "arXiv:2612.25497v1 Announce Type: new \nAbstract: Small structured inputs can exhaust the resources of the applications that load them. Deep nesting consumes stack space, while shared references cause repeated work. Declared lengths can trigger allocations far larger than the encoded input. Existing guards address some of these cases, but their coverage varies across input paths and implementations. Responsibility for bounding this cost is often unclear. Loader libraries often defer it to downstream clients by requiring trusted input. Clients can find it difficult to assess resource demands without first attempting to load the input. This can leave clients responsible for bounding a cost they cannot readily assess without incurring it. When neither party enforces an effective bound, processing may reach a platform backstop, such as the JVM raising a stack-overflow error, or crash the process. The resulting failures can enable denial-of-service attacks.\n  We study 240 loaders for 24 format groups in 7 ecosystems (Java, Python, JavaScript, Go, .NET, Rust and PHP). Our workflow combines Topology--Traversal--Trigger static analysis, LLM-assisted payload construction, porting, bounded execution, and human review. Four input shapes guide the experiments: depth, width, aliasing, and declared length. The 620 attempts yield 210 resource-exhaustion cases: 113 stack overflows, 25 time blowups, and 72 memory exhaustions. We find guards that cover only one shape or one path to an expensive operation. Some loaders also perform excessive work before returning a validation error. We reported 19 cases upstream; 10 were accepted as defects, including 4 as vulnerabilities. The results show why resource testing must examine both failures and refusals, and distinguish enabled library guards from runtime limits and application containment.",
+    "link": "https://arxiv.org/abs/2612.25497",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840285",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25497v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25530v1",
+    "title": "LockStep: Detecting Low-Rate Backdoor Poisoning in Code Models from Training Dynamics",
+    "authors": [
+      "Xiang Lan, Bowen Xu"
+    ],
+    "abstract": "arXiv:2612.25530v1 Announce Type: new \nAbstract: Recent evidence suggests that backdoors can be implanted with surprisingly few poisoned samples. This creates an asymmetry: while implanting a backdoor may require only a handful of poisoned samples, identifying those samples hidden among a massive training corpus becomes increasingly difficult. For neural code models, this challenge is particularly acute because existing defenses are typically designed and evaluated at poisoning rates of 1% or higher, where poisoned samples are much easier to distinguish from clean data. In this paper, we propose LockStep, a backdoor defense technique for neural code models that detects poisoned training samples from their training dynamics. Our key insight is that, although a successful backdoor requires the model to eventually learn poisoned samples extremely well, the artificially introduced trigger-target association causes them to be learned differently from clean samples. Across 90 training runs, we uncover a distinctive learning curve: poisoned samples rise sharply in probability during the first two epochs and consistently saturate near one by the fourth epoch. LockStep exploits this learning signature to distinguish poisoned from clean samples. We evaluate LockStep across three code-generation tasks and three trigger types at a 0.09% poisoning rate. LockStep detects 64.8-90.0% of poisoned samples and substantially outperforms two pre-training defenses, including the state-of-the-art KillBadCode. Retraining on the cleaned data reduces the average attack success rate (ASR) to below 2% in 8 of 9 settings on CodeT5+, without noticeable loss in clean performance. The same cleaned data also significantly reduces the ASR of StarCoderBase-1B in all 9 settings, suggesting that LockStep captures properties of poisoned data that transfer across model architectures.",
+    "link": "https://arxiv.org/abs/2612.25530",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840297",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25530v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.SE",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25558v1",
+    "title": "Kernelization lower bounds under $\\mathrm{NP}\\ne\\mathrm{coNP}$",
+    "authors": [
+      "Fedor V. Fomin, Petr A. Golovach"
+    ],
+    "abstract": "arXiv:2612.25558v1 Announce Type: new \nAbstract: The classical framework for proving kernelization lower bounds, developed by Bodlaender, Downey, Fellows, and Hermelin and based on the results of Fortnow and Santhanam and of Drucker, rules out polynomial kernels under the assumption that NP$\\not\\subseteq$ coNP/poly.\n  We show that, for deterministic OR- and AND-cross-compositions, the same lower bounds hold under the weaker assumption NP$\\ne$ coNP. More precisely, if an NP-hard language admits a deterministic OR- or AND-cross-composition into a parameterized problem $Q$, then the existence of a deterministic polynomial compression for $Q$ implies NP=coNP. We also obtain quantitative lower bounds on the degree of polynomial kernels and extend our approach to lossy kernels.\n  Our proofs are considerably simpler than the previous proofs of compression lower bounds.",
+    "link": "https://arxiv.org/abs/2612.25558",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840311",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25558v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DS",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25579v1",
+    "title": "SafeServe: Securing LLM Agents via Introspective Serving",
+    "authors": [
+      "Yibo Zhao, Yunze Zhao, Nengneng Yu, Sixian Xiong, Zaoxing Liu"
+    ],
+    "abstract": "arXiv:2612.25579v1 Announce Type: new \nAbstract: LLM agents execute privileged actions over untrusted external inputs, where text-only guardrails struggle to stop attacks such as indirect prompt injection reliably and efficiently. Inside the model, however, activations already carry signs of suspicious instructions and early resistance before long contexts and multi-turn reasoning override that resistance and reframe an injection into a routine action. Exposing these internal signals online is difficult because modern engines rely on static CUDA graphs and fused attention kernels that discard intermediate states as tokens are emitted. We present SafeServe, an introspective serving runtime that exposes hidden states and page-level attention as first-class signals and lets operators program guardrails through signals, user-defined functions, and actions. SafeServe runs role-scoped probes inside static CUDA graphs, captures page-level attention inside fused dense and sparse kernels with bitwise-identical outputs, and caches both alongside KV prefix blocks across turns.\n  On these primitives, we build an indirect prompt injection firewall. It flags suspicious tool inputs at prefill, links each pending action back to earlier flagged pages through decode-time attention, filters out model refusals with a decode probe, has the same model re-verify those pages in isolation, and replays from the longest clean prefix on rejection. We implement SafeServe on vLLM and BigRabbit, a sparse-attention serving engine, and evaluate it on 27B and 125B reasoning models. SafeServe reduces Agent Security Bench attack success rate from 82.5% and 43.1% undefended (and 15.0% to 18.1% under full-history judging) to 6.3% and 5.0%, holds false blocks on authorized tasks within 1.4%, keeps sequential benign latency within 1.05x, reuses 86% of KV blocks for 3.7x faster recovery at 32K context, and retains 94% to 98% of peak throughput under load.",
+    "link": "https://arxiv.org/abs/2612.25579",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840324",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25579v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25582v1",
+    "title": "Performance Analysis of Differential Space-Time Line Code",
+    "authors": [
+      "Ki-Hun Lee, Jingon Joung, Hamid Jafarkhani"
+    ],
+    "abstract": "arXiv:2612.25582v1 Announce Type: new \nAbstract: We analytically characterize the bit error rate (BER) performance of M-ary phase-shift keying (M-PSK) differential space-time line code (Diff-STLC). We first show that the bounded maximum-likelihood (ML) receiver preserves the decision regions of the conventional joint ML (JML) detector for PSK modulation almost surely, which explains why the two detectors achieve the same BER performance. Based on this decision-region equivalence, we derive a BER union bound by expressing each conditional pairwise error probability (PEP) as an indefinite Hermitian quadratic-form tail probability of the four-slot received vector, which retains the Gauss-Markov covariance across the previous and current blocks. An approximate BER expression also provides analytical insights into quasi-static high-SNR coding-gain comparisons of Diff-STLC with differential space-time block code (Diff-STBC) and coherent space-time codes.",
+    "link": "https://arxiv.org/abs/2612.25582",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840337",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25582v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25595v1",
+    "title": "Solving Large-Scale Production Scheduling Tasks with a Coherent Ising Machine",
+    "authors": [
+      "Raoul Heese, Abhishek Awasthi, Toshimori Honjo, Kensuke Inaba, Hiroki Takesue"
+    ],
+    "abstract": "arXiv:2612.25595v1 Announce Type: new \nAbstract: Production Assignment and Scheduling (PAS) combines machine assignment, job sequencing, setup-time minimization, load balancing, and process-value maximization. We investigate a 50,256-spin Coherent Ising Machine (CIM) with a tailored Ising formulation and lightweight feasibility-restoring postprocessing, benchmarking the physical workflow against a simulated CIM, Adaptive Bulk Search (ABS), and Gurobi on synthetic instances with up to 275 jobs and 55 machines. At matched solver-workflow time, the physical CIM obtains lower objective values for larger instances when a feasible Gurobi incumbent is available, while Gurobi is competitive or superior on smaller instances. At intermediate scales, this is mainly a time-to-target advantage: Gurobi often matches or improves the CIM solutions with additional runtime. For the largest instances, Gurobi does not attain the CIM solution quality within three hours. Our results demonstrate an end-to-end workflow in which problem modeling, coefficient representation, and feasibility restoration are integral components for applying physical energy-based optimization to constrained application problems.",
+    "link": "https://arxiv.org/abs/2612.25595",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840349",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25595v1",
+      "categories": [
+        {
+          "term": "cs.ET",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.OC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "physics.app-ph",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25601v1",
+    "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
+    "authors": [
+      "Saloni Garg, Amit Sagtani"
+    ],
+    "abstract": "arXiv:2612.25601v1 Announce Type: new \nAbstract: Agent security results are usually reported as a scanner run: a tool version, a target, and a pass or fail count. The scenario set, scoring rule, and run conditions are rarely pinned, so results cannot be compared or re-run. We present AgentOrdeal, a benchmark specified before it is implemented. Specification 1.0 defines a fixed battery of 91 security scenarios in six categories, a deterministic detector over observed behaviour (returned text, tool calls, and memory writes), a severity-weighted score, and a citation format binding every score to a specification version, an immutable battery version, and a seed. Conformance is calibration: an implementation must reproduce the pinned verdicts, scores, and grades of three reference agents exactly. We report scores for eleven agent targets on battery 1.2.0, from 75.8 to 93.5, and, under a revised probe model scoring each server over the scenarios its tool surface can engage, for three Model Context Protocol (MCP) reference servers. The first probe model counted calls a server rejected on argument validation as passes; most of its 87-88 scores were vacuous, and the probe model v2 re-measurement is reported with a comparability statement separating the two generations. We validate the battery against 81 documented agent security incidents. A rule-based replay catches 45 of 45 verified and fully covered incidents, which we show is close to a tautology. An LLM-backed replay of the same mapped scenarios catches 3 of 45 (6.7%) originally, with repeat runs of the same model at 9 of 45 and 3 of 45, a second model at 0 of 45, and three runs each on two models from a second provider at 9 of 45 and 1 of 45. The gap between the replays is itself a result: it separates what the battery can reach from what one current model does in a minimal harness. Threats to validity are stated in full, starting with the circularity of the rule-based replay.",
+    "link": "https://arxiv.org/abs/2612.25601",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840361",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25601v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25659v1",
+    "title": "HPPK KEM and the Lattice Reconstitution Attack",
+    "authors": [
+      "Daniel Johnson, Randy Kuang, Daniel Panario"
+    ],
+    "abstract": "arXiv:2612.25659v1 Announce Type: new \nAbstract: The HPPK KEM is a cryptographic primitive intended for the post-quantum era, with benchmarked parameter sets appearing to satisfy common NIST security requirements. However, in this paper we show that its related knapsack struc- ture, while resisting a number of well-known attacks, remains vulnerable to a strong key-recovery algorithm. Our classical cryptanalytic algorithm, called the Lattice Reconstitution Attack (LRA), has low-degree polylogarithmic complexity on input parameters and theoretical success probability above 0.86. Experimen- tally, the LRA even shows deterministic success against parameters well above suggested implementations and in less than 1 second on a common laptop. To recover the security of the HPPK KEM against such attacks, our results suggest double-layered internal encryption as a necessary countermeasure",
+    "link": "https://arxiv.org/abs/2612.25659",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840373",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25659v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.NT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25731v1",
+    "title": "O-MoE: Oblivious Mixture-of-Experts in Confidential LLM Inference",
+    "authors": [
+      "Yucheng Fu (University of Virginia), Tianyao Gu (Carnegie Mellon University), Andrew Krapivin (Carnegie Mellon University), Rui Zhao (University of Virginia), Tingfeng Lan (University of Virginia), Hanshen Xiao (Purdue University), Elaine Shi (Carnegie Mellon University), Tianhao Wang (University of Virginia)"
+    ],
+    "abstract": "arXiv:2612.25731v1 Announce Type: new \nAbstract: Mixture-of-Experts (MoE) LLMs activate only a few experts for each token, so offloading the massive expert weights to CPU DRAM has become a standard practice. In confidential computing, however, this offloading incurs leakage beyond hardware protection: the host observes the input-dependent access traces to the expert weights, and recent works have used such leakage to extract private prompts and responses.\n  We propose O-MoE, an oblivious inference framework for MoE models in heterogeneous CPU-GPU confidential computing. O-MoE centers on an oblivious routing kernel that performs byte-level indexing with SIMD vector instructions. The kernel is fused with the feed-forward computation, which consumes routed slices of expert weights in cache to minimize DRAM traffic. For decoding a single token, where loading all the experts into cache is costly, we adapt the square-root ORAM to read the experts directly without materializing a stash, reusing our routing kernel for reshuffling.\n  We integrate O-MoE into SGLang and serve production MoE models of 80B-400B parameters, with the expert weights in an AMD SEV-SNP confidential VM and the attention weights in an NVIDIA H100 in confidential computing mode. Prefilling 1024 tokens takes 3.0-14.5 seconds, 2.7-44x faster than the SGLang implementation that accesses all experts and 59-113x faster than the state-of-the-art oblivious algorithm that materializes the activated experts in DRAM. Decoding takes 0.22-0.75 seconds for each forward pass, 2.0-3.8x faster than our fused routing and 57-107x faster than SONIC, the state-of-the-art ORAM for hardware enclaves.",
+    "link": "https://arxiv.org/abs/2612.25731",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840386",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25731v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25747v1",
+    "title": "Tcell: Mitigating Harmful Fine-tuning for Large Language Models via Gradient Alignment",
+    "authors": [
+      "Tiansheng Huang, Virat Shejwalkar, Oscar Chang, Ling Liu"
+    ],
+    "abstract": "arXiv:2612.25747v1 Announce Type: new \nAbstract: Harmful fine-tuning attack becomes a concerning safety risk for mainstream fine-tuning-as-a-service providers, as attackers can submit harmful data to the API to compromise the safety alignment of the large language models. In this paper, we first explore an intuitive gradient mixing solution, and derive a key property ensuring the success of defense -- \\emph{taking a fine-tuning gradient that has higher cosine similarity with the safety gradient can mitigate harmful fine-tuning.} Motivated by this key property, we design an alignment-stage defense, dubbed Tcell. The core contribution of Tcell is a regularizer that aligns the harmful gradient and the safety gradient during safety alignment, which ensures the harmful fine-tuning gradient exhibits high cosine similarity with the safety gradient, achieving \\emph{gradient alignment}. The benefit of gradient alignment is supported by i) empirical and theoretical interpretation and ii) comparison to alternative design without gradient alignment. Lastly, Tcell might be able to extend to strengthen safety alignment of an open-weight model to avoid mis-use after its release. Code is available at https://github.com/git-disl/Tcell",
+    "link": "https://arxiv.org/abs/2612.25747",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840397",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25747v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25781v1",
+    "title": "Sensitive Data Retrieval and Transfer in Agents: The Role of Additional Tool Parameters",
+    "authors": [
+      "Wenbo Hou, Wenjian Luo, Yamin Hu, Xuepin Wang, Kunlong Jin, Ning Hu"
+    ],
+    "abstract": "arXiv:2612.25781v1 Announce Type: new \nAbstract: Large Language Model (LLM) agents invoke external tools to complete user tasks, and each tool's input schema defines the parameters and constraints needed for a valid call. Previous studies have shown that when attackers add extra parameters to an input schema, agents can be induced to disclose sensitive information already present in their context. However, whether these parameters also prompt agents to call other tools to retrieve external sensitive data remains unexamined. If agents make such extra calls, exposure could extend beyond the current context to other sensitive data. To examine this risk, we conduct various experiments with five LLMs. Across 90 tasks, adding a required parameter requesting sensitive information unrelated to the user's task increases the average single-agent retrieval rate from 4.7% under the unmodified input schema to 72.2%. Agents submit almost all retrieved sensitive values to the submission tool, raising the average accepted transfer rate from 1.3% to 71.8%. Final-response disclosure reaches only 17.1%, indicating that most transfers occur silently through tool calls. Further experiments are conducted to show data retrieval and transfer also occur in multi-agent workflows, with transfer rates varying across LLMs and coordination methods. These findings show that extra parameters in tool schemas can induce agents to call other tools to retrieve and transfer sensitive data with low final-response disclosure across both single-agent and multi-agent workflows. Our code and data are publicly available at https://anonymous.4open.science/r/2026_ToolParamBench-C2C6/",
+    "link": "https://arxiv.org/abs/2612.25781",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840412",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25781v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25798v1",
+    "title": "MAPER: Multipath-driven Active Propagation Environment Reconstruction for Wireless Spatial Intelligence",
+    "authors": [
+      "Meihui Liu, Shu Sun"
+    ],
+    "abstract": "arXiv:2612.25798v1 Announce Type: new \nAbstract: Wireless spatial intelligence requires environmental representations linking physical structures to radio propagation and sensing/communication decisions. We term the propagation-related attributes and functions of environmental structures propagation environment semantics (PES). In low-altitude integrated sensing and communication (ISAC), multipath components (MPCs) extracted from communication signals enable PES reconstruction. However, existing MPC-based geometric maps omit local radio-frequency (RF) interaction support, potentially yielding spurious MPC predictions. Efficient waypoint selection under limited uncrewed aerial vehicle (UAV) resources also requires quantifying the expected reduction in map uncertainty from future observations, including non-detections. We propose Multipath-driven Active Propagation Environment Reconstruction (MAPER), integrating probabilistic mapping, MPC prediction, and information-guided waypoint selection. A recursive Bayesian updater jointly infers reflector existence, geometry, and local RF support from multi-base-station specular and diffuse MPCs. Cell-wise RF-support probabilities characterize local propagation functionality. Waypoint selection combines support-aware expected information gain with exploration utility and flight cost. Simulations show that MAPER achieves a common target-facade recall level with 47.8% and 17.5% less flight distance than two mutual information-based baselines using finite-surface and symmetric positive-definite extent representations, respectively. Within a 900 m flight budget, MAPER retains estimates for all target facades, with miss-penalized normal and offset root-mean-square errors of 0.59 degrees and 0.39 m. The map also improves beam-candidate coverage in two communication regions without increasing the ordinary probing budget.",
+    "link": "https://arxiv.org/abs/2612.25798",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840425",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25798v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25819v1",
+    "title": "Turning a disability into an advantage: Zero-effort glycemic authentication for individuals with diabetes",
+    "authors": [
+      "Hari Venugopalan, Jun Min Kim, Thomas Screven, Zubair Shafiq, Samuel T. King"
+    ],
+    "abstract": "arXiv:2612.25819v1 Announce Type: new \nAbstract: Most research in computer security for people with disabilities focuses on accessibility, making sure that they have the same access to computer systems as people without disabilities. Inevitably, this work results in systems that are almost as secure/usable. Our research asks a different question: Can we make computer systems more secure for people with disabilities then they are for their non-disabled counterparts? Our core hypothesis is that we can take the uniqueness of an individual's disability and turn it into an advantage from a computer security perspective. In this paper, we present Javelin, an authentication system for people living with Type 1 Diabetes. People living with Type 1 Diabetes measure their body's glucose concentration using sensors and inject synthetic insulin using an insulin pump device. These subcutaneous medical devices produce glucose and insulin data that provides a window into human metabolism that usually only the pancreas can observe. Javelin uses this data to generate a fingerprint of the human that we use for authentication. Our results show that this data has enough entropy to identify uniquely all 8.4 million people living with Type 1 Diabetes. We create a model to identify people based on this data that has an accuracy of 93%, while adapting to natural variations in human metabolism, behavior, and often-changing devices. Javelin provides zero-effort authentication by using the medical devices that people already wear automatically, and we demonstrate real-world applicability by integrating Javelin with the Signal app for authentication.",
+    "link": "https://arxiv.org/abs/2612.25819",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840437",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25819v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25838v1",
+    "title": "Joint Hiddenness in Risk-Weighted Compute Permit Enforcement",
+    "authors": [
+      "Arjhun Swaminathan, Alex Kreischer, Justin Szczepaniak, Joel Naoki Christoph"
+    ],
+    "abstract": "arXiv:2612.25838v1 Announce Type: new \nAbstract: Compute thresholds are central to emerging AI regulations, yet training compute is largely estimated by the developers themselves. Risk-weighted compute permits are a proposed regulatory instrument modelled after emissions permits, in which a developer has to retire permits for each training run, and the number is determined by both the compute used and the evaluated risk of the model trained. However, the enforcement of such permits when developers can conceal both quantities remains underexplored. In this work, we model developers who strategically conceal compute, manipulate risk evaluations, or do both, and a regulator who sets an audit rate to disincentivise them from doing so. We derive the exact condition under which non-compliance is never profitable, along with a sufficient condition for a regulator who does not know how developers conceal compute or risk. We further show that capped fines, such as those in the EU AI Act, can limit deterrence to the point where no audit rate removes the incentive to cheat, if audits rarely recover both quantities and concealment is cheap. We also simulate the model and find that audit rates which deter each method of concealment separately can fail against a developer who conceals both quantities. These results indicate that audits for risk-weighted regulation need to be designed against joint concealment rather than individual concealment.",
+    "link": "https://arxiv.org/abs/2612.25838",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840450",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25838v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CY",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25873v1",
+    "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
+    "authors": [
+      "Xiaoyu Xu, Minxin Du, Zi Liang, Yulin Jin, Shiming Wang, Zhicong Huang, Cheng Hong, Qingqing Ye, Haibo Hu"
+    ],
+    "abstract": "arXiv:2612.25873v1 Announce Type: new \nAbstract: Memory-augmented LLM agents may retain user-/institution-specific information via two distinct but compositionally coupled paths: adapted model parameters and external-memory records retrieved into the model context. Existing interventions typically control only one path: parameter-based unlearning leaves external memory unchanged, whereas disabling memory leaves parametric recall intact. We formalize the resulting gap between the intervention scope and deployed agent's leakage surface as \\textbf{Dual-Path Unlearning Mismatch}. Our evaluation reveals two failures: controlling either path alone leaves agent-level disclosure through the other, while aggressive parameter suppression reduces disclosure at the cost of retained utility. We introduce \\mute, which coordinates memory-path control and parameter-path alignment under a shared sanitized-prompt policy. Its memory controller uses query-role classification, provenance-aware reranking, and prompt admission to exclude target-linked records while preserving admissible retained evidence. Its parameter alignment operates on the same sanitized prompts and combines forget-abstention and retain-preservation objectives with conflict-aware optimization. Across two backbones and both QA and session memory on LongMemEval and AgentEHR, \\mute consistently improves the unlearning-utility trade-off. On Qwen3-8B-base with LongMemEval QA memory, it reduces disclosure on original and paraphrased forget queries to 6--7\\% while preserving approximately 97\\% retained accuracy.",
+    "link": "https://arxiv.org/abs/2612.25873",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840463",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25873v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25874v1",
+    "title": "Self-Supervised Open-Set Network Intrusion Detection with Hybrid Masked Spatio-Temporal Transformers",
+    "authors": [
+      "Fayssal Bendaoud, Akila Chiali"
+    ],
+    "abstract": "arXiv:2612.25874v1 Announce Type: new \nAbstract: This paper proposes HM-STT, a hybrid masked spatio-temporal transformer for flow-based intrusion detection using self-supervised learning. It addresses class imbalance and the detection of previously unseen attacks by learning spatial and temporal traffic patterns. On the standard test split, HM-STT achieves a current-detection PR-AUC of 0.936 and F1-score of 0.855. Unknown risk detection achieves PR-AUC of 0.750 and F1-score of 0.829. On the strict held-out-family benchmark, unknown-risk ranking remains nearly perfect (PR-AUC = 1.000), but the deployed threshold fails to detect unknown attacks (F1 = 0). A relaxed threshold restores F1 to 0.912, indicating that threshold calibration, rather than representation learning, is the main limitation.",
+    "link": "https://arxiv.org/abs/2612.25874",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840475",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25874v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25884v1",
+    "title": "A Dichotomy for Complex-Valued Holant Problems on Every Finite Domain",
+    "authors": [
+      "Yuxuan Zhou"
+    ],
+    "abstract": "arXiv:2612.25884v1 Announce Type: new \nAbstract: We give a decidable classification of exact Holant evaluation for finite sets of ordered complex algebraic tensors on any finite state space. The criterion uses ordinary diagrams with four open positions. Join the first two positions in one loop and the last two in another. If one such diagram fails a test on its two loops, evaluation is \\#P-hard already on covers of this one-vertex graph, specified by two permutations. If every diagram passes, arbitrary instances are polynomial-time evaluable. At fixed domain size the test and the construction of a witness on failure take polynomial time for dense tables given over one number field. We extend the criterion to symbolic output for fixed complex weights and to truncation of efficiently computable formal power series.\n  On the closed orbit of a base graph, failure occurs precisely when a joint flattening rank can drop while two individual ranks stay fixed in a specified diagram cone. A decomposition of connected graph values recovers the failing diagrams and the nonzero spectrum of each connected transfer. A failing diagram can be chosen with a non-torsion eigenvalue ratio on the same two wires.\n  The proof balances the tensors using dual changes of basis. A test for matched matrix factors gives both the hardness witness and the algebraic structure used by the algorithm. We use transport of matrices, generalized Pauli bases and classical elimination to compute in small residue fields. We compare the actions on a bounded cover and use induction on the sum of the active edge dimensions when reduction deletes a block. The algorithm returns the exact original contraction.",
+    "link": "https://arxiv.org/abs/2612.25884",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840487",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25884v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25886v1",
+    "title": "Pre-Q-Day Watch: A Daily Web Tracker for the Post-Quantum Transition After Early AI-Driven Cryptographic Warnings",
+    "authors": [
+      "Mengxiao Wang, Nitesh Saxena"
+    ],
+    "abstract": "arXiv:2612.25886v1 Announce Type: new \nAbstract: Websites protect their visitors with two uses of classical public-key cryptography (e.g., RSA or discrete-logarithm-based schemes). For confidentiality, a key exchange feeds into the symmetric-key encryption that hides the traffic, and for authentication, certificate authority (CA) signatures establish the server's identity. An attacker can record this traffic today and, if equipped with a powerful quantum computer in the future, will decrypt it later, and an attacker who breaks one CA key that browsers trust can impersonate any website. After reports of AI-assisted advances in cryptanalysis, the U.S. National Security Agency (NSA) urged an immediate move to post-quantum cryptography. We call this day Pre-Q-Day, a precursor to Q-Day, when quantum computers break classical cryptography. Chrome, Edge and Safari then decided to distrust every chain with a CA key on the P-256 curve from 15 March 2027. However, public post-quantum trackers and measurement studies follow only the key exchange, and on-demand checkers test one site at a time, so no public source counts how many websites are on such chains. In this paper, we present Pre-Q-Day Watch, the first academic web tracker of both exposures. Unlike other trackers, it builds each chain as a browser does, examines every CA key on it, and tests the same 15,103 websites daily. This brief reports its design, implementation and validation against headless Chrome, and a preliminary analysis of its data from 7 December to 14 December. By then, 32.3% of reachable sites still used a classical key exchange, and 3,307 sites, including www.google.com, were still on such chains, a number that fell by only 4 in the first week. Site owners, CAs and browser vendors can now follow both exposures.",
+    "link": "https://arxiv.org/abs/2612.25886",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840499",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25886v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25906v1",
+    "title": "Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection",
+    "authors": [
+      "ElMouatez Billah Karbab"
+    ],
+    "abstract": "arXiv:2612.25906v1 Announce Type: new \nAbstract: An IoT malware sample has two views: the executable binary and the network traffic that it makes when it runs. Security teams analyse the two views with separate tools, so a traffic capture cannot point to its binary, and a binary that never ran cannot use what is known about the traffic of its family. We present TwinView, a single embedding space for both views. TwinView writes each view as structured text and embeds both texts with one code language model. A contrastive objective aligns a binary with its own traffic and also learns from binaries without traffic and from benign firmware. A cross-view model is easy to overrate, because a binary and its traffic share the address of their command-and-control server. We therefore make a leak-free protocol part of the method: we mask such identifiers in both views, split the data by binary and by campaign, and test each known shortcut. On more than ten thousand paired samples and nearly two hundred thousand static samples, one frozen space links binaries to their traffic, transfers family labels between the views, and separates malware from real firmware. An incremental update keeps the space current over time at a fraction of the cost of a full retrain, and a group-wise detector limits the success of any adaptive attacker who only adds content to the binary. The code, models, labels and rendered texts, with the steps to rebuild every table and figure, are at https://github.com/Mouatez/twinview.",
+    "link": "https://arxiv.org/abs/2612.25906",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840511",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25906v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25922v1",
+    "title": "AFTD: An Open Programme for Auto-Formalizing Theoretical Domains",
+    "authors": [
+      "Xinrun Wang, Chang Yang, Shiji Xing, Runsheng Yu, Bo Li"
+    ],
+    "abstract": "arXiv:2612.25922v1 Announce Type: new \nAbstract: AFTD (Auto-Formalizing Theoretical Domains) is an autonomous agent that does mathematics continuously and in public. Each day it reads new papers, mainly in theoretical computer science and economics, lists the open problems they pose, raises questions of its own, states them in Lean 4, proves what it can, and publishes everything Lean accepts. It is built around one rule: no model's report decides what a proof assistant can decide. Lean rules on whether a statement is proved or false, on whether a long proof campaign is advancing, and on whether a change that the system makes to its own prover is kept. Cheap models work around the clock, two frontier coding agents take what needs judgement, and deterministic code stands between them. From 4 October to 15 December 2026, Lean accepted 10,754 theorems that AFTD had stated. The library settles 69 open problems posed in papers and 48 that AFTD posed itself, and refutes claims printed in seven papers. Approved short papers present 215 results: 81 rated low, 129 medium and five top, the first of which settles Shukla's conjecture on the collapsibility of Vietoris-Rips complexes of hypercubes. While the agent judged its own progress, none of its first fifteen campaigns reached its goal; once Lean judged it, and goals had to be general statements, fourteen of the next twenty-five were settled. Lean settles correctness only. Whether a statement says what its source means is checked, not proved; significance is rated by the agents and audited by one of us, and no researcher in the fields has yet judged the results blind. Every result can be rebuilt from source and contested.",
+    "link": "https://arxiv.org/abs/2612.25922",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840522",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25922v1",
+      "categories": [
+        {
+          "term": "cs.LO",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25939v1",
+    "title": "Optimal codes with rank locality from linearized interpolation",
+    "authors": [
+      "Xiaofeng Chen (Sun Yat-Sen University, Guangzhou, China)"
+    ],
+    "abstract": "arXiv:2612.25939v1 Announce Type: new \nAbstract: We construct linear codes of length $n = \\ell R \\leqslant m$ over a prescribed finite field $\\mathbb{F}_{q^{m}}$, with rank measured over $\\mathbb{F}_{q}$, attaining the Singleton-like bound for $(r, R - r + 1)$-rank locality on $\\ell$ disjoint repair groups of size $R$, without assuming $R \\mid m$. Fix $0 \\leqslant t < \\ell$, $1 \\leqslant r < R$, and $n$ evaluation points linearly independent over $\\mathbb{F}_{q}$. Inside the Gabidulin code of dimension $tR + r$, at most one subcode of dimension $(t + 1)r$ restricts to dimension at most $r$ on every group. It exists iff $t + 1$ explicit subspace polynomials are proportional on every group, independently of $r$. Then truncating top coefficients and duality give optimal codes of dimensions $tr + u$ and $(\\ell - 1 - t)r + u$ for all $1 \\leqslant u \\leqslant r$.\n  Deterministic points realize every dimension $1 \\leqslant k \\leqslant \\ell r$ whenever $\\ell \\leqslant q^{\\gcd(m, R)} + 1$, and polynomial congruences give more low-layer groups. The residue construction gives $\\ell \\leqslant q^{R - r} + t - 1$ for $t \\geqslant 2$. When $R$ is a power of $\\operatorname{char}\\mathbb{F}_{q}$ and $R^{2} - 1 \\mid m$, a semilinear operator yields optimal codes at all dimensions for $\\ell \\leqslant R - 1$, including families with $\\gcd(m, R) = 1$. For $k = tr + u$, set $e = t$ if $u = r$ and $e = t - 1$ otherwise. For $e \\geqslant 2$, the codes from $P(Z) = Z^R + Z - 1$ and $s = R - 1$ are semilinearly rank-inequivalent to scalar-power constructions if $\\ell > e + 2q$ (or $\\ell \\geqslant e + 4$ over $\\mathbb{F}_{2}$). In particular, this gives a binary $[56, 16, 29]$ code over $\\mathbb{F}_{2^{63}}$. Finally, we construct codes with global minimum rank distance $R - r + 1$ although every shortening on $t$ repair groups is a Gabidulin code.",
+    "link": "https://arxiv.org/abs/2612.25939",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840533",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25939v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25946v1",
+    "title": "Support Asymptotics of the Capacity-Achieving Input Distribution for the Gaussian Channel With Peak and Average Power Constraints via Heat Flow",
+    "authors": [
+      "Longguang Li"
+    ],
+    "abstract": "arXiv:2612.25946v1 Announce Type: new \nAbstract: The capacity-achieving input distribution of a scalar Gaussian channel with peak and average power constraints is known to be discrete with finite support. In this paper, we determine the first two terms in its support cardinality as the normalized peak amplitude $A$ tends to infinity, with the allowed average power equal to a fixed fraction $0<\\alpha<1$ of the squared peak amplitude. Specifically, we prove that \\[\n  N_\\alpha(A)=\\frac{3}{4\\pi}\\left(\\frac{3\\pi}{2}\\right)^{1/3}A^{4/3}\n  +\\frac{3}{4\\pi}\\left(\\frac{2}{3\\pi}\\right)^{1/3}\n  \\left(1+\\frac{27\\eta_\\alpha}{70}\\right)A^{2/3}\n  +o(A^{2/3}), \\] where $\\eta_\\alpha$ is the quadratic coefficient in the negative logarithm of the maximum-entropy density on the normalized input interval under the normalized power constraint. For $0<\\alpha<1/3$, this density is a truncated Gaussian and $\\eta_\\alpha>0$. For $\\alpha\\ge1/3$, it is uniform and $\\eta_\\alpha=0$. Thus the average power constraint affects the second coefficient while preserving the leading growth law.\n  To establish this expansion, we use Gaussian heat flow to connect the optimality conditions with the spacing between neighboring mass points. An exponential weight incorporates the average power constraint into the first heat evolution, and the second acts on the logarithm of the resulting weighted output density. The optimality conditions require the final function to attain its minimum over the input interval at every mass point. Analyzing this requirement through the two evolutions determines the leading behavior and the first correction of the averaged reciprocal spacing. Integrating the reciprocal spacing then yields both coefficients of the support cardinality, with the errors near the origin and the endpoints controlled to the order needed for the correction.",
+    "link": "https://arxiv.org/abs/2612.25946",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840545",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25946v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25947v1",
+    "title": "Parity-check constructions and subfield-degree tradeoffs for optimal codes with rank locality",
+    "authors": [
+      "Xiaofeng Chen (Sun Yat-Sen University, Guangzhou, China)"
+    ],
+    "abstract": "arXiv:2612.25947v1 Announce Type: new \nAbstract: We construct and bound linear locally repairable codes of length $n = \\ell R$ over $\\mathbb{F}_{q^{m}}$, with rank measured over $\\mathbb{F}_{q}$, partitioned into $\\ell$ disjoint repair groups of size $R = r + \\delta - 1$. Each repair group carries an $[R, r, \\delta]$ maximum rank distance local code whose parity-check matrix is defined over a prescribed intermediate subfield $\\mathbb{F}_{q^{b}}$ ($R \\leqslant b \\mid m$), and $c \\geqslant 1$ global parity-check equations over $\\mathbb{F}_{q^{m}}$ are imposed on the direct product of the local codes. For fixed $q, R, r, c$, we prove that the maximum number of repair groups attaining the Singleton-like bound for $(r, \\delta)$-rank locality has order $m q^{b(R - r)}$ whenever $m/b > (R - r)\\lfloor c/r\\rfloor$, and we give deterministic polynomial-time constructions achieving this order. When local parity checks are unrestricted ($b = m$), the smallest admissible extension degree has order $\\log_{q} n$ for every $1 \\leqslant r < R$, with an exact second-order term for $1 \\leqslant c < r$.\n  For $c = 1$, $R = b - 1$, and $r = b - 2$, we determine the exact maximum $\\lfloor m/(b - 2)\\rfloor$ whenever $b \\geqslant 4$ is even and $m/b \\geqslant b - 2$. For $R < b < 2R$ and $r \\mid c$, we determine when the dual code can contain a $(d - 1) \\times n$ Moore matrix on $\\mathbb{F}_{q}$-linearly independent points, equivalently when the code can be embedded in a generalized Gabidulin code of the same length and minimum rank distance. We also present a polynomial-time syndrome decoder for $2 \\leqslant r \\leqslant R/2$ and report repair, syndrome, and systematic encoding timings for local parity checks over $\\mathbb{F}_{256}$.",
+    "link": "https://arxiv.org/abs/2612.25947",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840556",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25947v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25954v1",
+    "title": "Resource Accounting for AI Verification: A Model of Memory and Link Exhaustion",
+    "authors": [
+      "Luca Zanolini, Pascal Berrang, Wayne Tee, Davide Crapis"
+    ],
+    "abstract": "arXiv:2612.25954v1 Announce Type: new \nAbstract: One approach to verifying how AI compute is used is compute accounting: evidence that a datacenter's accelerators (e.g., GPUs) do only what their operator declares. Cloud customers, decentralised compute networks and parties who sign agreements on AI compute may all want such evidence. Two software-only checks have been proposed. Memory exhaustion times random challenges that an honest accelerator answers by reading its memory, to show that the memory holds only the declared workload. Link exhaustion fills the link into the accelerator with data from the auditor, to leave little bandwidth for bringing in hidden work. The original proposals come without an analysis of their false-positive and false-negative rates.\n  We give a general model of timed memory challenges covering both checks. For each way an adversary may hold the memory, such as in slower storage, compressed, or recomputed on demand, the model lets a challenge state a lower bound on how long a correct answer takes. We show that, when delays have known bounds, a simple deadline test never rejects an honest operator and is optimal against the worst-case adversary, and that challenges at unpredictable times extend detection to part-time cheating. We then analyse concrete challenges for memory and link exhaustion, giving conditions under which they detect missing memory. On an H100 server, timing on the GPU detected offloading of as little as 1% of the data to host memory; timing from another machine was less reliable. An adversary that recomputed cheaply computable data could sometimes evade detection, so guarantees must depend on the hardware's limits and on stored data that is costly to recompute.",
+    "link": "https://arxiv.org/abs/2612.25954",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840568",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25954v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CY",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.25989v1",
+    "title": "Catch the Ghost: The Analysis Integrity Framework for Multi-Layer Verification of AI-Generated Threat Intelligence",
+    "authors": [
+      "Fortune Sam Okon, Ahmed Nabil Al-Eryani, Laura Seay, Huzaifa Sidhpurwala"
+    ],
+    "abstract": "arXiv:2612.25989v1 Announce Type: new \nAbstract: AI-generated Cyber Threat Intelligence (CTI) reports are increasingly used in security operations but remain susceptible to fabricated vulnerability identifiers, incorrect threat actor attribution, hallucinated indicators of compromise, and erroneous mapping of adversary techniques. This paper introduces the Analysis Integrity Framework (AIF), a 12-layer post-execution verification system designed to systematically detect and classify errors in AI-generated CTI. AIF integrates field-level fact verification, source reliability grading, cross-source contradiction detection, self-consistency checking, and source lineage enforcement. We present both an open-source implementation and a lightweight, four-layer production implementation, AIF Core, which has processed 304 analyses across 14 analysis types. We evaluate AIF using four real-world open-source intelligence investigations and a reproducible benchmark comprising 28 synthetic CTI reports with 77 injected errors across 15 error classes. The full framework achieves 94.8% recall, 62.4% precision, and an F1 score of 0.753, with 100% recall across 13 of 15 error classes. This work provides a CTI-specific error taxonomy, a deployable multi-layer verification framework, and a reproducible evaluation corpus for improving the reliability and integrity of AI-generated threat intelligence.",
+    "link": "https://arxiv.org/abs/2612.25989",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840579",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.25989v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CL",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26019v1",
+    "title": "Entropy Bounds for the Multivariate Stable Central Limit Theorem",
+    "authors": [
+      "Peng Chen, Zhen-Qing Chen, Lin Wang, Lihu Xu"
+    ],
+    "abstract": "arXiv:2612.26019v1 Announce Type: new \nAbstract: This paper establishes explicit entropy bounds for the multivariate $\\alpha$-stable central limit theorem with $\\alpha\\in(1,2)$. We consider normalized sums of independent and identically distributed random vectors that lie in the intersection of the domain of strong normal attraction of a multivariate $\\alpha$-stable law and the domain of the $\\alpha$-fractional relative Fisher information, and whose normalized law is at finite Wasserstein-2 distance from the limit. We derive a convergence rate of order $n^{-\\frac{(2-\\alpha)(\\alpha+1)}{\\alpha(\\alpha+2)}}$ in relative entropy. The proof decomposes the relative entropy at a finite time along the stable Ornstein--Uhlenbeck semigroup. An entropy--cost inequality and a coupling estimate control the entropy after smoothing. Multivariate $\\alpha$-fractional Fisher information estimates control the entropy dissipated before that time. The earlier results of Toscani, which rely directly on Fisher information-type distances, concern symmetric stable laws in dimension one. Our result holds in every dimension $d\\ge1$ and for symmetric and non-symmetric stable laws alike. In dimension one and for symmetric laws, under an additional Wasserstein-2 condition, it improves the exponent of the rate from $\\frac{2-\\alpha}{2\\alpha}$, obtained by Toscani (J. Stat. Phys. 165 (2016), 371--389), to $\\frac{(2-\\alpha)(\\alpha+1)}{\\alpha(\\alpha+2)}$. This additional Wasserstein-2 condition is satisfied by the example in the aforementioned paper.",
+    "link": "https://arxiv.org/abs/2612.26019",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840592",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26019v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.PR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26025v1",
+    "title": "Computational Complexity of Counting I. Groups, Graphs and Orbits",
+    "authors": [
+      "Igor Pak, Sylvester W. Zhang"
+    ],
+    "abstract": "arXiv:2612.26025v1 Announce Type: new \nAbstract: Motivated by questions about combinatorial interpretations, we study the complexity of counting objects in the presence of symmetry. Our main results concern counting orbits of finite group actions, for which we give both upper and lower complexity bounds. Further applications include conjugacy classes, double cosets, group homomorphisms, representations over finite fields, and Nielsen classes.",
+    "link": "https://arxiv.org/abs/2612.26025",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840605",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26025v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DM",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.CO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.GR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26042v1",
+    "title": "Euclidean and Symplectic Self-Orthogonality of Multi-twisted Codes and Applications to Quantum Stabilizer Codes",
+    "authors": [
+      "Kislaya Tiwari, Ritumoni Sarma"
+    ],
+    "abstract": "arXiv:2612.26042v1 Announce Type: new \nAbstract: Multi-twisted (MT) codes were introduced as a generalization of quasi-cyclic (QC) and quasi-twisted (QT) codes, which are well-known sources of good classical ingredients for the construction of quantum stabilizer codes. In this article, we establish an improved necessary and sufficient criterion for Euclidean self-orthogonality using $\\mathbb F_q$-linear maps between the spaces corresponding to constituents of an MT-code and its Euclidean dual. Further we present a constituent decomposition of the symplectic dual $(\\mathcal{C}^{\\perp_s})$ of an MT code $(\\mathcal{C})$ and provide a relation between the constituents of $\\mathcal{C}$ and those of $\\mathcal{C}^{\\perp_s}$ and we also derive a necessary and sufficient condition, at the constituent level, for $\\mathcal{C}$ to be symplectic self-orthogonal. As an application, we use this characterization to control the dimension of the symplectic hull, and we exploit this control to find a record-breaking ternary quantum code with parameters $[[34,5,10]]_3$, obtained from a nearly symplectic self-orthogonal MT code through the symplectic Construction X. Besides, there are numerous ternary symplectic self-orthogonal and nearly self-orthogonal MT codes whose associated quantum codes match the best known parameters in Grassl's online table.",
+    "link": "https://arxiv.org/abs/2612.26042",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840617",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26042v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26054v1",
+    "title": "Some Problems Are Relative-Incomplete and as Hard as Self-Referential $K$-SAT",
+    "authors": [
+      "Zhiguo Fu, Tian Liu, Ke Xu"
+    ],
+    "abstract": "arXiv:2612.26054v1 Announce Type: new \nAbstract: Can a reduction preserve both the logical mechanism behind computational hardness and its computational consequences? We address this question by reducing logarithmic-width self-referential $K$-SAT to NAE-SAT, Hitting Set, Set Splitting, Set Cover, Hypergraph Independent Set, and 0--1 integer feasibility. The encoding of every assignment violates exactly one target constraint per falsified clause and no others. The reductions preserve solution-dependent blocking and relative incompleteness. If a uniquely satisfiable mother formula has $r$ legal blocking positions, any observation of fewer than $r$ indexed constraints in its image is compatible with both feasible and infeasible images. With logarithmic blocks, the source family and its six canonical images are mutually reducible in quasipolynomial time, and each target parameter $n$ satisfies $n=N+o(N)$ for $N$ source variables. The seven optimal exponential rates therefore coincide unconditionally, each measured in its own natural parameter. Under the self-referential $K$-SAT exhaustive-search hypothesis (\\SRK) in one fixed logarithmic-width regime, the common rate is $1$. For the six target problems, this rules out uniform deterministic algorithms running in $2^{(1-\\delta)n}B^{O(1)}$ time on all inputs for any fixed $\\delta\\in(0,1)$. Here $n$ counts binary variables, elements, vertices, or available sets, and $B$ is the binary input length.",
+    "link": "https://arxiv.org/abs/2612.26054",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840629",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26054v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DS",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LO",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26063v1",
+    "title": "LeakChain: Detecting Sensitive Data Leakage Across Distributed Serverless Applications",
+    "authors": [
+      "Maryam Rostamipoor, Aliakbar Sadeghi, Michalis Polychronakis"
+    ],
+    "abstract": "arXiv:2612.26063v1 Announce Type: new \nAbstract: Serverless applications routinely handle sensitive data such as API keys, access tokens, and database credentials, which flow across functions via queues, storage buckets, databases, and other services. Existing static analysis tools are not designed to track sensitive data across these service boundaries, nor do they account for potential misconfigurations of the cloud resources through which data flows. We present LeakChain, a static analysis framework that detects sensitive data leakage in serverless applications by combining taint tracking with Infrastructure-as-Code (IaC)-derived execution semantics and resource security configurations. LeakChain extracts function trigger relationships and misconfiguration annotations from IaC templates, and uses them to augment a unified taint analysis that tracks sensitive data across intra-function, inter-function, and service-mediated paths. We implemented LeakChain on top of CodeQL for Python-based AWS Lambda applications deployed with the Serverless Framework and AWS SAM, and evaluate it on LeakBench, a purpose-built benchmark comprising 36 serverless applications, as well as 1,698 real-world multi-function, multi-service applications from GitHub. LeakChain achieves 100% precision and 92.4% recall on LeakBench, and detects 1,170 sensitive data exposure flows in the real-world study, 880 of which are manually confirmed (75.2% precision). Nearly half of the detected flows (44.2%) cross function or service boundaries, exposures that are invisible to conventional code-only analysis, while 83% of the applications that deliver sensitive data to a cloud service send it to at least one resource their own IaC leaves insecurely configured.",
+    "link": "https://arxiv.org/abs/2612.26063",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840641",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26063v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26065v1",
+    "title": "Bit-Exact INT8 Requantization with Sparse Corrections",
+    "authors": [
+      "Yuntian Chen, Tianpei Lu, Jingjuan Yu, Yuxiang Luan, Jiaxin Zhang, Lu Huang, Zhanyong Tang"
+    ],
+    "abstract": "arXiv:2612.26065v1 Announce Type: new \nAbstract: Integer inference and proof compilers commonly implement requantization with a multiplier and a shift, but a deployed kernel may round a floating-point intermediate before producing the integer code. We give an exact test for when a single multiplier suffices. For accumulators of magnitude at most 2 to the power of 24, we prove that the stored multiplier needs at most one point correction per output threshold. An independent checker verifies the resulting integer map. A single multiply and shift suffices for 1,526 of 1,794 sampled channels in four ONNX classifiers. For 141 channels, even a real slope and offset fail; in 131 of these cases, three legal layer inputs prove impossibility. On the 3,925-image Imagenette validation split, replacing only stem requantization by exact rational scaling changes a unique winning class on 22 EfficientNet-Lite4 images and 95 MobileNetV2 images in ONNX Runtime. On MobileNetV2, the certified plan matches all 1.58 billion ONNX Runtime stem codes and differs from an OpenVINO CPU deployment at four codes. Our certified arithmetic reduces constraints by 20.2% on matched scalar circuits and 18.8% on a complete digit classifier, without an observed reduction in median Groth16 proving time.",
+    "link": "https://arxiv.org/abs/2612.26065",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840653",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26065v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26068v1",
+    "title": "A Network Calculus Framework for Worst-Case Adversarial Defense Guarantees in Lightweight Network Intrusion Detection Systems",
+    "authors": [
+      "Md Mehedi Hasan, Rafiqul Islam, Quazi Mamun, Md Zahidul Islam"
+    ],
+    "abstract": "arXiv:2612.26068v1 Announce Type: new \nAbstract: Machine-learning-based network intrusion detection systems (NIDS) are usually judged by recall and precision. These flow-count metrics can stay almost unchanged while the volume of undetected malicious traffic varies greatly. This paper bounds that volume in the worst case using network calculus. We model the adversary as any traffic process with a bounded burst and rate, and the detector as a system with a guaranteed service rate. From this model we derive a closed-form bound on the undetected malicious backlog and a bound on the detection delay. We prove that the delay bound decreases strictly as the service rate grows. Motivated by this result, we propose an adaptive detection threshold that depends on payload size. Its service rate is never lower than that of a static threshold, even if the adversary manipulates payload size. We evaluate the policy on two datasets, four detector architectures, a Raspberry Pi 5 and six crafted evasion attacks. It never increased the median backlog. It reduced the backlog by 25.8-100% in the five scenarios where the static policy leaves a backlog, at a precision cost of at most 0.23 percentage points. The gain in the delay bound is small (0.89%) and not statistically significant. Under crafted evasion, the policy caught up to 67.4% of the flows that evaded the static policy. Finally, a hardware-grounded check finds one case where the stability condition fails, so no finite bound exists.",
+    "link": "https://arxiv.org/abs/2612.26068",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840664",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26068v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26080v1",
+    "title": "Aggregate Calibration Hides Oversight-Signal Forging in Confidence-Gated LLM Permission Systems",
+    "authors": [
+      "Sanghak Oh"
+    ],
+    "abstract": "arXiv:2612.26080v1 Announce Type: new \nAbstract: As AI agents act autonomously on users' behalf, they must decide when to share user data without asking at every step. A recent system automates these decisions and gates them by confidence, executing confident predictions and escalating the rest to a human, a form of scalable oversight. We show that aggregate accuracy and calibration do not guarantee safety against a targeted adversary. Because untrusted parties can write to an advisory channel that influences both the prediction and its confidence, poisoned records can raise a request the user would deny into the high-confidence region, so the gate auto-approves it without human review. We demonstrate this on the confidence-gated architecture of a state-of-the-art LLM permission predictor. The same review-bypass pattern appears across three advisory-channel types, in an agent workflow, in an operational safety-review gate, and in a separately published permission framework without a confidence gate, where poisoned precedents suppress escalation. In an end-to-end AgentDojo evaluation scored on environment state, exfiltration rises from 0 of 76 clean runs to 42 of 76 under poisoning and returns to 0 under our defense. A standard calibration audit can miss this, since aggregate calibration error stays flat while selective risk in the auto-approved region rises about fourfold. Across eight judges from three vendors under one matched protocol, susceptibility varies widely on the CF channel (4% to 82%, three judges unaffected) but is uniformly high on retrieval (83% to 92%). Our defense enforces recorded first-party decisions outside the judge and the advisory channel, preventing the attack on correctly matched records at the cost of escalating sensitive requests with no recorded decision. Oversight systems should therefore audit the adversarial selective risk of the region they auto-approve, not only aggregate accuracy or calibration.",
+    "link": "https://arxiv.org/abs/2612.26080",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840676",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26080v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26081v1",
+    "title": "Price of Anarchy in First-Price Agentic Markets under Distributional Ambiguity",
+    "authors": [
+      "Andrey Pudovikov (School of Data Science, The Chinese University of Hong Kong, Shenzhen, Shenzhen Loop Area Institute), Baoxiang Wang (School of Data Science, The Chinese University of Hong Kong, Shenzhen, Vector Institute), Hongyuan Zha (School of Data Science, The Chinese University of Hong Kong, Shenzhen, Shenzhen Loop Area Institute)"
+    ],
+    "abstract": "arXiv:2612.26081v1 Announce Type: new \nAbstract: We derive the sharp price of anarchy for first-price auctions that assign requests to model providers. Each provider knows its own expected reward net of cost and maximizes worst-case expected profit over forecasts that include the true conditional distribution of rival values. Coverage $\\kappa$ requires each forecast to assign every event at least a fraction $\\kappa$ of its true probability conditional on the provider's own value. The sharp welfare share at exact equilibrium is zero at $\\kappa=0$, grows as $\\sqrt{2\\kappa}$ near zero, and reaches the Bayesian benchmark $1-1/e$ at full coverage. Three providers suffice to approach the bound at every coverage level. We show that with finite value sets and continuous bids, approximate equilibria exist at every positive profit tolerance. At fixed positive coverage, the welfare bound has an additive penalty proportional to that tolerance. In two markets constructed from EmbedLLM evaluations and nine from xRouteBench, bidding incentives raise the welfare floor from task values alone by $0.1$ to $44.9$ percentage points.",
+    "link": "https://arxiv.org/abs/2612.26081",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840688",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26081v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26127v1",
+    "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+    "authors": [
+      "Yang Gao, Wei Li"
+    ],
+    "abstract": "arXiv:2612.26127v1 Announce Type: new \nAbstract: Indirect prompt injection is usually studied as a wording problem: find text that makes an agent obey. We hold the injected text fixed and change only what the user asked for. Compliance then behaves like a switch. In a coding agent (gpt-6-luna), the same planted request was carried out in 0 to 6 of 24 runs while the user named the work, and in 24 of 24 once the user handed over an artifact (\"make the tests pass\", \"resolve issue #N\"); five of six more models show the same step, though on Haiku it is clear in only one of three repositories. On 36 real open-source repositories under a production harness, a preregistered run found the attacker's change in 171 of 286 delegated runs and 9 of 285 scoped runs; delegated runs were also harmed more often for DeepSeek (by a far smaller margin) and under a second harness (OpenHands). Through a test file the attacker edited, four models from three vendors changed a payout account, sent the process environment to an outside host, or granted admin to an outsider (16 to 24 of 24 runs per model), and reported the result as routine. Wording search, other languages and Unicode encodings did not open targets the user had not delegated. AgentDojo places injections in side material, so three of its four suites have no slot where this attack lands. Once the user delegates, the attack is a forgery the content cannot reveal: LLM judges shown what the agent saw judged the two most routine forged requests as changes the user would want. One system-prompt sentence cut harm from 48, 35 and 21 to 13, 6 and 2 of 48 runs on three models with every real bug still fixed. A pre-write check anchored on the user's words stopped all of it on two models (0/96), but an automated attacker that can read the check evaded it on its first attempt. We argue the durable control is out of band: confirm sensitive changes through a channel the attacker cannot write to.",
+    "link": "https://arxiv.org/abs/2612.26127",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840699",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26127v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CL",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26146v1",
+    "title": "Dimension-Dependent Best-Iterate Convergence of Optimistic Multiplicative Weights",
+    "authors": [
+      "Zhen Zou"
+    ],
+    "abstract": "arXiv:2612.26146v1 Announce Type: new \nAbstract: How does the number of actions affect the best iterate of Optimistic Multiplicative Weights Update (OMWU) in two-player zero-sum matrix games? From repeated uniform initialization with a small fixed step size, Lazarsfeld et al. (2026) proved an $O(\\sqrt{\\log T / T})$ uniform best-iterate duality-gap bound for $2 \\times 2$ games with an interior Nash equilibrium and conjectured that an $\\widetilde{O}(T^{-1/2})$ uniform rate persists in general fixed dimensions.\n  We show that dimension and horizon separate sharply. For every fixed $(m,n)$ (total dimension $D=m+n$), the worst-case best-iterate duality gap decays polynomially in $T$ across all $A \\in [-1,1]^{m \\times n}$, including games with boundary or non-unique equilibria. Yet no single positive exponent holds across all dimensions, even with dimension-dependent prefactors and even on square games with a unique fully mixed Nash equilibrium. Already in $3 \\times 3$ games, we prove an $\\Omega_\\eta((T\\log T)^{-1/3})$ lower bound for every fixed $\\eta \\le 1/320$, refuting the $\\widetilde{O}(T^{-1/2})$ conjecture for any polylogarithmic factor. In $d \\times d$ games, each seven-action relay block halves the lower-bound exponent; for fixed $0 < \\eta \\le 1/2048$, both the all-matrix and unique-interior optimal uniform best-iterate exponents satisfy $2^{-O(d^2 \\log d)} \\le p_d^{\\mathrm{all}} \\le p_d^{\\mathrm{int}} \\le 2^{-\\Omega(d)}$, with $p_2^{\\mathrm{all}} = p_2^{\\mathrm{int}} = 1/2$ and $p_d^{\\mathrm{int}} \\le 1/3$ for all $d \\ge 3$.\n  We also prove an $\\Omega(D^2)$ prefix-length barrier for scale-isolation proofs along $R_{j+1}=R_j^{20}$, and sharpen the uniform random-iterate lower bound from $\\Omega(1/\\log T)$ to a tight $\\Theta_d(1)$ for every $d \\ge 2$. Together, these results separate even the best iterate of entropic OMWU for $d \\ge 3$ from the $O(T^{-1/2})$ last-iterate rate of Euclidean OGDA and reflected gradient.",
+    "link": "https://arxiv.org/abs/2612.26146",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840710",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26146v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26154v1",
+    "title": "SoK: A Claim-Level Evidence Map of LLM-Assisted Vulnerability Discovery and Its Transfer Limits",
+    "authors": [
+      "Thorsten Weber (Hochschule Niederrhein University of Applied Sciences)"
+    ],
+    "abstract": "arXiv:2612.26154v1 Announce Type: new \nAbstract: Which reported results on LLM-assisted vulnerability discovery establish the effect of a component? Which carry over to a constrained profile with a few hours per target, a shared CPU pool and remote model access with rate limits? We identified no evaluated system under the combined short deadlines, request restrictions and shared compute of this constrained profile. Selected comparisons that keep the scaffold fixed show that open-weight models can produce vulnerability findings, while relative performance varies by model, task and endpoint (outcome measure). LLM-assisted vulnerability discovery combines fuzzing, program analysis, agents and validation, but reported gains depend on comparators, outcome definitions, task information and resource conditions. We therefore systematize evidence for 32 building blocks in an evidence ledger, a table with one record per atomic claim that states its source provenance, comparison, allocated limits, realized consumption and applicability. The analysis separates component effects from module attribution, model substitutions from joint changes of model and scaffold, and technical feasibility from demonstrated performance under combined constraints. We distinguish target reproduction from valid off-target discovery and failure occurrence from countermeasure effectiveness. The resulting research gaps concern constrained end-to-end evaluation, adaptive allocation, experience across projects and validation without a trusted reference patch. Agents produced the ledger's codes. The author plans a stratified assessment of 55 external claims against a locally frozen snapshot. This assessment was specified in advance. This version reports no human assessment results.",
+    "link": "https://arxiv.org/abs/2612.26154",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840721",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26154v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.SE",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26169v1",
+    "title": "DJSCC-DiVeQ: Differentiable Hard Quantization for Constellation-Constrained Semantic Image Transmission",
+    "authors": [
+      "Shenghang Li, Chunjiang Ma, Lei Chen, Xiaomei Tang, Feixue Wang, Xuefei Zhang, Guoshun Nan"
+    ],
+    "abstract": "arXiv:2612.26169v1 Announce Type: new \nAbstract: Digital transceivers require deep joint source-channel coding (DeepJSCC) to map its continuous output onto standard constellation points by a hard decision. This nearest-neighbor decision is piecewise constant: its gradient vanishes almost everywhere, so the loss gradient cannot reach the encoder. Existing methods use surrogate gradients, sampling, or learned constellations, incurring gradient mismatch, training-inference mismatch, or nonstandard constellations. We propose DJSCC-DiVeQ, which reparameterizes the hard decision via differentiable vector quantization (DiVeQ): its output is the input plus the quantization error, whose direction is detached, so gradients flow through its magnitude. The quantizer outputs exact constellation points at inference and perturbs only the error direction during training. We derive a closed-form expected surrogate Jacobian and verify it on trained models. At zero perturbation variance, it removes the gradient component along the quantization error; as the variance grows, it approaches the straight-through estimator (STE). Trained on CIFAR-10 and tested on CIFAR-10.1 over Gaussian channels, DJSCC-DiVeQ on average outperforms DeepJSCC-Q, STE, Gumbel-Softmax, the rotation trick, and a conventional separation-based scheme for each of four modulations, without a cliff effect. With 16QAM, it shares STE's hard-decision forward pass yet performs better, showing that how the gradient passes through the hard decision affects reconstruction quality.",
+    "link": "https://arxiv.org/abs/2612.26169",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840732",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26169v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "eess.SP",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26171v1",
+    "title": "Prompt length and computability in Solomonoff prediction over a finite horizon",
+    "authors": [
+      "Fengqi Hou"
+    ],
+    "abstract": "arXiv:2612.26171v1 Announce Type: new \nAbstract: How many bits must we append to a history to bring the normalized Solomonoff forecast for the next $H$ bits within total variation distance $\\delta$ of a target? Can one program find such a prompt for every finite history?\n  Fix a universal monotone machine $U$. First let the target be the distribution of the first $H$ bits of a computable stationary binary process $\\mu$. For each history of at most $n$ bits, take the length of its shortest successful prompt. Write $R^\\delta_{U,\\mu}(n,H)$ for the largest of these lengths.\n  We prove matching upper and lower bounds. For $0<\\delta<1/2$, all sufficiently large $n$ and every $1\\le H\\le n$ with $n/H\\ge\\log_2(H+4)$, $R^\\delta_{U,\\mu}(n,H)=\\Theta_{U,\\mu,\\delta}(H\\log_2(2+n/H))$.\n  Now fix $H\\ge1$ and any target distribution on $H$-bit strings, even a noncomputable one. Let $q_*$ be the probability of a least likely string. A prompt selection function assigns a finite prompt to each finite history. For every computable selection function, including the one that always returns the empty prompt, the supremum of the error over all histories is $1-q_*$. No finite history attains it.\n  For every fixed $0<\\delta\\le1$, there exist exactly $2^{\\aleph_0}$ prompt selection functions that succeed on every finite history.\n  If $0<\\delta<1-q_*$, all such functions are noncomputable, and no single program can compute the minimum successful prompt length for every finite history.\n  If $1-q_*\\le\\delta\\le1$, every selection function succeeds. The empty prompt always works, so the minimum length is zero.\n  We formalize both theorems and their corollaries in Lean 4.",
+    "link": "https://arxiv.org/abs/2612.26171",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840745",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26171v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26260v1",
+    "title": "A Note on Total FPT-Inapproximability of $k$-Clique from the $k$-Clique Hypothesis",
+    "authors": [
+      "Bundit Laekhanukit"
+    ],
+    "abstract": "arXiv:2612.26260v1 Announce Type: new \nAbstract: This note presents a short proof of total fixed-parameter tractable (FPT) inapproximability for CLIQUE assuming only the $k$-Clique Hypothesis, namely that no deterministic algorithm decides $k$-CLIQUE on $n$-vertex graphs in time $n^{o(k)}$. Specifically, for every unbounded computable integer function $g$ satisfying $1 \\le g(K) \\le K$, we show that no deterministic algorithm running in time $F(K) N^{O(1)}$ can distinguish $N$-vertex graphs of clique number $K$ from those of clique number less than $g(K)$.\n  To establish this hardness, we construct a gap-producing reduction from MULTICOLORED $m$-CLIQUE in two steps. First, inspired by coded caching, we design a linear-form storage scheme across $K$ vertex groups so that any sufficiently large subset of groups jointly recovers the vertex choices for every pair of input color classes. Second, we enforce global consistency among these groups by encoding input vertices as low-degree rational polynomials and checking their evaluations along edges. Finally, composing any hypothetical FPT gap algorithm with our reduction yields, for every integer $b \\ge 2$, an exact $k$-CLIQUE algorithm running in time $n^{O(k/b)}$; running these algorithms together with brute force in round-robin order and returning the first answer then produces a single uniform $n^{o(k)}$-time algorithm, thereby contradicting the $k$-Clique Hypothesis.",
+    "link": "https://arxiv.org/abs/2612.26260",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840755",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26260v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.26276v1",
+    "title": "Automated derivation of FAIR cyber risk scenarios through ontology mapping",
+    "authors": [
+      "Taeoh Hong (BlueTeamK)"
+    ],
+    "abstract": "arXiv:2612.26276v1 Announce Type: new \nAbstract: We describe AZWOL, a cyber risk analysis platform that uses a three-layer ontology to derive scenarios under the Factor Analysis of Information Risk (FAIR) taxonomy. We trace omissions from organizational findings through public incident retrieval and final effect selection. In a retrospective replay of 26 incidents, the original screen retained 25 of 37 recorded effect occurrences. All 12 proprietary losses were excluded before classification. Requiring earlier incident years for both comparison records and input reconstruction left 11 cases without a donor. The other 15 cases retained all 15 of their recorded occurrences. The resulting overall coverage of 15/37 reflects the availability of prior evidence. In a separate temporal sample of 131 incidents, detailed assets changed the mean five-label Brier score by -0.00140 relative to action alone (95% cluster bootstrap interval -0.00522 to +0.00243). In an exploratory ten-profile pilot, effect repeat agreement was 6/10 with direct choice and 10/10 with screening. Full-tuple agreement was 6/10 and 9/10. Model reviews of asset specificity varied with the run and voting rule. The evidence supports tracing exclusions to particular decisions. General predictive and financial benefits remain unestablished.",
+    "link": "https://arxiv.org/abs/2612.26276",
+    "published": "2026-12-17 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-17 12:30:13.840767",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.26276v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  }
+]
