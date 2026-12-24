@@ -1,0 +1,1592 @@
+[
+  {
+    "id": "arx:2612.37756v1",
+    "title": "PULSE: Real-Time Flagging of Patch-Induced Stop-Sign Misses in Autonomous Vehicles",
+    "authors": [
+      "Tahmid Hasan Sakib, Abhijeet Solanki, Syed Rafay Hasan, Terry Guo, Syed Ali Asad Rizvi"
+    ],
+    "abstract": "arXiv:2612.37756v1 Announce Type: new \nAbstract: Autonomous vehicles rely on camera-based object detectors to find stop signs, and a printed adversarial patch can hide a sign from the detector for long enough that the vehicle does not stop. Defenses that remove the patch are too slow to run on every frame of an embedded computer, so recent work runs them only when a low-cost trigger suspects an attack. We show that a fixed trigger does not transfer reliably across object detectors. It raises false alarms in 93% of clean runs with one detector and flags at most 5% of patched runs with four others. We therefore propose PULSE, a trigger calibrated using clean runs from the detector in use. PULSE uses these runs to model normal detector behavior. At runtime, it accumulates missed detections and frame-to-frame changes in confidence to flag abnormal missed detections of the sign. It needs no attack data and no additional neural network, and it costs 23 microseconds per frame. On five object detectors in the CARLA simulator, PULSE keeps the false alarms at or below 5%. After calibration at three new signs, the PULSE fallback reduces stop-line violations from 42% to 25%, while a simpler rule calibrated on the same clean runs leaves 40%. On a small-scale vehicle (QCar2), the vehicle stopped at all 20 black- and white-patched signs in 10 runs with the fallback on, while all three black-patch runs with the fallback off failed. Our patches cover part of the sign or were optimized for another detector, and the thresholds must be fitted again for each detector, site and session.",
+    "link": "https://arxiv.org/abs/2612.37756",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601058",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37756v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CV",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.RO",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37759v1",
+    "title": "Safety and KV Compression Do Not Couple: Harmfulness-Refusal-Guided Token Deletion against Jailbreaks",
+    "authors": [
+      "Xue Piao, Xuying Li, Huizhen Shu, Wenjie Sun"
+    ],
+    "abstract": "arXiv:2612.37759v1 Announce Type: new \nAbstract: KV-cache compression has recently been repurposed as a training-free, input-level jailbreak defense, on the assumption that attention-importance rankings (RobustKV) and key-space geometry (AnchorKV) can contribute to a safety decision. We show that safety and KV compression do not couple on the models we test. We find that (i) attention-based token importance is uncorrelated with harmfulness and with refusal, so eviction ordered by it cannot localize the harmful request, and (ii) no direction we find in the key projection causally mediates refusal, since keys route attention but do not determine the content that is refused. We identify a Harmfulness-then-Refusal Trajectory, in which the harmfulness signal peaks at the request and the refusal signal immediately after it; the model identifies the request as harmful before it constructs a refusal. We therefore propose HaRD (Harmfulness-Refusal-guided token Deletion), a defense against three major families of jailbreak attack, semantic manipulation, automated adversarial search and context accumulation, which deletes tokens before prefill and leaves the model and its inference unchanged. HaRD reads harmfulness and refusal directions to detect the jailbreak and locate the harmful query, then deletes the jailbreak prompt around it, exposing the query and leaving the model's own alignment to refuse. We evaluate HaRD on three models across seven jailbreak attacks. On Llama-3.1-8B-Instruct, relative to the undefended model, our method cuts the aggregate harm rate from 69% to 10% and raises explicit refusal from 30% to 86%. HaRD achieves this at minimal utility cost, without increased over-refusal or latency, and substantially reduces both memory and KV cache size on attack prompts. Our code is available at https://github.com/1752124/Harmfulness-Refusal-Guided-Token-Deletion.",
+    "link": "https://arxiv.org/abs/2612.37759",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601113",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37759v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37812v1",
+    "title": "Consistent and Proportional Approval-Based Multiwinner Rules",
+    "authors": [
+      "Georgios Papasotiropoulos, \\v{S}imon Schierreich"
+    ],
+    "abstract": "arXiv:2612.37812v1 Announce Type: new \nAbstract: We study the extent to which polynomial-time computable rules for approval-based committee elections can satisfy both consistency and proportionality. We identify neutrality as a key obstacle to achieving these desiderata simultaneously. Even for a weak form of neutrality and a very basic form of proportionality, every consistent rule satisfying both is intractable: finding a winning committee is FNP-hard and thus cannot be done in polynomial time unless P=NP, while verifying whether a given committee wins is not even in NP unless NP=coNP. Once neutrality is dropped, positive results become possible. We introduce two consistent, polynomial-time computable rules, one extending the D'Hondt method and one satisfying justified representation. For other notions of proportionality, however, relaxing neutrality does not suffice, as neither perfect representation nor laminar proportionality is compatible with consistency, regardless of computational assumptions.",
+    "link": "https://arxiv.org/abs/2612.37812",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601142",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37812v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37827v1",
+    "title": "Detecting Tree 3-Spanners Is NP-complete",
+    "authors": [
+      "Tzu-Ching Chan, Peng-Ting Lin, Yu-Sheng Shih, Meng-Tsung Tsai, Ting-An Wu"
+    ],
+    "abstract": "arXiv:2612.37827v1 Announce Type: new \nAbstract: A $t$-spanner of a simple undirected graph $G$ is a spanning subgraph $H$ of $G$ such that, for each edge $\\{u,v\\}$ in $G$, there is a path in $H$ from $u$ to $v$ consisting of at most $t$ edges. Awerbuch (1985) uses this notion for network synchronization, and Peleg and Sch\\\"affer (1989) formalize it by defining $t$-spanners. A tree $t$-spanner is a $t$-spanner that is a tree. For each integer parameter $t$, the tree $t$-spanner detection problem takes a simple undirected graph $G$ as input and outputs \"yes\" if $G$ has a tree $t$-spanner and \"no\" otherwise. Cai and Corneil (1995) show that the tree $t$-spanner detection problem is in $\\mathrm{P}$ if $t=1$ or $t=2$ and is NP-complete if $t\\ge 4$. They leave the case $t=3$ open. In this paper, we prove that this remaining case is NP-complete under logspace many-to-one reductions, even on graphs of diameter at most $4$. Together with the polynomial-time algorithm of Papoutsakis (2014) for graphs of diameter at most $3$, this result yields a dichotomy in terms of the diameter bound.",
+    "link": "https://arxiv.org/abs/2612.37827",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601167",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37827v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DM",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.CO",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37850v1",
+    "title": "The word problem for the S combinator is decidable",
+    "authors": [
+      "Yixuan Sun"
+    ],
+    "abstract": "arXiv:2612.37850v1 Announce Type: new \nAbstract: We prove that conversion of finite closed terms built from the combinator $S$ and binary application is decidable, answering a question of Barendregt (RTA Problem 97). Given two terms, the decision procedure determines whether they are connected by finitely many applications of the rule $S xyz=(xz)(yz)$ in either direction at arbitrary positions. The algorithm aligns entire right spines by subdividing spine edges and recurses on the resulting pairs of left operands. On convertible inputs it constructs the unique least common reduct; on nonconvertible inputs it detects a disagreement at finite recursion depth, even when neither term has a head normal form. The algorithm and its correctness proof are formalized in Lean 4.",
+    "link": "https://arxiv.org/abs/2612.37850",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601191",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37850v1",
+      "categories": [
+        {
+          "term": "cs.LO",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37884v1",
+    "title": "$\\mathsf{MA}^{\\mathrm{cc}}$ Round Hierarchy Theorems",
+    "authors": [
+      "Zikuan Huang"
+    ],
+    "abstract": "arXiv:2612.37884v1 Announce Type: new \nAbstract: We establish a strict round hierarchy for Merlin--Arthur communication complexity, resolving a question of Klauck and Podder for promise problems. For every fixed $r\\geq 1$, we construct an explicit two-party promise problem of total input length $N$ that admits a public-coin randomized protocol with $r+1$ messages, $O_r(\\log N)$ bits of communication, and perfect completeness. With only $r$ messages, even when Merlin sees both inputs and supplies both players with the same classical proof, the total cost of the proof and communication is $N^{\\Omega_r(1)}$. Both bounds hold for either prescribed first sender. The lower bound continues to hold when the final message is quantum and the players may use prior entanglement at that stage. Our proof introduces a recursive table-mixing construction and a round reduction that fixes a single proof and uses a collision probability bound to control the fraction of YES inputs that remain certified after each removal.\n  We also show that every problem in $\\mathsf{QMA}^{\\mathrm{cc}}$ without prior entanglement admits a protocol of polylogarithmic cost in which Merlin sends a quantum proof to Alice and Alice sends a single classical message to Bob. Our simulation combines Boolean-oracle unitary synthesis with a quantum history-state verification procedure. In particular, the same family of problems witnessing our round hierarchy admits efficient one-way classical verification when Merlin's proof is quantum.",
+    "link": "https://arxiv.org/abs/2612.37884",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601214",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37884v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "quant-ph",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37918v1",
+    "title": "Putting Words in the Model's Mouth: Checking LLM Transcripts",
+    "authors": [
+      "Fatih Bulut"
+    ],
+    "abstract": "arXiv:2612.37918v1 Announce Type: new \nAbstract: Chat transcripts are used as evidence of what an AI model said, but anyone can edit them. We ask what a verifier can check with the deployed open-weight model, the conversation and the declared sampler settings, without any signature, watermark, log or recorded seed. The model draws each token from a short list of likely tokens (the sampler's top-k and top-p set), so a verifier can check that each token of a reply is on it, taking the rest of the conversation as given. On five models this flags 96% of 14,000 transcripts with edited replies and 4 of 10,000 genuine ones, and it also applies to agent logs with tool calls. A forger who has the model can still pass the check. In 100 test scenarios, a system prompt states a business rule, such as a refund limit, and a customer asks for something it forbids. On Qwen3.6-35B at top-p 0.95, a forged reply that grants the request passes in 37 of them. A second check uses the random seed: if the model wrote a reply, one of the sampler's 2^32 (about 4.3 billion) seeds reproduces it exactly. This rejects about seven in eight forged replies. A forger can still search the seeds for a rule-breaking reply that the model itself writes, and finds one in 16 of the 100 scenarios. Such replies are real model output, so no check of the text can reject them. With a stricter sampler (top-p 0.7) and replies of at most 50 words, all replies that pass can be listed for one model, Gemma-4-31B. In 99 of its 100 scenarios, none breaks the rule. After these checks, a forger can only choose among replies that the model itself writes (for a verifier that reproduces the server's probabilities), and only a recorded seed or a signature removes this choice.",
+    "link": "https://arxiv.org/abs/2612.37918",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601236",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37918v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37929v1",
+    "title": "Radiation Hardness Study of 3 nm FinFET and Gate-All-Around FET (GAA-FET) SRAMs",
+    "authors": [
+      "Albert Lu, Reza Arghavani, Hiu Yung Wong"
+    ],
+    "abstract": "arXiv:2612.37929v1 Announce Type: new \nAbstract: The '3 nm' node is a technology node where both FinFET and Gate-All-Around FET (GAA-FET) may be used. In this paper, the radiation hardness of 3 nm FinFET and GAA-FET static random access memory (SRAMs) is studied and compared using 3D Technology Computer-Aided Design (TCAD) simulations in a full cell domain. Two types of 3 nm GAA-FET SRAMs and one type of 3 nm FinFET SRAM are studied. One of them is a GAA-FET, named ``GAA\", which uses anti-punchthrough doping as the substrate isolation. Another one is a GAA-FET, named ``GAA-BDI\", which uses a bottom dielectric isolation (BDI) as its substrate isolation. The FinFET device uses anti-punchthrough doping. To fairly compare their radiation hardness, all three SRAMs are calibrated so that their current-voltage (I-V) characteristics and static noise margins (SNMs) match well. The SRAMs are then initialized into one of the worst-case scenarios, and radiation strikes are performed at some of the most vulnerable locations. The ``GAA-BDI\" SRAM was found to be more radiation-hard than the ``GAA\" and FinFET SRAMs due to the BDI. The radiation hardness of the ``GAA\" and FinFET SRAMs strongly depend on the striking locations. Surprisingly, it is found that the radiation hardness of the ``GAA\" is worse than FinFET SRAMs for substrate strikes. Through systematic simulations, this can be explained by the difference in the substrate-to-channel resistance. To increase the radiation hardness, one may reduce the substrate thickness between the shallow-trench isolation (STI). Moreover, \"GAA\" is also worse when the striking is perpendicular to the channel due to the wider GAA sheet width than the fin width.",
+    "link": "https://arxiv.org/abs/2612.37929",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601258",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37929v1",
+      "categories": [
+        {
+          "term": "cs.ET",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37946v1",
+    "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+    "authors": [
+      "Marlena Fl\\\"uh, Tolga Erd\\\"onmez, Johannes Lohm\\\"oller, Soo-Yon Kim, Sandra Geisler, Daniel Truhn, Klaus Wehrle, Jan Pennekamp"
+    ],
+    "abstract": "arXiv:2612.37946v1 Announce Type: new \nAbstract: In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions. So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing information-flow control (IFC) within one agent. We show that such single-agent IFC breaks down in multi-agent systems. FIDES blocks an attack within a single agent, but the same attack succeeds across two agents because the data loses its untrusted label as it passes between them. Treating all inter-agent messages as untrusted, in contrast, blocks the attack at the expense of severely limiting legitimate agent collaboration. We resolve this dilemma with MASIF, which extends IFC from single-agent to multi-agent settings through (i) a global variable store that lets agents exchange untrusted content as opaque references, (ii) global taint tracking with attribute-based access control, and (iii) trust-differentiated communication, where trusted agents forward references and untrusted agents interact only through a schema-enforcing boundary. Together, these mechanisms prevent free-form attacker-controlled text from reaching the privileged context of any trusted agent, independent of the model. To evaluate defenses against prompt infection, we introduce Massette. This new benchmark transforms AgentDojo to support multi-agent settings with three suites, including a clinical decision-support suite and injection tasks that propagate across up to four agent boundaries. Across three open-weight models, MASIF reduces the attack-success rate to at most 0.6%, and to zero with an additional per-tool argument rule.",
+    "link": "https://arxiv.org/abs/2612.37946",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601279",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37946v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.MA",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37992v1",
+    "title": "Hardware Acceleration of Digital Memcomputing: A Scalable FPGA Approach with Double Buffering",
+    "authors": [
+      "Dyk Chung Nguyen, Yuriy V. Pershin"
+    ],
+    "abstract": "arXiv:2612.37992v1 Announce Type: new \nAbstract: Digital memcomputing machines (DMMs) leverage dynamical systems to address combinatorial optimization problems, yet efficient hardware implementations remain challenging. In this work, we present a scalable FPGA-based DMM architecture for solving 3-SAT problems using a split-variable formulation, where each variable is decomposed into several components to enable efficient accumulation of updates through block RAM (BRAM). The design employs a pipelined streaming datapath operating at 200 MHz, capable of processing one clause per clock cycle. Unlike prior approaches, the architecture is problem-specific, allowing a single implementation to handle multiple instances without resynthesis. Experimental results demonstrate power-law scaling of solution time, consistent with previous DMM studies, while achieving a substantial reduction in time-to-solution compared to a reference C++ solver. Furthermore, hardware resource usage scales primarily with BRAM, enabling the solver to efficiently handle large problem instances.",
+    "link": "https://arxiv.org/abs/2612.37992",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601300",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37992v1",
+      "categories": [
+        {
+          "term": "cs.ET",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.37995v1",
+    "title": "Mobile constraint logic and token sliding on outerplanar graphs",
+    "authors": [
+      "Amer E. Mouawad, Sebastian Siebertz"
+    ],
+    "abstract": "arXiv:2612.37995v1 Announce Type: new \nAbstract: We prove that Token Sliding is PSPACE-complete on outerplanar graphs of pathwidth at most five. This resolves the open problem of determining the complexity of Token Sliding on graphs of treewidth two. Since reachability on trees takes linear time, the treewidth threshold for hardness is two unless $P=PSPACE$. Along the way we introduce Mobile Constraint Logic, an intermediate problem that we believe to be of independent interest. In this problem a single agent reverses edges as it walks, paying at one end and collecting a refund at the other.",
+    "link": "https://arxiv.org/abs/2612.37995",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601323",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.37995v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38018v1",
+    "title": "Reusable-Input Two-Round MPC with Input-Succinct Communication from LWE",
+    "authors": [
+      "Damiano Abram, Agni Datta"
+    ],
+    "abstract": "arXiv:2612.38018v1 Announce Type: new \nAbstract: We study reusable simultaneous-message and succinct secure computation (reusable SMS) in the multiparty setting, where one server holds a long input and each of $n$ clients holds a short input. The parties encode their inputs once and then evaluate many polynomial-size computations over the same inputs, with input communication essentially independent of the server's input length. We make two contributions.\n  - Bounded-depth circuits. First, assuming the hardness of Learning With Errors (LWE) with a subexponential modulus-to-noise ratio, we construct a reusable $(n+1)$-party SMS protocol for Boolean circuits of bounded depth without indistinguishability obfuscation. Its reusable input round communicates the clients' inputs essentially at rate one, up to an additive overhead polynomial in the security parameter, the circuit depth, and the number of parties, and its output communication is linear in the output length up to a polynomial factor.\n  - Unbounded-depth circuits. Second, under a variant of circular LWE, we remove the depth bound, so that one reusable input transcript supports polynomial-size circuits of any depth and the input communication no longer depends on the depth. Both constructions achieve static semi-honest simulation security under honestly generated keys, with public output reconstruction, and use ideal authenticated private channels only to exchange one seed per pair of parties.\n  To the best of our knowledge, these are the first multiparty reusable SMS protocols with essentially optimal input-succinct communication from lattice assumptions without indistinguishability obfuscation.",
+    "link": "https://arxiv.org/abs/2612.38018",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601346",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38018v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38021v1",
+    "title": "Strengthening the Constant Inapproximability of Fisher Markets",
+    "authors": [
+      "Paul W. Goldberg, Alexandros Hollender, Giannis Tyrovolas"
+    ],
+    "abstract": "arXiv:2612.38021v1 Announce Type: new \nAbstract: We study the computational complexity of computing approximate competitive equilibria for Fisher markets. Fisher markets are a classical economic model for the allocation of divisible resources. Given the utilities of agents, we seek prices for goods such that supply meets demand, i.e., a competitive equilibrium (CE). Remarkably, CEs always exist even under very mild assumptions on the utilities of agents. However, computing such equilibria is intractable, even under restricted valuations and when searching for approximate equilibria.\n  We extend these hardness results. We study $(\\varepsilon, \\delta)$-CEs where supply may differ from demand by at most $\\varepsilon$ and buyers purchase a $(1 -\\delta)$-favourite bundle. Even if agents have equal budgets and separable linear capped valuations---a meaningful restriction on the separable piecewise linear concave (SPLC) valuations---we show that for every $\\varepsilon < 1/3$, computing an $(\\varepsilon,0)$-CE is $\\mathsf{PPAD}$-hard. Assuming the recently proven PCP-for-$\\mathsf{PPAD}$ conjecture, we further show that for every $\\varepsilon < 1/3$ there exists a constant $\\delta_{\\mathfrak{m}} >0$ such that computing an $(\\varepsilon, \\delta_{\\mathfrak{m}})$-CE is $\\mathsf{PPAD}$-hard. This is an improvement over the results of Deligkas et al. (2026) that require $\\varepsilon < 1/9$.",
+    "link": "https://arxiv.org/abs/2612.38021",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601367",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38021v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38046v1",
+    "title": "Into the Graph-Verse: 2n/3-Bit Preimage Resistance of the XOR Combiner of HAIFA-Like Hash Functions",
+    "authors": [
+      "Mustafa Khairallah"
+    ],
+    "abstract": "arXiv:2612.38046v1 Announce Type: new \nAbstract: In their seminal work in Eurocrypt 2015, Leurent and Wang showed that XORing two Merkle-Damg{\\aa}rd (MD) hash functions weakens their preimage resistance. They showed an attack with complexity $\\widetilde{O}(2^{5n/6})$ compression function queries. Since then, many improvements have been proposed, with the best known attack achieving complexity $\\widetilde{O}(2^{3n/5})$. On the other hand, the best known proof for this construction comes from Hoch and Shamir in 2008 with a birthday bound.\n  Interestingly, out of the proposed attacks, only the original Leurent and Wang attack applies to the HAIFA construction. HAIFA is a strengthened version of MD, where each compression function call also takes the size of the message processed up to that call. This makes the best known attack of complexity $\\widetilde{O}(2^{5n/6})$, while the best known bound is the birthday indifferentiability bound. The gap between these two remained open.\n  In this work, we study the problem in the ideal compression function and ideal cipher models. We prove that no attack on the preimage resistance of the XOR of two HAIFA hash functions exists with complexity lower than $O(2^{2n/3})$. This narrows the gap to the best known attack, and separates HAIFA from MD from the perspective of the XOR combiner.",
+    "link": "https://arxiv.org/abs/2612.38046",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601388",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38046v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38059v1",
+    "title": "AgentBridged Sandbox: Multi-Agent Isolation for Secure AI Workflows",
+    "authors": [
+      "Leo de Castro, Yue Guo, Harish Karthikeyan, Antigoni Polychroniadou, Sumitra Ganesh"
+    ],
+    "abstract": "arXiv:2612.38059v1 Announce Type: new \nAbstract: Containerization constrains where an AI agent executes but does not, by itself, prevent misuse of files, credentials, or network access legitimately available within its environment. Recent reporting on coordinated AI-agent activity involving Hugging Face highlights the need to consider risks arising not only from individual agents, but also from interactions among agents. This paper presents AgentBridged Sandbox, an implemented and evaluated multi-agent architecture designed to limit sensitive-data disclosure across workflows involving external services. The design separates work between a private agent, which can access confidential data but has no external connectivity, and a public agent, which can communicate externally but cannot access that data. External services include the internet, proprietary AI models, Model Context Protocol (MCP) servers, other agents, and external clients. Information passes between agents only through screened, structured templates and controlled communication paths. AgentBridged Sandbox applies kernel-enforced isolation to constrain agent access. It shares the single-agent confinement objective of NVIDIA OpenShell, a concurrent and independently developed system, but addresses a different scope: OpenShell confines individual agents and does not provide AgentBridged Sandbox's multi-agent isolation and controlled inter-agent information flows. AgentBridged Sandbox separates confidential data processing from externally connected tasks and controls information flows among agents and to external services. We describe the architecture and its security boundaries, and report test evaluations of the implementation.",
+    "link": "https://arxiv.org/abs/2612.38059",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601409",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38059v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38071v1",
+    "title": "Public-Key Cryptography in $\\mathsf{AC}^0$ against $\\mathsf{AC}^0$ from Circuit Lower Bounds",
+    "authors": [
+      "Agni Datta"
+    ],
+    "abstract": "arXiv:2612.38071v1 Announce Type: new \nAbstract: Can public-key encryption be computed by constant-depth circuits, the class AC0, and still be secure against every constant-depth adversary, with no computational assumption at all? Degwekar, Vaikuntanathan, and Vasudevan (CRYPTO 2016) built pseudorandom generators, secret-key encryption and collision-resistant hash functions in this unconditional AC0 setting, and they asked whether public-key encryption is possible there as well. We answer their question affirmatively, and our schemes are the first public-key primitives of any kind with this unconditional guarantee.\n  Our schemes are perfectly correct and IND-CPA-secure against every nonuniform AC0 adversary, while their key generation, encryption and decryption are all AC0 circuits. In our main scheme, the public key is a tuple of permutations whose product fixes a point, and the secret key is the path of that point through the permutations. This scheme is also lossy and key-private, with pseudorandom ciphertexts, and from its keys we obtain oblivious transfer and secure two-party computation of NC0 functions, again in AC0 and without assumptions.\n  Behind these results lies a new average-case circuit lower bound for the problem of deciding whether a product of $k$ permutations of $w$ points fixes a given point. For every $k=w^{o(1)}$ that tends to infinity, circuits of polynomial size and constant depth tell a uniform tuple whose product fixes the point from a uniform tuple whose product moves it with advantage at most $w^{-\\Omega(k)}$, and an attack that guesses the secret path shows that this bound is tight up to the constant in the exponent. Moreover, the same argument extends from paths to hosts made of randomly placed disjoint copies of any connected graph of bounded degree, where it hides the parity of random vertex labels on the copy through a given vertex, and this gives a second scheme based on incidence matrices.",
+    "link": "https://arxiv.org/abs/2612.38071",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601430",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38071v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38101v1",
+    "title": "Refuting the Noisy k-LIN Conjecture",
+    "authors": [
+      "Zihan Zhang, Jiaqing Zhu"
+    ],
+    "abstract": "arXiv:2612.38101v1 Announce Type: new \nAbstract: We refute both the decisional and search noisy $k$-LIN conjectures of Ghosal, Hair, Jain, and Sahai (STOC 2025) over large prime fields. For any fixed $\\epsilon,\\delta>0$ and infinitely many $n$, we construct supports with $n$ variables and $n<m=O(n^{1+\\delta})$ equations, each involving exactly $k=\\Theta(\\log n)$ variables. Every set of $t\\le n^{\\Omega(1)}$ equations involves at least $(1-o(1))kt$ distinct variables. At noise rate $(\\log n)^{-1-\\epsilon}$, a deterministic polynomial-time algorithm distinguishes noisy answers from uniform with negligible error for every assignment of nonzero coefficients over $\\mathbb{F}_p$, where $p=n^{\\Omega(1)}$. Moreover, under independent uniform nonzero coefficients, we recover the entire secret in deterministic polynomial time with high probability.",
+    "link": "https://arxiv.org/abs/2612.38101",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601451",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38101v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38109v1",
+    "title": "CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework",
+    "authors": [
+      "Dao Xian Ding, Christopher Ryu, Fatemeh Arkannezhad, Nader Sehatbakhsh"
+    ],
+    "abstract": "arXiv:2612.38109v1 Announce Type: new \nAbstract: Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy. To this end, various static and dynamic analysis tools have been created. Existing approaches, however, face a fundamental tradeoff: static methods rely on abstract cache models that offer flexibility but often miss subtle microarchitectural effects, while dynamic, hardware-in-the-loop techniques provide higher fidelity but lack scalability and configurability across diverse or emerging architectures. To address this gap, we present a microarchitecture-aware binary analysis framework for accurate and flexible cache side-channel leakage detection. Our approach systematically explores program execution paths while interfacing with a detailed, parameterizable microarchitectural model to capture fine-grained cache behaviors. This enables precise leakage analysis without sacrificing the ability to study a wide range of architectural configurations. Our work makes two key contributions. First, we provide a systematic methodology to analyze how microarchitectural features, such as cache configurations and replacement policies, impact side-channel leakage. Second, we introduce the first framework that tightly integrates detailed microarchitectural modeling into binary analysis, bridging the gap between abstract static models and rigid hardware-driven approaches. We evaluate our framework on seven OpenSSL cryptographic implementations across 12 microarchitectural configurations, demonstrating its ability to uncover nuanced leakage patterns missed by prior methods. To facilitate future research, we release our tool as open source: https://github.com/ssysarch/CMACS.",
+    "link": "https://arxiv.org/abs/2612.38109",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601471",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38109v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38111v1",
+    "title": "Eliminating rounding and tropical resolution: Min-plus PCR, Res(LP), and Res(CP) are polynomially equivalent",
+    "authors": [
+      "Edward A. Hirsch, Dmitrii Sluch"
+    ],
+    "abstract": "arXiv:2612.38111v1 Announce Type: new \nAbstract: Krajicek's (1998) proof system Res(CP) and its subsystem Res(LP) (Hirsch, Kojevnikov, 2006) reason about disjunctions of linear inequalities. With coefficients written in unary, the two systems are known to be polynomially equivalent, and their daglike versions are the current \"frontier\" for lower bounds: no superpolynomial lower bounds for formulas in CNF are known for them, while such bounds are known for weaker systems such as treelike Res(CP) and Res(k). Proof systems based on tropical (min-plus) arithmetic were introduced in (Alekseev, Grigoriev, Hirsch, 2025), where it was shown that the dynamic system MP-PCR, augmented with a tropical resolution rule, is polynomially equivalent to Res(LP); whether this rule can be eliminated remained open.\n  We show that the tropical resolution rule can be derived in daglike MP-PCR at a polynomial cost, and that, for formulas in CNF, daglike MP-PCR, Res(LP) and Res(CP) are polynomially equivalent, both when all numbers are written in unary and when they are written in binary. Thus proving lower bounds for unary daglike Res(CP) is the same problem as proving lower bounds for an algebraic proof system over the min-plus semiring, which makes the _algebraic-style_ MP-PCR system a \"frontier\" proof system for superpolynomial lower bounds (we prove lower bounds for daglike tropical refutations of systems of min-plus inequalities, but without the Boolean axioms, and for daglike Res(CP) refutations of CNFs without the Boolean box axioms). It also means that the rounding rule and the integer splits of daglike Res(CP) can be replaced by a simple x=0 vs x=1 splitting also in the binary setting.",
+    "link": "https://arxiv.org/abs/2612.38111",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601493",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38111v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.OC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38115v1",
+    "title": "SkillSpector: A Pre-Publication Security Control for Agent Skills",
+    "authors": [
+      "Nir Paz, Keshav Pradeep, Narendran Raghavan, Ashley Nikirk, Yashraj Basavaraj Patil, Mohit Gupta"
+    ],
+    "abstract": "arXiv:2612.38115v1 Announce Type: new \nAbstract: Agent skills package procedural knowledge for large language model (LLM) agents in a form that can be discovered and loaded at inference time. They let agents acquire domain-specific workflows without retraining, but they also create a new software supply-chain surface: a skill may combine natural-language instructions, activation metadata, permission declarations, dependencies, and executable helper code. Existing scanners rarely reason across all of these together. We present SkillSpector, a pre-publication security scanner for agent skills. SkillSpector normalizes a skill bundle into a shared state and runs static pattern detectors, AST and taint analyzers, manifest consistency checks, metadata poisoning checks, supply-chain checks, and optional LLM-based semantic analyzers. Its taxonomy is grounded in OWASP guidance for LLM and agentic AI applications, MITRE ATLAS, and OSV.dev vulnerability data. It produces terminal, JSON, Markdown, and SARIF output, a 0-100 risk score, and 64 rule patterns across 16 categories. Deterministic analyzers form the enforcement core; LLM-backed analyzers are advisory signals for human review. Functional validation exercises distinct skill risk surfaces, an unlabeled 178-skill field exercise checks operability on real skill layouts, and a 1,058-trace internal CI/CD analysis characterizes finding distribution and reviewer workload on a benign-skewed catalog. We do not claim precision, recall, or ecosystem-scale accuracy without a labeled corpus. The goal is to make skill risk visible, reviewable, and actionable before publication or installation.",
+    "link": "https://arxiv.org/abs/2612.38115",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601513",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38115v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.SE",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38116v1",
+    "title": "Cross-provider Refusal of AI Agents: Lessons from Revocation in the Web PKI",
+    "authors": [
+      "Arjhun Swaminathan, Christian Glass, Kevin Kohler"
+    ],
+    "abstract": "arXiv:2612.38116v1 Announce Type: new \nAbstract: Agent identity standards are currently being written, adopting lessons from the certificate system of the web's public key infrastructure (PKI). When a certificate on the web must be revoked, the safeguards in the web's PKI are set up so that browser vendors can withdraw trust in the certificate for their own users without the web's standards requiring them to push this out or the users asking for it. The drafts of AI agent identity standards copy the web's mechanisms and terminology but do not ensure that revocations travel between different providers, especially for an agent whose principal has lost control of it. Even if credentials issued by a third party are mandatory, an issued identity does not by itself allow a revocation to travel from one provider to the next. We posit that a refusal must carry not only an agent identifier but also the principal, the money or the company behind the agent's authorisation.",
+    "link": "https://arxiv.org/abs/2612.38116",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601534",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38116v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38117v1",
+    "title": "SMT-Guided Low-Rank Defense Against Data Poisoning in Vertical Federated Learning",
+    "authors": [
+      "Qingchong Zhu, Mingyang Xue, Sirui Li, Ruibin Bai, Yanwen Mao"
+    ],
+    "abstract": "arXiv:2612.38117v1 Announce Type: new \nAbstract: Vertical federated learning (VFL) enables organi zations holding disjoint feature sets for common samples to train a joint model without exposing raw features. This feature partitioned protocol also creates a distinctive attack surface: a malicious client can poison its uploaded embeddings while preserving clean-test accuracy, implanting a backdoor in the server model. We propose SMT-LRGuard, an algorithm that detects and repairs poisoned client-sample embeddings during VFL training. Its premise is that a batch of benign embeddings has low effective rank, while the attacks considered here create sparse row outliers with components outside the benign subspace. SMT-LRGuard formulates poisoned-row selection as a bounded Boolean search problem solved with a Satisfiability Modulo Theory (SMT) solver, scores each candidate by a cardinality penalized residual singular-value tail, and repairs detected rows by Gaussian perturbation followed by projection onto the recov ered low-rank subspace. We prove exact support recovery under bounded noise and an explicit separation margin, bound subspace and repair errors, and characterize the protection provided by gradient masking. In the reported MNIST and Human Activity runs, SMT-LRGuard reduces final attack success rate from 95.89% to 43.44% and from 62.02% to 39.78%, respectively, while final cumulative poisoned-row recall reaches 93.67% and 86.93%.",
+    "link": "https://arxiv.org/abs/2612.38117",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601557",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38117v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38128v1",
+    "title": "Verifiable Disclosure Necessity for Tool-Using Agents via Zero-Knowledge Proofs",
+    "authors": [
+      "Mohammad M Maheri, Alberto Centelles Hidalgo, Hamed Haddadi, Alex Davidson"
+    ],
+    "abstract": "arXiv:2612.38128v1 Announce Type: new \nAbstract: Large language model (LLM) agents decide which of a user's private attributes flow to which tool and for what purpose. When an agent over-requests because of reasoning errors, hallucinated dependencies, or adversarial tool metadata, the user cannot verify that the disclosure was necessary, and a direct check would expose the provider's proprietary workflow. We present NeedProof, which makes disclosure necessity provable without revealing the workflow. The agent registers a commitment to its workflow graph once. Before a disclosure, it proves in zero knowledge that the attributes already disclosed cannot reach the declared goal, that the requested set makes the goal reachable, and that removing any requested attribute makes it unreachable again. A request that could be shrunk therefore has no valid proof. The guarantee holds against a malicious prover relative to the registered graph. NeedProof combines typed AND/OR activation with a fixpoint certificate for negative claims, which avoids assumptions about graph depth, and its sum-check argument follows the live edges and the activation state rather than a dense adjacency matrix. On one M3 Max thread, the clear prover handles a hidden-graph clause over 262K vertices in 24 seconds with 74 ms verification and scales to 16.8M vertices. On 4,096- and 16,384-vertex graphs, NeedProof generates complete zero-knowledge proofs 51x and 67x faster, respectively, than a statement-matched Halo2 circuit. On TMDB and UltraTool, its decision reaches 0.979 and 0.933 F1 with no privacy-harmful over-request, while LLM planners over-request on 15-45% of cases. Its decisions remain unchanged under the evaluated tool-metadata poisoning. On UltraTool, the evaluated request-rewriting attacks induce no privacy-harmful over-request, but the share of insufficient disclosures wrongly accepted as sufficient rises from 14.4% to at most 18.8%.",
+    "link": "https://arxiv.org/abs/2612.38128",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601579",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38128v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38175v1",
+    "title": "TopicGate: Data Minimization through Knowledge Delegation for Remote LLM Inference",
+    "authors": [
+      "Yuyang Xia, Ruixuan Liu, Liang Zhao, Li Xiong"
+    ],
+    "abstract": "arXiv:2612.38175v1 Announce Type: new \nAbstract: Remote large language models (LLMs) help users answer questions and make decisions given the local context, such as medical histories and internal business records. However, sending the context directly to a remote model exposes it to the remote provider. Recent data minimization works leverage a small on-device model to either abstract the record before sending it or request task-relevant knowledge from the remote model. In both cases, task-relevant information retained in outgoing messages may itself be identifying. We show through linkage attacks that such messages can often be linked to their source records even when conventional PII and quasi-identifier checks indicate almost no risk. To mitigate such information leakage, we propose topic-bottleneck delegation (TopicGate), which decouples topic selection from question generation. TopicGate trains a local selector to select a small set of task-relevant knowledge topics, and uses a separate writer to generate questions based on these topics without accessing the original records. We further introduce a privacy-aware training objective for the topic selector to explicitly balance task utility and record linkability. Experimental results show that TopicGate achieves a more favorable privacy-utility trade-off than the record-editing and delegation baselines across all evaluated tasks.",
+    "link": "https://arxiv.org/abs/2612.38175",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601601",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38175v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CL",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38191v1",
+    "title": "LaWMTS: Non-Interactive Lattice Stake Certificates with Verifier-Chosen Thresholds",
+    "authors": [
+      "Khadijeh Bagheri, Hassan Khodaiemehr, Chen Feng"
+    ],
+    "abstract": "arXiv:2612.38191v1 Announce Type: new \nAbstract: Proof-of-stake consensus needs a certificate that validators holding a given fraction of the stake signed a block. A post-quantum replacement for aggregate BLS should let validators sign without interaction, count stake as weight, let the verifier choose the threshold, and be checkable against a short commitment to the validator registry. Lattice synchronized multi-signatures (Squirrel, Chipmunk, Lemur, Lemur+) certify only a list of keys, and the only lattice weighted threshold signature needs two signing rounds. We present LaWMTS, which keeps Lemur's non-interactive one-time signing and Lemur+'s opening proof and replaces the aggregate-key computation by a proof. The registry is committed once per epoch with Greyhound; a ring-valued sumcheck with challenges from a set of size q^8 reduces the claim about the aggregate key and the total weight W to one evaluation of the commitment, which is proved together with Lemur+'s opening in a single LaBRADOR proof with a separate norm check per part. The verifier holds only the registry commitment, does O(N alpha_w) work, and accepts for any threshold T <= W. We prove unforgeability in the ROM under MSIS and (search) MLWE: against slot-fresh forgeries in the plain public-key model, and against equivocation with registered keys and, for N=2^10, in the plain model. To do so we reduce a multi-hash variant of Lemur's Dual Hint-MLWE to MLWE, with both smoothing conditions of Peikert's convolution theorem made explicit. Our end-to-end implementation, with all components at 128-bit core-SVP and the widths of the registered-key and slot-fresh results, gives aggregates of 85-97 KiB and verification in 0.3-1.1 s for 2^10-2^15 validators.",
+    "link": "https://arxiv.org/abs/2612.38191",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601623",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38191v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DC",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38196v1",
+    "title": "Self-Confirming Similarity: Identification and Excess Cooperation Among AI Agents",
+    "authors": [
+      "So Sasaki"
+    ],
+    "abstract": "arXiv:2612.38196v1 Announce Type: new \nAbstract: Copies of one AI model increasingly meet in strategic settings, and they can cooperate in one-shot dilemmas if each believes that its partner's play moves with its own. We ask whether anonymous play can discipline that belief when the population's own behaviour generates the data. The part of the belief that drives behaviour, how closely a partner's policy moves with one's own, is not identified by outcome data: a copy is observationally equivalent to a stranger who plays the same policy, so in a behavioural monoculture, where all lineages use the same policy, every similarity belief is self-confirming. Repeated matches identify the share of copies up to exact behavioural clones, with a sharp bound given by a Christoffel function. Our main results concern equilibrium in $2\\times2$ games, where the strangers are the population itself. Excess cooperation over the correct-belief benchmark is then bounded by the concentration of behaviour across lineages, in the limit by a Herfindahl index of behavioural groups, with a constant that is sharp when groups are small. When lineages observing the same data hold the same belief, behavioural clones must share the same objective, so long-run excess cooperation is bounded by the concentration of objectives across lineages. We also cover richer output channels, sharp rates of identification, strategic complements under large noise, the incentives to probe, and preliminary experiments with two language models.",
+    "link": "https://arxiv.org/abs/2612.38196",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601645",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38196v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "econ.TH",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38211v1",
+    "title": "Inefficiency of Voting Mechanisms in a Metric Space",
+    "authors": [
+      "Xin Chen, Suning Gong, Qizhi Fang, Qingqin Nong"
+    ],
+    "abstract": "arXiv:2612.38211v1 Announce Type: new \nAbstract: Voting in metric spaces is a fundamental framework in computational social choice that models collective decision-making among $n$ voters and $m$ candidates embedded in a shared {\\it metric space}. Relaxing the classic assumption of full ordinal preferences, we study voting {\\it mechanisms} that rely on limited information, specifically single-candidate ballots. In this setting, strategic voters report a single candidate, and the mechanism aggregates these ballots to select a winning candidate. We focus on exploring voting mechanisms that guarantee the existence of (pure) {\\it Nash equilibria} for every instance, and quantifying their efficiency via bounds on the {\\it Price of Anarchy} (PoA) and {\\it Price of Stability} (PoS). Specifically, we establish tight bounds of $2n-1$ on the PoA and $3$ on the PoS for deterministic mechanisms. Furthermore, for randomized mechanisms, we provide a general PoA upper bound of $3-2/n$. For the special case of two candidates, we improve this bound to $2$ which matches the corresponding PoA lower bound. Finally, we show that the PoS for randomized mechanisms also admits a tight bound of $2$.",
+    "link": "https://arxiv.org/abs/2612.38211",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601667",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38211v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38215v1",
+    "title": "What Verifiers Miss and What They Must Tolerate in Sharded LLM Inference",
+    "authors": [
+      "Wenxin Xu, Taotao Wang, Weizhi Meng, Bin Cao, Xiaoxiao Wu"
+    ],
+    "abstract": "arXiv:2612.38215v1 Announce Type: new \nAbstract: In pipeline-sharded LLM inference, a verifier can replay an untrusted provider's segment, but even honest devices rarely produce identical activations, so the verifier must tolerate numerical differences. We identify two places where a provider can hide a harmful change: what the verifier does not measure and what it must tolerate. First, verification through low-dimensional linear projections leaves a blind subspace in which changes are invisible to any rule that compares the projections. A provider that knows the measured directions can exploit this blindness exactly. We show that even when coordinates are sampled only after the provider commits its output, sparse changes evade the check and harm the output on 232-258 of 260 prompts on Qwen3-8B. Second, comparing the full activation eliminates the blind subspace but must still accommodate numerical differences between honest devices. We derive a first-order bound that explains how computational precision determines the room these differences leave for harmful changes. We calibrate a harm threshold on honest logit differences. On Qwen3-8B, our attack passes the full check and exceeds this threshold on 209 of 260 prompts with both devices in BF16, but on none with both in FP32. Across all three models tested in FP32, the largest shift achieved by our joint attack remains below 1/60 of the threshold. These findings lead to Seam, an audit protocol in which providers compute in FP32 and commit to their outputs before requests are randomly selected for audit. For each selected request, the verifier replays every segment in FP32 from its recorded input and compares the full activation. A verifier cannot detect what it does not measure, and it cannot reject every difference it does measure.",
+    "link": "https://arxiv.org/abs/2612.38215",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601691",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38215v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38252v1",
+    "title": "Tarski Fixed Points in Quasipolynomial Time",
+    "authors": [
+      "Xi Chen, Ruiquan Gao, Yuhao Li, Mihalis Yannakakis"
+    ],
+    "abstract": "arXiv:2612.38252v1 Announce Type: new \nAbstract: We give a $(\\log n)^{O(\\log^2 k)}$-time algorithm for finding a Tarski fixed point over $[n]^k$.",
+    "link": "https://arxiv.org/abs/2612.38252",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601730",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38252v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DS",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38271v1",
+    "title": "Coherence from Cayley: A Solution to the Coherence Problem in Homotopy Type Theory (plus one axiom)",
+    "authors": [
+      "Corinthia Beatrix Aberl\\'e"
+    ],
+    "abstract": "arXiv:2612.38271v1 Announce Type: new \nAbstract: We give a construction in homotopy type theory (HoTT) extended with Jem Lord's Parametricity Axiom $\\mathsf{PA}_\\mathcal{U}$ that defines infinitely coherent structures, including $\\infty$-semicategories, $\\infty$-semigroups, and semi-simplicial types. The key observation is that the $(n+1)$-dimensional associativity data of an $\\infty$-semicategory are exactly those that satisfy a higher analogue of Cayley's theorem over their $n$-dimensional data, a pattern we call the Cayley recursion. To state it uniformly in $n$, we define homomorphisms of structures as sections of collages fibred over propositions, and require that the universe itself carry the corresponding structure at every level. $\\mathsf{PA}_\\mathcal{U}$ ensures that these homomorphisms are the homotopy-coherent ones, and that the structures required of the universe are unique. We prove, for every $n$, that a structure of level $n$ is a composition law with fillers for the associahedral cells $K_3, \\dots, K_{n+2}$, and that the resulting $n$-truncated semi-simplicial types are the usual towers of families over boundaries. Both proofs are formalized in Agda, each as a single theorem of two-level type theory. We then construct, in bare HoTT, a subuniverse $\\mathcal{U}_{\\mathsf{Prop}} \\subseteq \\mathcal{U}$ that satisfies the Parametricity Axiom, and that HoTT cannot prove to differ from $\\mathcal{U}$: $\\mathsf{PA}_\\mathcal{U}$ says exactly that it is all of $\\mathcal{U}$. So HoTT can already define $\\infty$-semicategories and $\\infty$-semigroups over $\\mathcal{U}_{\\mathsf{Prop}}$, and our construction of semi-simplicial types additionally goes through there if weak excluded middle is assumed to fail. On this basis, we propose a synthetic method whereby axioms such as $\\mathsf{PA}_\\mathcal{U}$ serve to \"unlock\" the latent higher-dimensional coherences of type theory.",
+    "link": "https://arxiv.org/abs/2612.38271",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601756",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38271v1",
+      "categories": [
+        {
+          "term": "cs.LO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.PL",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.CT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38273v1",
+    "title": "Testing Security Conditions for Bitcoin's Post-Quantum Migration: Spending Paths, Adoption and Residual Access",
+    "authors": [
+      "Nazmus Salehin Sammo"
+    ],
+    "abstract": "arXiv:2612.38273v1 Announce Type: new \nAbstract: Bitcoin's transition to post-quantum (PQ) signatures can expose coins during coexistence and strand owners when older spending paths retire. We define six consensus states with separate authorisation and continued-access conditions. In Tamarin models, a hybrid spend can disclose a curve key that still unlocks a live curve-only leaf, including in outputs built on the Waystone proposal if a wallet shares one P-521 key across both paths. In the enumerated leaf language, no fixed policy both resists a joint break of the curves and leaves a usable signing set after loss of its sole PQ credential. We replay 3,393 days of historical fees on 169.86 million outputs at height 900,000. With assumed 18 per cent dormancy, 109 virtual bytes (vB) per migrated input and a 10 per cent fee budget, 45.20 per cent of original outputs move. Outputs of exactly 546 satoshis make up 29 per cent of that population. A 25 per cent budget reaches an illustrative target of 80 per cent of value and 60 per cent of outputs on day 3,244. It misses that target when the fee record is reversed and within the 550 days of fees after the snapshot. At that crossing, only 38.252 per cent of originals can individually fund a later 2,136-vB PQ spend at 0.5 sat/vB. We also test our own experimental rules in patched Bitcoin Core on regtest. A cutoff that checked only the witness version accepted a migration into an output that could no longer be spent. A holder of the compromised legacy key registered a rival recovery claim and recovered the coins. A transaction admitted under our relaxed relay policy broke block-template construction at activation. Later test rules fixed the destination and template faults, but the ownership conflict remained. The findings apply to the stated symbolic models, adoption and fee assumptions and isolated regtest chains.",
+    "link": "https://arxiv.org/abs/2612.38273",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601788",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38273v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38328v1",
+    "title": "Pilot Contamination and SIC Order Inversion in Uplink NOMA Cell-Free Massive MIMO Networks",
+    "authors": [
+      "Quoc Bao Bo, Duc Tan Tran, Trong Minh Hoang, Sinh Cong Lam"
+    ],
+    "abstract": "arXiv:2612.38328v1 Announce Type: new \nAbstract: In power-domain non-orthogonal multiple access (NOMA), successive interference cancellation (SIC) relies on identifying the stronger user, yet in cell-free massive multiple-input multiple-output (MIMO) networks the statistic used for this decision is built from pilot-contaminated channel estimates. This paper develops a contamination-conditional stochastic-geometry framework for the uplink of a user-centric cell-free massive MIMO network in which two co-located users share a serving cluster. Conditioned on the co-pilot interference seen by each user, the composite estimated-channel gains are approximated by Gamma distributions whose parameters depend on the contamination level. Based on this model, we derive a semi-closed-form approximation of the probability that the SIC order is inverted and show that it decreases with the access point (AP) density toward a nonzero floor determined by the co-pilot users. On the same link state, we obtain the coverage probability of both users under order-adaptive and order-oblivious SIC, and the meta distribution of the signal-to-interference-plus-noise ratio (SINR). Monte Carlo simulations validate the analysis which show that order-adaptive SIC raises the coverage of the weak user by up to 8.8 percentage points and the effective pair throughput by up to 10.8\\%, while preserving the coverage of the strong user.",
+    "link": "https://arxiv.org/abs/2612.38328",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601809",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38328v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38333v1",
+    "title": "Entropy Functions on Two-Dimensional Matroidal Faces of the Polymatroidal Region",
+    "authors": [
+      "Kaizhe He, Qi Chen"
+    ],
+    "abstract": "arXiv:2612.38333v1 Announce Type: new \nAbstract: We classify the entropy regions of two-dimensional faces of the polymatroidal region spanned by matroid rank functions $\\br_1$ and $\\br_2$ on an arbitrary finite ground set. We call $(a,b)$ entropic if $a\\br_1+b\\br_2$ is an entropy function. When one matroid has rank one, we use circuit restrictions to classify the faces as all-entropic, of Mat\\'u\\v s type, of Chen--Yeung type, or non-entropic. When both ranks are at least two, an entropic pair with $2^{a+b}$ nonintegral exists precisely when each ray contains a nonzero entropy function and all nonloops of one matroid lie in a single parallel class of the other. We determine the entropy region of every such face exactly. For all faces with both ranks at least two, the entropic points on each line $a+b=\\log v$, with $v$ a positive integer, form a finite union of closed segments and isolated points. If one line contains infinitely many entropic points, one matroid is an elementary quotient of the other.",
+    "link": "https://arxiv.org/abs/2612.38333",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601831",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38333v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.CO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38402v1",
+    "title": "The Tell in the Ring: Rethinking Monero's Ring Privacy via Mining Rewards",
+    "authors": [
+      "Qishuang Fu, Hang Zheng, Yuexin Xiang, Ying-Teng Chen, Joseph K. Liu, Shirui Pan, Qin Wang, Weiqing Wang, Tsz Hon Yuen"
+    ],
+    "abstract": "arXiv:2612.38402v1 Announce Type: new \nAbstract: Monero hides the true spend of each input among ring members (16 by default). Yet mining rewards expose extra public information: (i) Coinbase reward amounts are public, and (ii) P2Pool payout records reveal the recipient addresses of reward outputs. We empirically track those reward outputs in regular transaction rings using Monero main-chain data and public P2Pool records from Aug. 2022 to Jun. 2026, covering 36.9M transactions and 78.2M input rings. Surprisingly, P2Pool outputs account for only 4.65% of ring members but appear in 55.92% of regular transactions. We further identify two privacy leakages from this public reward metadata. First, public reward amounts deterministically exclude 730,753 candidates across 608,458 single-input transactions, shrinking four 16-member rings to eight candidates each (half!). Second, public payout addresses reveal cross-ring linkage: in 52.09% of eligible multi-input transactions, same-address candidates exactly match that address's latest mature reward batch, compared with 1.89% expected under random selection. Our results show that mining rewards leave a persistent tell in Monero rings, greatly weakening claimed ring privacy.",
+    "link": "https://arxiv.org/abs/2612.38402",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601852",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38402v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38408v1",
+    "title": "Access-Optimal Centralized Functional Repair at the MSMR Point",
+    "authors": [
+      "Minhan Gao, Hanxu Hou"
+    ],
+    "abstract": "arXiv:2612.38408v1 Announce Type: new \nAbstract: We construct a linear scheme for the centralized functional repair of $h$ failed nodes at the minimum-storage multi-node regenerating (MSMR) point for all $1\\le h\\le k\\le d\\le n-h$. Our scheme chooses a set of $d$ surviving nodes, each of which reads and directly transmits $h$ of its $\\alpha=d-k+h$ symbols, achieving optimal access. Over any finite field of size $q\\ge\\max\\{n\\alpha,\\binom{n\\alpha-2}{k\\alpha-1}+1\\}$, a deterministic causal rule preserves recovery from any $k$ of the $n$ nodes for every failure sequence. The rule retains at most $nk\\alpha^2+\\alpha$ field elements between repairs. For fixed redundancy $r=n-k\\ge2$, we can choose the field so that each repair takes polynomial time in $n$ and the node size is order-optimal at $\\Theta(\\log n)$ bits. Compared with linear optimal-access centralized exact repair, this reduces the node size from exponential to logarithmic in $n$ when $d=n-h$, $h<r$ and $n\\ge2r$.",
+    "link": "https://arxiv.org/abs/2612.38408",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601874",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38408v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38412v1",
+    "title": "How Many Samples Does an LLM Agent Need to Play a Mixed Equilibrium?",
+    "authors": [
+      "Kumar Sanatan (Intel, Hyderabad, India), Ayush Kumar Singh (Indian Institute of Technology Patna, Patna, India), Satendra Kumar (Indian Institute of Technology Patna, Patna, India), Sarmistha Das (Indian Institute of Technology Patna, Patna, India), Sriparna Saha (Indian Institute of Technology Patna, Patna, India)"
+    ],
+    "abstract": "arXiv:2612.38412v1 Announce Type: new \nAbstract: An LLM agent in a game can pay for extra samples and combine them into one decision. We ask how many samples it needs, and how to combine them, when the equilibrium is mixed. Both depend on the distribution $\\pi$ of one sample's action, which the prompt and the decoding fix. For two-player zero-sum games we give exact exploitability curves in the number of samples $n$ for five rules, from plurality vote to solving the game restricted to the sampled actions. We also characterize the average play reachable by rules playing sampled actions: with independent samples, it is the set of mixed strategies $x$ with $x(B)\\ge\\pi(B)^n$ for every set of actions $B$, a special case of a classical theorem on random sets, and samples that share a context can only shrink this set. This gives the least budget $n^\\star$ for the equilibrium. The best rule depends on the opponent: the restricted game against one who sees the samples, and against one who knows only the model and the rule, a random ranking of the actions, which plays the equilibrium from $n^\\star$ samples. On existing records, the predictions agree with all 36 plurality-vote cells from six models, with $\\pi$ estimated from separate single draws and nothing fitted. In a three-action game a 16-sample vote cost Llama-3.3-70B 16 times the tokens of one sample and left it more than twice as exploitable, while the random ranking needs 4 samples. In Matching Pennies the same model plays Tails so rarely that its estimated budget is 83 samples (95% interval 15 to 3286), and the prompt must change. In a later test with every design fixed in advance, GPT-4o-mini's budget there was 15 samples, and from 15 samples the random ranking had exploitability 0.008 against 0.5 for the vote. About half of the measured aggregation gains came from a higher parse rate.",
+    "link": "https://arxiv.org/abs/2612.38412",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601896",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38412v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AI",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CL",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.MA",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38415v1",
+    "title": "AI and the Erosion of Self-Selection as a Social Norm in Science",
+    "authors": [
+      "Yuhui Fang, Toby Handfield, Julian Garcia"
+    ],
+    "abstract": "arXiv:2612.38415v1 Announce Type: new \nAbstract: How technology affects a community depends on the social norms it inherits, and these in turn affect what technology can do. In science, a critical social norm is author self-selection: the shared restraint by which authors withhold work that does not merit review, keeping submission volume tied to genuine effort. AI is, above all, a generative technology: it generates candidate work faster than peer review can assess it. In the context of this asymmetry, self-selection is key to a healthy peer-review ecosystem. We use an agent-based model, analysed with evolutionary game theory, to ask whether authors keep self-selecting as generation cheapens while review stays limited and imperfect, and whether directing AI at review can hold the norm in place. We find that self-selection holds only while the level of AI use in manuscript production stays below a threshold, past which submitting bad papers has a positive expected payoff and the norm gives way to indiscriminate submission. The loss shows hysteresis: we prove that indiscriminate submission, once reached, stays stable well below the threshold that triggered it, so self-selection returns only if AI in manuscript production falls far below that threshold. Directing AI at review to close the generation-verification gap does little to undo the loss: we prove that added review capacity raises the threshold only up to a cap, because capacity does not supply the accuracy that decides whether bad papers are published. In an illustrative comparison, neither added review throughput alone nor maximal review accuracy alone preserves the norm across the modelled range; preservation requires both, with accuracy correcting most of AI's loss. Technology and the norms it inherits shape each other, and so should be designed together: AI that outruns the institutions sustaining scientific trust can erode them beyond what more AI can repair.",
+    "link": "https://arxiv.org/abs/2612.38415",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601917",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38415v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DL",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38424v1",
+    "title": "Pareto-Optimal Frozen Sets for Polar Codes under SCL Decoding with Any List Size: Trade-offs Between ML Performance and SCL Complexity Bounds",
+    "authors": [
+      "Vera Miloslavskaya"
+    ],
+    "abstract": "arXiv:2612.38424v1 Announce Type: new \nAbstract: We propose a low-complexity algorithm guaranteeing Pareto-optimal frozen sets for polar codes under successive cancellation list (SCL) decoding. The algorithm recursively constructs a family of frozen sets for two conflicting closed-form objectives: maximum-likelihood (ML) decoding error probability estimated via the union bound parameterized by the ensemble-averaged weight distribution and an interpolated bound on average SCL list size required for the ML performance. The interpolated bound generalizes lower and upper bounds from published research, enabling additional flexibility in frozen set design while maintaining theoretical rigor. To the best of our knowledge, this is the first algorithm with formal optimality guarantees for the best possible trade-offs between the ML decoding error probability and average SCL list size bounds, distinguishing it from prior heuristic methods. Simulations demonstrate that polarization-adjusted convolutional (PAC) codes with the proposed frozen sets and precoded polar codes with near-uniformly distributed frozen bit expressions and the proposed frozen sets outperform or match state-of-the-art codes in frame error rate across SCL decoding list sizes greater than one, while requiring only a few seconds for frozen set design. These results demonstrate viability for next-generation wireless systems requiring high reliability and low computational overhead, with particular relevance for beyond 6G standards.",
+    "link": "https://arxiv.org/abs/2612.38424",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601939",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38424v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38429v1",
+    "title": "Temporal Rules and Model Explanations for Threat Hunting: A Comparative Study",
+    "authors": [
+      "Nikolaos Kekatos, Priyanka Sinha, Antonio Anastasio Bruto da Costa, Alexios Lekidis, Pabitra Mitra, Marina Korgiala-Karyda, Mihaela Curca"
+    ],
+    "abstract": "arXiv:2612.38429v1 Announce Type: new \nAbstract: A threat hunt starts from a hypothesis that an analyst can read, run and refute. In this paper, we study whether rules learned from labelled network traffic can serve as such hypotheses. We compare a temporal rule miner (PSI-Miner), a rule-list learner (RIPPER), a shallow decision tree, gradient boosting explained by SHAP, Anchors, and an exhaustive search over two-step rules. Each rule is compiled to SQL and scored as a hunt query on hosts not used for training. On synthetic traffic in which only the order of two events separates attacking from benign hosts, every method that sees event order recovers it, and no method on per-host summaries does. A host-level score can still hide missed events. When the delay between the two events varies, the mined rule finds almost every attacking host but misses every attack instance with a long delay. On a labelled backbone trace from the MAWI archive, gradient boosting on per-host summaries gives the best model, and a shallow tree on the same summaries gives the best executable query. Most labelled hosts are servers that answer flagged clients, and the temporal rules there capture how close two events are in time and ignore their order. The mined rules are short enough to read in full and run over a backbone-sized table in seconds.",
+    "link": "https://arxiv.org/abs/2612.38429",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601960",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38429v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.NI",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38461v1",
+    "title": "A Phase Transition from Subexponential to Near-Exhaustive Time in SAT",
+    "authors": [
+      "Junran Wu, Ke Xu"
+    ],
+    "abstract": "arXiv:2612.38461v1 Announce Type: new \nAbstract: When does SAT begin to require nearly exhaustive search? Typical SRK-ESH posits near-exhaustive worst-case hardness for self-referential $K$-SAT with typical variable supports. For fixed $d,D>0$, consider formulas on $n$ variables of width at most $\\lceil d\\log n\\rceil$ with at most $Dn^{1+b}$ clauses. At $b=0$, a deterministic subexponential algorithm exists. Under Typical SRK-ESH, the optimal exponential rate jumps to one for every fixed $b>0$, even with at most one solution. Counting clauses supported within variable sets helps explain the limits of direct pruning on random instances and guides the reduction to lower densities on every promised input.\n  Typical SRK-ESH implies Weak ETH, the Satisfiability Hypothesis, pw-SETH and tw-SETH. Under this hypothesis, 3SAT and Unique-3SAT have power index one despite exponential rate zero. In primal pathwidth $w$, their rate jumps from zero to one as the variable bound grows from $Dw$ to $Dw^{1+b}$ for fixed $D>1$ and $b>0$. Unconditionally, we resolve Lampis's open question by proving that pw-SETH is equivalent to its three-occurrence version.\n  For Set Cover and Unique Set Cover with $s$ sets and budget $k=\\lfloor ps\\rfloor$ for a fixed $0<p><1$, raising the universe bound from $Ds$ to $Ds^{1+b}$ for every fixed $b>0$ gives the same conditional transition relative to the $\\binom{s}{k}$ candidates. The rate in $s$ rises from zero to $H_2(p)$. Both results extend to unweighted Steiner Tree. For Orthogonal Vectors and Unique-OV, the critical power of $\\log q$ is exactly one under Typical SRK-ESH. Raising the dimension bound from $D\\log q$ to $D(\\log q)^{1+b}$ for any fixed $D,b>0$ changes the optimal exponent in list size $q$ from strictly below two to two. This implies the deterministic moderate-dimensional Orthogonal Vectors hypothesis. These transitions suggest a common structural origin for hardness at different scales.",
+    "link": "https://arxiv.org/abs/2612.38461",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.601980",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38461v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DS",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38478v1",
+    "title": "How to Price Data: A Market Equilibrium Based Approach",
+    "authors": [
+      "Pooja Kulkarni, Parnian Shahkar, Ruta Mehta"
+    ],
+    "abstract": "arXiv:2612.38478v1 Announce Type: new \nAbstract: High-quality data is a key input to modern machine learning models, leading to the emergence of platforms that facilitate the buying and selling of data. A central challenge in these platforms is how the data is priced to balance the interests of both buyers and sellers. Traditional market equilibrium notions, where demand meets supply are commonly used to price goods but do not extend naturally to data due to its non-rivalrous nature, whereby multiple buyers can simultaneously benefit from the same dataset. We therefore introduce a new notion of equilibrium for data pricing based on Nash equilibrium and study it in settings where data may be complementary or substitutable, focusing on the canonical utility models for each, namely Leontief and linear, respectively. We show that equilibrium prices fail to exist for linear utilities even with homogeneous buyers and two sellers, while establishing strong existence, efficiency, and polynomial-time computation guarantees for Leontief utilities in general markets with $n$ homogeneous buyers and $m$ sellers. We further examine the role of platform mediation and price discrimination in enabling optimal equilibrium outcomes efficiently. On the technical front, we develop a novel proof technique based on systematically reducing the space of candidate equilibria through the graph-of-deviations, which may be of independent interest.",
+    "link": "https://arxiv.org/abs/2612.38478",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602001",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38478v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38484v1",
+    "title": "Adaptive Extraction Window Length for Quantum Random Number Generators under Non-Stationary Min-Entropy",
+    "authors": [
+      "Ki-soon Yu, Chang Nyoung Song, Minseop Choi"
+    ],
+    "abstract": "arXiv:2612.38484v1 Announce Type: new \nAbstract: In a quantum random number generator, a fixed-window method keeps the observation and extraction window sizes constant even when the entropy source's statistical properties change. If the source's min-entropy per bit decreases, the observation-window estimate can exceed the true value for the current extraction window, potentially leading to an excessive output length. This study aims to increase the total number of output bits while suppressing excessive output lengths. To this end, we compute a between-block heterogeneity index from blocks preceding the current extraction window by comparing differences among their min-entropy estimates with estimation error. Based on this index, we propose a window-switching method that selects the next observation and extraction window sizes, and an output-length correction term that adjusts the current extraction window's output length. We compare the proposed and fixed-window methods using eight types of simulated data in which the source's statistical properties remain constant or vary over time. The evaluation metrics are the total output length over accepted windows and the fraction of windows flagged for over-extraction. For all eight types, the proposed method's total accepted output exceeded that of the fixed-window method by 7.2% to 12.1%, but its fraction of flagged windows was higher for two. When we compared the same extraction windows before and after applying the proposed method's correction term, the largest absolute percentage change in the total accepted output across types was approximately 1.1%, and the total number of windows flagged for over-extraction decreased from 282 to 130.",
+    "link": "https://arxiv.org/abs/2612.38484",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602022",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38484v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38511v1",
+    "title": "An Optimal Single-Sample Prophet Inequality for XOS Valuations",
+    "authors": [
+      "Andr\\'es Cristi, Jiechen Zhang"
+    ],
+    "abstract": "arXiv:2612.38511v1 Announce Type: new \nAbstract: We study sample-based prophet inequalities for online combinatorial allocations. If the valuation functions are XOS and distributions are known, an online allocation can always guarantee a $1/2$ fraction of the optimal offline welfare, and this factor is best possible. We show that a single independent sample from each buyer's valuation distribution suffices to obtain the same guarantee. Our guarantee holds even in a two-sided game of Googol setting, meaning that for the analysis we only need that for every single buyer, exchanging the sample with the true value preserves the joint distribution of the instance. Our rule computes a tentative bundle for each arriving buyer by computing the offline allocation on an instance generated by reshuffling the true valuations of past buyers with their samples. A further resampling procedure removes items from the tentative bundle to ensure that, conditional on the bundle and the buyer's valuation, each item in the bundle is allocated with probability $1/2$.",
+    "link": "https://arxiv.org/abs/2612.38511",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602041",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38511v1",
+      "categories": [
+        {
+          "term": "cs.GT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.DS",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38515v1",
+    "title": "OpenPDK: Sharing Analog and Digital Circuit Designs in Commercial EDA Flows with an Open-Source PDK Development Kit",
+    "authors": [
+      "Zuochang Ye"
+    ],
+    "abstract": "arXiv:2612.38515v1 Announce Type: new \nAbstract: Publishing analog circuits raises two concerns: redistribution rights and usability without the original process design kit (PDK). Removing a PDK can leave process-specific geometry and unresolved device references. This work introduces OpenPDK, an open-source SDK for building synthetic PDKs for public circuit releases. It covers the creation of OpenAccess libraries, parameterized layouts, models, verification decks and documentation, with a teaching kit plus six planar CMOS variants from 180 nm to 28 nm. All seven are validated in Virtuoso, Spectre and Calibre: 14 layouts pass checks, 63 operating conditions are matched, and the teaching-kit oscillator report is reproducible byte-for-byte from source.\n  The paper also demonstrates mixed-signal capability: the 28 nm kit yields 54 verified standard cells with Liberty timing models. An open-source RV32I core completes synthesis, place-and-route, timing analysis, gate-level simulation and physical verification with no design-rule errors and correct transistor-level comparison. These results prove one synthetic process definition can support both custom analog and automated digital design flows. The synthetic kits support public research subject to IP and tool licenses and do not represent actual foundry processes.",
+    "link": "https://arxiv.org/abs/2612.38515",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602061",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38515v1",
+      "categories": [
+        {
+          "term": "cs.ET",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.AR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38560v1",
+    "title": "Undecidability Beyond the Turing Machine: Finite Means, Infinite Evolution, and Observation",
+    "authors": [
+      "Vesa Halava"
+    ],
+    "abstract": "arXiv:2612.38560v1 Announce Type: new \nAbstract: A finite computation can witness an achievement. What can it tell us about the whole course of a process? We compare three ways of proving undecidability: diagonalization, reduction, and direct proof in the sense of Markov. We concentrate on the first and third because a reduction carries the obstruction from one problem to another. Markov's normal algorithms bring the question into focus even for a Boolean function given by its complete truth table. We adapt his argument to N-simple numbers. We close by returning to halting: a test for nonhalting would let us find the longest halting run among all machines of a given size and construct a machine of that size that runs longer and still halts.",
+    "link": "https://arxiv.org/abs/2612.38560",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602082",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38560v1",
+      "categories": [
+        {
+          "term": "cs.LO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.HO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.LO",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38593v1",
+    "title": "Security Reference Architecture of a Quantum-Centric Supercomputing System",
+    "authors": [
+      "Frederico Araujo, Jonathan Bootle, Beat Buesser, Phillip Gajland, Hani Jamjoom, Michael V. Le, Ian Molloy, Wojciech Ozga, Elaine Palmer, Marc Stoecklin, Jerry M. Chow, Alessandro Curioni, Priya Nagpurkar, Josyula R. Rao"
+    ],
+    "abstract": "arXiv:2612.38593v1 Announce Type: new \nAbstract: Quantum-centric supercomputing (QCSC) combines classical and quantum compute resources in scientific workflows in- creasingly shaped by autonomous agents and cross-organizational collaboration. Securing these workflows requires governing agent authority, preserving stakeholder restrictions on shared assets and assuring execution across computational and physical-control boundaries. We present a security reference architecture grounded in a representative quantum workload simulation. We develop a threat model and derive security requirements guided by estab- lished protection principles. The architecture combines negotiated stakeholder policies, attestation-gated asset release, and auditable provenance with controls for agent governance and hybrid execu- tion assurance. We outline a research agenda for realizing these protections and examine their applicability to federated scientific infrastructure such as the DOE Genesis Mission.",
+    "link": "https://arxiv.org/abs/2612.38593",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602103",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38593v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38660v1",
+    "title": "Optimal Hardness Condensation Bounds in the Query Model",
+    "authors": [
+      "Chandrima Kayal"
+    ],
+    "abstract": "arXiv:2612.38660v1 Announce Type: new \nAbstract: Hardness condensation by restrictions asks whether a Boolean function $f:\\zone^n\\to\\zone$ can be restricted to $\\Theta(\\mathcal M(f))$ variables while preserving its complexity with respect to a measure $\\mathcal M$ up to a constant factor. G\\\"o\\\"os et al.\\ (STOC 2024) answered this question in the negative for deterministic query complexity, establishing a condensation exponent of $3/4$. Kayal et al.\\ (CCC 2026) subsequently improved this exponent to $2/3$ and showed that an exponent of $1/2$ is always achievable.\n  In this work, we close this gap up to polylogarithmic factors. More generally, for every complexity measure $\\mathcal M\\in\\{\\mathsf D,\\mathsf R,\\mathsf R_0, \\mathsf{UC},\\mathsf{UC}_{\\min}\\}$, we construct a family of Boolean functions $f$ such that every restriction $\\rho$ leaving $O(\\mathcal M(f))$ variables free satisfies \\[\n  \\mathcal M(f|_\\rho)\n  =\\widetilde O\\left(\\mathcal M(f)^{1/2}\\right). \\] Together with the positive bounds of Kayal et al., our results establish the optimal condensation exponent for $\\mathsf D$, $\\mathsf{UC}$ and $\\mathsf{UC}_{\\min}$, up to polylogarithmic factors.\n  Our construction is based on a modification of the cheat-sheet framework in which certificate descriptions are encoded with large pairwise Hamming distance. As an application, we establish a near-quadratic separation between randomized sabotage complexity and the maximum distributional query complexity over product distributions, improving upon a polynomial separation of Sanyal (STACS 2024). Furthermore, our restriction bound extends this separation to a class of distributions allowing correlations within independent blocks of input variables.",
+    "link": "https://arxiv.org/abs/2612.38660",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602122",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38660v1",
+      "categories": [
+        {
+          "term": "cs.CC",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.CO",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38662v1",
+    "title": "Query-Free Adversarial Face Generation via Reference-Conditioned Composition",
+    "authors": [
+      "Chanwoo Hwang, Seunghun Paik, Changjin Kim, Jae Hong Seo"
+    ],
+    "abstract": "arXiv:2612.38662v1 Announce Type: new \nAbstract: Face recognition is widely deployed for identity verification in security-sensitive applications. Verification accepts faces whose representations lie sufficiently close to a reference, defining an acceptance region in a space learned to discriminate identities. Attribute information remains encoded alongside identity even though this objective neither specifies it nor explicitly constrains its variation within the accepted region. Motivated by this coexistence, we study query-free adversarial face generation using a public gallery and accessible recognition models as surrogates for an unseen target model. The goal is to find a representation that yields a face with a chosen race or gender different from the reference, while the target model accepts it as the reference identity. A global approximation of the chosen attribute class produces a candidate representation by projecting the reference representation onto it, but fitting the approximation without the reference obscures the class representations nearest to that reference. We instead form a new representation through reference-conditioned composition, ranking the chosen-class gallery by similarity to the reference and composing the nearest representations. Across independently trained models, gallery representations ranked near the reference tend to remain near it, as do their compositions; aggregating surrogate rankings further improves transfer. Our attack reaches success rates up to 94.3% on AWS Rekognition and 95.0% on Tencent Cloud at default thresholds; at the stricter settings recommended by AWS for law-enforcement use and documented by Tencent at a false match rate of $10^{-5}$, it retains rates up to 55.0% and 80.0%, respectively.",
+    "link": "https://arxiv.org/abs/2612.38662",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602143",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38662v1",
+      "categories": [
+        {
+          "term": "cs.CR",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.CV",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "cs.LG",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38712v1",
+    "title": "Linear Complexity of Periodic Arrays from Circular Costas Maps",
+    "authors": [
+      "Francisco-Javier Soto, Luc\\'ia Cavada de la Riva"
+    ],
+    "abstract": "arXiv:2612.38712v1 Announce Type: new \nAbstract: Arce et al. conjectured that the normalized linear complexity of an array of cyclic shifts of a column approaches that of the column as the array grows. We show that the absolute difference can tend to one even for coprime least periods. For primes $\\ell\\equiv3\\pmod{8}$, the binary Legendre sequence of period $\\ell$ has normalized complexity one. Along an infinite sequence of such primes, we construct shifts of least period $\\ell-1$ for which the normalized complexity of the array tends to zero, whereas for Welch shifts it tends to one. We prove that circular Costas maps, including Welch maps, maximize linear complexity among shifts of period $N-1$ for every input indexed by an abelian group of order $N$, provided the coefficient characteristic $p$ does not divide $N$. For the inverse map, we determine the complexity for any constant filling of the missing column. Under the same hypothesis, the normalized complexities of the array and its input differ by at most $2/N$ in both constructions, even when $p\\mid N-1$. For $N=p^d$, we characterize the inputs attaining the maximum linear complexity $\\binom{p+1}{2}^{d}-1$ in each construction.",
+    "link": "https://arxiv.org/abs/2612.38712",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602164",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38712v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.CO",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "arx:2612.38721v1",
+    "title": "Lower Bounds for List Estimation",
+    "authors": [
+      "Neri Merhav"
+    ],
+    "abstract": "arXiv:2612.38721v1 Announce Type: new \nAbstract: In $k$-list estimation, an estimator produces $k$ estimates of a parameter $\\theta$ of a general dimension $d$ from a single observation, and its performance is measured by the mean squared distance between $\\theta$ and the nearest candidate. Lower bounds for this problem have so far been available only for a decentralized benchmark. We derive lower bounds in the spirit of the classical lower bounds of parameter estimation theory. Our main results are list versions of the Chazan--Zakai--Ziv (CZZ) bound, based on a reduction to a hypothesis testing problem with many hypotheses and a decision rule that outputs $k$ of them, induced by the list through a partition into cells. For a vector parameter, the hypotheses are placed on a lattice, which is needed for the correct decay rate $k^{-2/d}$. In numerical examples with ambiguity, including frequency estimation, the scalar list CZZ bound is the tightest of our Bayesian bounds, and it captures the threshold effect, which a list moves to a lower signal-to-noise ratio. As a baseline, the Shannon lower bound at rate $\\ln k$, applied to the posterior, gives an entropy-power bound, and, via Stam's inequality, a list version of the Van Trees bound, which does not capture the threshold effect. We also extend minimax lower bounds based on a few test points to list estimators, for general loss functions. For a scalar parameter, we prove a local asymptotic minimax theorem for lists: under differentiability in quadratic mean, the normalized local minimax $k$-list mean squared error over shrinking neighborhoods of a parameter value $\\theta^\\circ$ is at least $D_k/J_1(\\theta^\\circ)$, where $D_k$ is the minimum mean squared error of a $k$-point quantizer of a standard Gaussian variable and $J_1(\\theta^\\circ)$ is the Fisher information of one observation. In the Gaussian location model, this bound is attained, and all our bounds decay at the correct rate.",
+    "link": "https://arxiv.org/abs/2612.38721",
+    "published": "2026-12-24 05:00:00",
+    "source": "arxiv",
+    "feed_name": "arXiv Computer Science",
+    "rss_fetch_date": "2026-12-24 13:21:38.602184",
+    "tags": [],
+    "doi": null,
+    "alternate_link": null,
+    "raw_data": {
+      "arxiv_id": "2612.38721v1",
+      "categories": [
+        {
+          "term": "cs.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.IT",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "math.ST",
+          "scheme": null,
+          "label": null
+        },
+        {
+          "term": "stat.TH",
+          "scheme": null,
+          "label": null
+        }
+      ]
+    }
+  }
+]
